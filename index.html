@@ -1097,7 +1097,7 @@ function exitStageOld(){stage=false;Object.keys(wins).forEach(k=>{const e=wins[k
 function toggleStage(){if(stage)return exitStage();if(multi)exitMulti();stage=true;layoutStage()}
 let peek=false;
 /* StageNote: the tray previews are capped in size (the window itself keeps its real size), and a session holds up to STAGE_MAX notes */
-const stageOn=new Set(),STAGE_MAX=5,TRAY_W=144,TRAY_H=104;
+const stageOn=new Set(),STAGE_MAX=10,TRAY_W=144,TRAY_H=104;
 const stageCount=()=>Object.keys(wins).filter(k=>wins[k].kind==="note"&&!wins[k].min).length;
 const trayScale=(e,n)=>Math.min(n>1?.14:.22,TRAY_W/n/e.offsetWidth,TRAY_H/e.offsetHeight);
 function enforceStage(){if(!stage)return;const l=Object.keys(wins).filter(k=>wins[k].kind==="note"&&!wins[k].min).sort((a,b)=>zi(b)-zi(a));if(l.length<=STAGE_MAX)return;
@@ -1127,10 +1127,14 @@ function layoutStage(){enforceStage();const l=Object.keys(wins).filter(k=>!wins[
  const ts=(e,u)=>u.casc?trayScale(e,1)*.85:trayScale(e,u.length),avail=innerHeight-28-150;let tot=0;
  const uh=units.map(u=>{const h=Math.max(...u.map(k=>wins[k].el.offsetHeight*ts(wins[k].el,u)))+(u.casc?10*(u.length-1):0);tot+=h+14;return h});
  const fy=Math.min(1,avail/Math.max(tot,1));let y=70;
- units.forEach((u,i)=>{let x=18;u.forEach((k,j)=>{const e=wins[k].el,s=ts(e,u);e.style.animation="none";
+ /* a crowded tray switches to two columns so up to 10 sessions stay readable and never overlap */
+ const two=units.length>1&&(units.length>5||fy<.8),rowH=two?Math.min(TRAY_H,avail/Math.ceil(units.length/2)-12):0;
+ units.forEach((u,i)=>{const c=two?i%2:0,cs=u.casc?10*(u.length-1):0,uw=two?u.reduce((a,k)=>u.casc?Math.max(a,wins[k].el.offsetWidth):a+wins[k].el.offsetWidth,0):0,uhh=two?Math.max(...u.map(k=>wins[k].el.offsetHeight)):0;
+  const fit=two?Math.min((94-(u.casc?16*(u.length-1):6*(u.length-1)))/uw,(rowH-cs)/uhh):0;if(two)y=70+Math.floor(i/2)*(rowH+12);
+  let x=two?12+c*104:18;u.forEach((k,j)=>{const e=wins[k].el,s=two?Math.max(.02,fit):ts(e,u)*fy;e.style.animation="none";
   if(peek&&fm){if(e._z==null)e._z=e.style.zIndex;e.style.zIndex=4500}else if(e._z!=null){e.style.zIndex=e._z;e._z=null}
   const dy=y+(u.casc?j*10:0)+e.offsetHeight*s/2-(e.offsetTop+e.offsetHeight/2);e.classList.add("st");if(fm&&!peek)e.classList.add("sthide");
-  e.style.transform=`translate(${x-e.offsetLeft}px,${dy}px) perspective(800px) rotateY(28deg) scale(${s})`;x+=u.casc?16:e.offsetWidth*s+6});y+=(uh[i]+14)*fy})}
+  e.style.transform=`translate(${x-e.offsetLeft}px,${dy}px) perspective(800px) rotateY(28deg) scale(${s})`;x+=u.casc?16:e.offsetWidth*s+6});if(!two)y+=(uh[i]+14)*fy})}
 function exitStage(){stage=false;peek=false;stageOn.clear();Object.values(wins).forEach(w=>w.sg=null);Object.values(wins).forEach(w=>{const e=w.el;e.classList.remove("st","stm","sthide");e.style.transform="";if(e._z!=null){e.style.zIndex=e._z;e._z=null}});
  new Set(Object.values(wins).map(w=>w.grp).filter(Boolean)).forEach(g=>{const ids=Object.keys(wins).filter(k=>wins[k].grp===g&&!wins[k].min).sort((a,b)=>(wins[a].side||0)-(wins[b].side||0));if(ids.length>1)tileGroup(ids,6)})}
 document.addEventListener("mousemove",e=>{if(!stage||multi)return;const m=active&&wins[active];if(!(m&&isFS(m.el))){if(peek){peek=false;layoutStage()}return}
