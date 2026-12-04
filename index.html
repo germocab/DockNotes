@@ -464,7 +464,7 @@ function tmBar(){const on=!!(active&&wins[active]&&wins[active].kind==="time");$
   else{b.dataset.m=k;b.classList.remove("hid");b.textContent=k==="file"?"File":k==="edit"?"Edit":k==="go"?"Go":b.textContent}});
  const bs=$("#bSearch"),ba=$("#bAdd");const brw=!on&&active&&wins[active]&&BR(wins[active].kind);if(bs)bs.title=on?"Search alarms and timers":brw?"Search in this location":"Search notes";if(ba)ba.title=on?"Create alarm or timer":brw?"Create note here":"Create note";
  if(on)$("#mtitle").textContent="Time"}
-function title(){const n=active&&wins[active]&&wins[active].kind==="note"?note(active):null;$("#mtitle").textContent=n?label(n):(active&&wins[active]&&BR(wins[active].kind)?"Files":"DockNotes");$("#mb").classList.toggle("onnote",!!n);const vb=document.querySelector('.mbtn[data-om="view"]')||document.querySelector('.mbtn[data-m="view"]');if(!(active&&wins[active]&&wins[active].kind==="time"))vb.textContent=n?"View":"Windows";tmBar()}
+function title(){const n=active&&wins[active]&&wins[active].kind==="note"?note(active):null;$("#mtitle").textContent=n?label(n):(active&&wins[active]&&BR(wins[active].kind)?"Files":active&&wins[active]&&wins[active].kind==="markhome"?"Mark":"DockNotes");$("#mb").classList.toggle("onnote",!!n);const vb=document.querySelector('.mbtn[data-om="view"]')||document.querySelector('.mbtn[data-m="view"]');if(!(active&&wins[active]&&wins[active].kind==="time"))vb.textContent=n?"View":"Windows";tmBar()}
 
 /* icons */
 /* each note color has its own icon design: [design, number of <i> parts] */
@@ -507,11 +507,14 @@ function renderFinder(){const f=$("#fin"),{W,H,rows}=finDims(),list=[];let exp=n
    const q=bi>=0?slots[bi]:{x:Math.max(0,sp.x-(k+1)*16),y:Math.min(H-FH,sp.y+(k+1)*16)};occ.push(q);
    list.push({o:q,t:st=>noteItemS(n,st+`;--fx:${sp.x-q.x}px;--fy:${sp.y-q.y}px;--d:${k*28}ms;--r:${(k%3-1)*9}deg`).replace('class="it"','class="it sx'+(stkAnim?" go":"")+'"')})})}
  stkAnim=false;f.innerHTML=list.map(i=>{const c=finClamp(i.o,W,H);return i.t(`left:${c.x}px;top:${c.y}px`)}).join("")}
-/* Declutter: snap every icon to the nearest free slot of a tidy grid */
-function declutter(){renderFinder();const {W,H,rows}=finDims(),items=finList.map(i=>({o:i.o,...finClamp(i.o,W,H)}));if(!items.length)return toast("Nothing to arrange");
- const cols=Math.max(Math.floor(W/CW),Math.ceil(items.length/rows)),free=[];for(let c=0;c<cols;c++)for(let r=0;r<rows;r++)free.push({x:Math.max(0,W-FW-c*CW),y:r*CH});
- items.sort((a,b)=>Math.round(b.x/CW)-Math.round(a.x/CW)||a.y-b.y);
- items.forEach(it=>{let bi=0,bd=Infinity;free.forEach((s,i)=>{const d=(s.x-it.x)**2+(s.y-it.y)**2;if(d<bd){bd=d;bi=i}});const s=free.splice(bi,1)[0];it.o.x=s.x;it.o.y=s.y});commit();toast("Icons arranged in a grid")}
+/* Declutter: pack every icon into a compact grid from the top right, column by column, leaving no gaps */
+function declutter(){closeMenus();openStack=null;renderFinder();const {W,H,rows}=finDims(),f=$("#fin");if(!finList.length)return toast("Nothing to arrange");
+ const key=el=>el.dataset.nid||el.dataset.fid||el.dataset.stack||el.dataset.tm,old=new Map([...f.querySelectorAll(".it")].map(el=>[key(el),[el.offsetLeft,el.offsetTop]]));
+ const items=finList.map(i=>({o:i.o,...finClamp(i.o,W,H)})).sort((a,b)=>Math.round((W-FW-a.x)/CW)-Math.round((W-FW-b.x)/CW)||a.y-b.y||b.x-a.x);
+ const cols=Math.max(1,Math.floor((W-FW)/CW)+1),per=Math.max(rows,Math.ceil(items.length/cols)),step=per>rows?Math.max(0,H-FH)/(per-1):CH;
+ items.forEach((it,i)=>{it.o.x=Math.max(0,W-FW-Math.floor(i/per)*CW);it.o.y=(i%per)*step});commit();
+ if(!matchMedia("(prefers-reduced-motion:reduce)").matches)f.querySelectorAll(".it").forEach(el=>{const a=old.get(key(el));if(!a)return;const dx=a[0]-el.offsetLeft,dy=a[1]-el.offsetTop;if(dx||dy)el.animate([{transform:`translate(${dx}px,${dy}px)`},{transform:"none"}],{duration:480,easing:"cubic-bezier(.2,1.15,.35,1)"})});
+ toast("Finder decluttered")}
 /* Stack: pile notes of the same color together */
 function toggleStack(){S.stacked=!S.stacked;openStack=null;commit();toast(S.stacked?"Notes stacked by color. Click a stack to open it.":"Notes unstacked")}
 const stkRender=()=>renderFinder();
@@ -546,18 +549,18 @@ $("#desk").addEventListener("pointerdown",e=>{if(e.button!==0||e.target.closest(
 /* dock */
 function pvHTML(n){if(n.pdf)return `<div class="dp mkp"><div class="pt"><div class="ptb"><u></u><u></u><u></u><b>${esc(label(n))}</b></div>${pdfIc(n)}</div></div>`;return `<div class="dp" style="--nc:${n.color}"><div class="pt"><div class="ptb"><u></u><u></u><u></u><b>${esc(label(n))}</b></div><div class="ed">${n.html}</div></div></div>`}
 function renderDock(){const d=$("#dock");const all=S.notes.filter(n=>!n.trashed&&(n.docked||wins[n.id])),dn=all.filter(n=>n.docked),pv=all.filter(n=>!n.docked),fd=S.folders.filter(f=>f.docked),ww=wins.wall,ti=S.timeDocked,fl=S.filesDocked||!!wins.files;const t=S.notes.some(n=>n.trashed);const tp=timeActive();lastSig=tp?tp.sig:"";
- d.innerHTML=(S.markDocked!==false?`<div class="di" data-mark="1" data-label="Mark"><div class="dii">${markIcon(50)}</div></div>`:"")+(fl?`<div class="di ${wins.files?"run":""}" data-files="files" data-label="Files"><div class="dii">${filesIcon(50)}</div></div>`:"")+dn.map(n=>`<div class="di ${wins[n.id]?"run":""}" data-nid="${n.id}" data-label="${esc(label(n))}"><div class="dii">${noteIc(n)}</div></div>`).join("")+fd.map(f=>`<div class="di ${wins["f"+f.id]?"run":""}" data-fid="${f.id}" data-label="${esc(f.name)}"><div class="dii">${dockFolder(f)}</div></div>`).join("")
+ d.innerHTML=(S.markDocked!==false?`<div class="di ${wins.markhome?"run":""}" data-mark="markhome" data-label="Mark"><div class="dii">${markIcon(50)}</div></div>`:"")+(fl?`<div class="di ${wins.files?"run":""}" data-files="files" data-label="Files"><div class="dii">${filesIcon(50)}</div></div>`:"")+dn.map(n=>`<div class="di ${wins[n.id]?"run":""}" data-nid="${n.id}" data-label="${esc(label(n))}"><div class="dii">${noteIc(n)}</div></div>`).join("")+fd.map(f=>`<div class="di ${wins["f"+f.id]?"run":""}" data-fid="${f.id}" data-label="${esc(f.name)}"><div class="dii">${dockFolder(f)}</div></div>`).join("")
  +(ti?`<div class="di ${wins.time?"run":""}" data-tm="time" data-label="Time"><div class="dii">${timeIcon(50)}</div></div>`:"")
  +(ww?`<div class="di run" data-wall="wall" data-label="Wallpapers"><div class="dii">${wallIc}</div></div>`:"")
  +((fl||dn.length||fd.length||ww||ti)&&(pv.length||tp)?'<div class="dsep"></div>':"")
  +pv.map(n=>`<div class="di pv run" data-nid="${n.id}" data-label="${esc(label(n))}"><div class="dii">${pvHTML(n)}</div></div>`).join("")
  +(tp?`<div class="di pv ${wins.time?"run":""}" data-tm="time" data-label="Time"><div class="dii"><div class="tp ${tp.ring?"ring":""}"><span class="tpa">${esc(tp.sub)}</span><b class="tpb" style="font-size:${tpFS(tp.big)}">${esc(tp.big)}</b>${tp.n>1?`<i>${tp.n}</i>`:""}</div></div></div>`:"")
  +'<div class="dsep"></div>'+`<div class="di ${wins.trash?"run":""}" id="dtrash" data-zone="trash" data-label="Trash"><div class="dii">${bin3(t)}</div></div>`;dpSync()}
-$("#dock").addEventListener("click",e=>{if(Date.now()-dragEnd<250)return;const di=e.target.closest(".di");if(!di)return;di.dataset.mark?markMenu(di.getBoundingClientRect().left,innerHeight-420):di.dataset.files?openFiles(di.getBoundingClientRect()):di.dataset.nid?openNote(di.dataset.nid,false,di.getBoundingClientRect()):di.dataset.tm?openTime(di.getBoundingClientRect()):di.dataset.fid?dpToggle(di.dataset.fid):di.dataset.wall?openWallpapers(di.getBoundingClientRect()):(closeFan(),openTrash())});
+$("#dock").addEventListener("click",e=>{if(Date.now()-dragEnd<250)return;const di=e.target.closest(".di");if(!di)return;di.dataset.mark?openMarkHome(di.getBoundingClientRect()):di.dataset.files?openFiles(di.getBoundingClientRect()):di.dataset.nid?openNote(di.dataset.nid,false,di.getBoundingClientRect()):di.dataset.tm?openTime(di.getBoundingClientRect()):di.dataset.fid?dpToggle(di.dataset.fid):di.dataset.wall?openWallpapers(di.getBoundingClientRect()):(closeFan(),openTrash())});
 $("#dock").addEventListener("mousemove",e=>document.querySelectorAll(".di .dii").forEach(i=>{const r=i.parentNode.getBoundingClientRect(),d=Math.abs(e.clientX-(r.left+r.width/2));i.style.transform=`scale(${1+.45*Math.max(0,1-d/110)})`}));
 $("#dock").addEventListener("mouseleave",()=>document.querySelectorAll(".di .dii").forEach(i=>i.style.transform=""));
 $("#dock").addEventListener("contextmenu",e=>{const di=e.target.closest(".di");e.preventDefault();e.stopPropagation();if(!di)return;
- if(di.dataset.mark)markMenu(e.clientX,e.clientY);
+ if(di.dataset.mark)showCtx(e.clientX,e.clientY,[{l:"Open",fn:()=>openMarkHome()},{l:"Remove from Dock",fn:()=>{S.markDocked=false;commit()}},...(wins.markhome?[{l:"Close",fn:()=>closeWin("markhome")}]:[])]);
  else if(di.dataset.nid){const n=note(di.dataset.nid);showCtx(e.clientX,e.clientY,[{l:"Open",fn:()=>openNote(n.id)},n.docked?{l:"Remove from Dock",fn:()=>{putItem(n,0,"root");commit()}}:{l:"Put in Dock",fn:()=>{putItem(n,0,"dock");commit()}},{l:"Put on Desktop",fn:()=>{putItem(n,0,"desk");commit()}},{l:"Show in Files",fn:()=>showInFiles(n,0)},...(wins[n.id]?[{l:"Close",fn:()=>closeWin(n.id)}]:[]),{sep:1},{l:"Move to Trash",fn:()=>trash(n)}])}
  else if(di.dataset.fid){const f=folder(di.dataset.fid);showCtx(e.clientX,e.clientY,[{l:"Open",fn:()=>openFolder(f.id)},...folderMenu(f)])}
  else if(di.dataset.files)showCtx(e.clientX,e.clientY,[{l:"Open",fn:()=>openFiles()},{l:S.filesDocked?"Remove from Dock":"Put in Dock",fn:()=>{S.filesDocked=!S.filesDocked;commit()}},...(wins.files?[{l:"Close",fn:()=>closeWin("files")}]:[])])
@@ -616,12 +619,12 @@ function menuItems(k){const tw=wins.time;
  if(k==="tdate"){const d=new Date(),f=o=>d.toLocaleDateString("en-US",o);return[{l:f({weekday:"long",month:"long",day:"numeric",year:"numeric"}),dis:1},{l:"Week "+(()=>{const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())),n=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-n);return Math.ceil(((t-Date.UTC(t.getUTCFullYear(),0,1))/864e5+1)/7)})()+" of the year",dis:1},{sep:1},{l:"Copy date",fn:()=>copyTxt(f({weekday:"long",month:"long",day:"numeric",year:"numeric"}))},{l:"Copy date (ISO)",fn:()=>copyTxt(d.toISOString().slice(0,10))}]}
  if(k==="ttime"){const d=new Date(),ts=d.toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit",second:"2-digit",hour12:!S.h24});return[{l:ts,dis:1},{sep:1},{l:"24-hour clock",ck:!!S.h24,fn:()=>{S.h24=!S.h24;tick();commit()}},{l:"Copy time",fn:()=>copyTxt(ts)},{sep:1},{l:"New alarm…",fn:()=>tw&&tw.create("alarm")},{l:"New timer…",fn:()=>tw&&tw.create("timer")},{l:S.time.sw.start?"Stop stopwatch":"Start stopwatch",fn:()=>tw&&tw.create("sw")}]}
  const n=curNote(),w=n&&wins[n.id];
- if(k==="file")return[{l:"Create new note",k:"Alt+N",fn:newHere},{l:"Create new folder",fn:()=>inBr()?wins[active].newFolder():newFolder()},{l:"Delete note",dis:!n,fn:()=>trash(n)},{sep:1},{l:"Export note",dis:!n,sub:n&&n.pdf?[{l:"As marked-up PDF",fn:()=>exportNote(n)}]:[{l:"As text (.txt)",fn:()=>exportNote(n,"txt")},{l:"As HTML (.html)",fn:()=>exportNote(n,"html")}]},{l:"Upload PDF\u2026",fn:upload},{l:"Import note…",fn:()=>$("#imp").click()},{sep:1},{l:"Exit",k:"Alt+W",dis:!active,fn:()=>closeWin(active)}];
+ if(k==="file")return[{l:"Create new note",k:"Alt+N",fn:newHere},{l:"Create new folder",fn:()=>inBr()?wins[active].newFolder():newFolder()},{l:"Delete note",dis:!n,fn:()=>trash(n)},{sep:1},{l:"Export note",dis:!n,sub:n&&n.pdf?[{l:"As marked-up PDF",fn:()=>exportNote(n)}]:[{l:"As text (.txt)",fn:()=>exportNote(n,"txt")},{l:"As HTML (.html)",fn:()=>exportNote(n,"html")}]},{l:"Import note…",fn:()=>$("#imp").click()},{sep:1},{l:"Exit",k:"Alt+W",dis:!active,fn:()=>closeWin(active)}];
  if(k==="edit")return[{l:"Change note color",dis:!n,sub:COLORS.map(c=>({l:`<i class="dot" style="background:${c[1]}"></i>${c[0]}`,ck:n&&n.color===c[1],fn:()=>{n.color=c[1];commit()}}))},{l:"Rename note",k:"F2",dis:!n,fn:()=>w.rename()},{l:"Search in note",k:"Ctrl+F",dis:!n,fn:()=>w.find()},{sep:1},{l:n&&n.docked?"Remove note from the Dock":"Put note in the Dock",dis:!n,fn:()=>{putItem(n,0,n.docked?"root":"dock");commit()}},{l:n&&n.desk?"Remove note from the Desktop":"Put note on the Desktop",dis:!n,fn:()=>{putItem(n,0,n.desk?"root":"desk");commit()}},{l:"Show in Files",dis:!n,fn:()=>showInFiles(n,0)}];
  if(k==="go"){const l=S.notes.filter(n=>!n.trashed).sort((a,b)=>label(a).localeCompare(label(b)));
-  const bw=inBr()?wins[active]:null,apps=[...(bw?[{l:"Back",k:"Alt+\u2190",dis:!bw.canBack(),fn:()=>bw.back()},{l:"Forward",k:"Alt+\u2192",dis:!bw.canFwd(),fn:()=>bw.fwd()},{l:"Enclosing Folder",k:"Alt+\u2191",dis:!bw.canUp(),fn:()=>bw.up()},{sep:1}]:[]),{l:"Apps",dis:1,hd:1},{l:`<span class="ai">${filesIcon(18)}</span>Files`,k:"Alt+F",ck:!!wins.files,fn:()=>openFiles()},{l:`<span class="ai">${markIcon(18)}</span>Mark`,fn:()=>setTimeout(()=>markMenu(innerWidth/2-110,80))},{l:`<span class="ai">${timeIcon(18)}</span>Time`,k:"Alt+T",ck:!!wins.time,fn:()=>openTime()},{l:`<span class="ai">${WALLI}</span>Wallpapers`,ck:!!wins.wall,fn:()=>openWallpapers()},{sep:1},{l:"Notes and PDFs",dis:1,hd:1}];
+  const bw=inBr()?wins[active]:null,apps=[...(bw?[{l:"Back",k:"Alt+\u2190",dis:!bw.canBack(),fn:()=>bw.back()},{l:"Forward",k:"Alt+\u2192",dis:!bw.canFwd(),fn:()=>bw.fwd()},{l:"Enclosing Folder",k:"Alt+\u2191",dis:!bw.canUp(),fn:()=>bw.up()},{sep:1}]:[]),{l:"Apps",dis:1,hd:1},{l:`<span class="ai">${filesIcon(18)}</span>Files`,k:"Alt+F",ck:!!wins.files,fn:()=>openFiles()},{l:`<span class="ai">${markIcon(18)}</span>Mark`,ck:!!wins.markhome,fn:()=>openMarkHome()},{l:`<span class="ai">${timeIcon(18)}</span>Time`,k:"Alt+T",ck:!!wins.time,fn:()=>openTime()},{l:`<span class="ai">${WALLI}</span>Wallpapers`,ck:!!wins.wall,fn:()=>openWallpapers()},{sep:1},{l:"Notes and PDFs",dis:1,hd:1}];
   return apps.concat(l.length?l.map(n=>{const fo=n.folder&&folder(n.folder);return{l:`<i class="dot" style="background:${n.color}"></i><span style="max-width:260px;overflow:hidden;text-overflow:ellipsis">${esc(label(n))}</span>${fo?`<span style="margin-left:auto;padding-left:22px;opacity:.5;font-size:11px">${esc(fo.name)}</span>`:""}`,ck:!!wins[n.id],fn:()=>openNote(n.id)}}):[{l:"No notes yet",dis:1}])}
- return[{l:"Note Control",k:"Alt+M",ck:multi,fn:toggleMulti},{l:"StageNote"+(stage?`<span style="margin-left:26px;opacity:.55">${Math.min(stageCount(),STAGE_MAX)}/${STAGE_MAX}</span>`:""),ck:stage,k:"Alt+G",fn:toggleStage},{sep:1},{l:"Full screen",k:"Alt+Enter",dis:!active,ck:active&&wins[active].el.classList.contains("full"),fn:()=>toggleFull(wins[active].el)},{l:"Split view",k:"Alt+S",dis:!curNote(),fn:()=>splitWith(active,"left")},{l:"Reset to default size",dis:!active,fn:resetSize},{sep:1},{l:"Toggle Dark Mode",k:"Alt+B",ck:isDark(),fn:()=>{S.dark=!isDark();applyTheme();save()}}]}
+ return[{l:"Note Control",k:"Alt+M",ck:multi,fn:toggleMulti},{l:"StageNote"+(stage?`<span style="margin-left:26px;opacity:.55">${Math.max(0,Math.min(stageCount(),STAGE_MAX)-1)}/${STAGE_MAX-1}</span>`:""),ck:stage,k:"Alt+G",fn:toggleStage},{sep:1},{l:"Full screen",k:"Alt+Enter",dis:!active,ck:active&&wins[active].el.classList.contains("full"),fn:()=>toggleFull(wins[active].el)},{l:"Split view",k:"Alt+S",dis:!curNote(),fn:()=>splitWith(active,"left")},{l:"Reset to default size",dis:!active,fn:resetSize},{sep:1},{l:"Toggle Dark Mode",k:"Alt+B",ck:isDark(),fn:()=>{S.dark=!isDark();applyTheme();save()}}]}
 document.querySelectorAll(".mbtn").forEach(b=>{const open=()=>{closeMenus();b.classList.add("open");openM=b.dataset.m;const m=menuEl(menuItems(b.dataset.m));document.body.append(m);if(b.dataset.m==="go"){m.style.maxHeight="calc(100vh - 60px)";m.style.overflowY="auto"}const r=b.getBoundingClientRect();m.style.left=r.left+"px";m.style.top=r.bottom+2+"px"};
  b.onclick=()=>openM===b.dataset.m?closeMenus():open();b.onmouseenter=()=>{if(openM&&openM!==b.dataset.m)open()}});
 document.addEventListener("pointerdown",e=>{if(!e.target.closest(".menu,.mbtn"))closeMenus()});
@@ -732,19 +735,37 @@ async function addPdf(file,where){const buf=await file.arrayBuffer();if(!new Tex
  if(where)where(n);commit();return n}
 function pickPdf(done){const i=document.createElement("input");i.type="file";i.accept="application/pdf,.pdf";i.multiple=true;i.onchange=()=>done([...i.files]);i.click()}
 async function addPdfs(files,where,open){const out=[];for(const f of files){const n=await addPdf(f,where);if(n)out.push(n)}if(open)out.forEach(n=>openNote(n.id));else if(out.length)toast(out.length>1?out.length+" PDFs added":"PDF added");return out}
-const upload=()=>pickPdf(f=>addPdfs(f,null,true));
-function markMenu(x,y){const l=S.notes.filter(n=>n.pdf&&!n.trashed).sort((a,b)=>b.updated-a.updated).slice(0,12);
- showCtx(x,y,[{l:"Upload PDF\u2026",fn:upload},{sep:1},...(l.length?l.map(n=>({l:esc(label(n)),ck:!!wins[n.id],fn:()=>openNote(n.id)})):[{l:"No PDFs yet",dis:1}]),{sep:1},{l:S.markDocked?"Remove Mark from Dock":"Put Mark in Dock",fn:()=>{S.markDocked=!S.markDocked;commit()}}])}
+/* Mark's home page is the one place to upload, search and open PDFs */
+const HOME_BRIDGE=`(()=>{const api=frameElement.__mark,$=i=>document.getElementById(i);
+ window.loadGalleryList=()=>api.list();window.openFromGallery=id=>api.open(id);
+ window.deleteFromGallery=(id,btn)=>{if(!btn.classList.contains("confirming")){btn.classList.add("confirming");btn.textContent="Trash?";setTimeout(()=>{btn.classList.remove("confirming");btn.textContent="\\uD83D\\uDDD1"},2800);return}api.trash(id)};
+ const inp=$("file-input-home");inp.multiple=true;inp.addEventListener("change",e=>{e.stopImmediatePropagation();const f=[...inp.files];inp.value="";api.add(f)},true);
+ addEventListener("dragover",e=>e.preventDefault(),true);addEventListener("drop",e=>{e.preventDefault();e.stopPropagation();$("home-empty").classList.remove("dragover");api.add([...e.dataTransfer.files])},true);
+ addEventListener("pointerdown",()=>api.focus(),true);addEventListener("keydown",e=>{if(e.altKey){e.preventDefault();api.key(e)}},true);
+ api.ready()})();`;
+const HOME_CSS="#app{display:none!important}#home-view{display:block!important;height:100%;overflow:auto}.home-inner{padding-top:24px}";
+const frameApi=id=>({focus(){if(active!==id)focusWin(id);closeMenus();dpClose();closeStack()},key(e){document.dispatchEvent(new KeyboardEvent("keydown",{key:e.key,code:e.code,altKey:true,ctrlKey:e.ctrlKey,shiftKey:e.shiftKey,bubbles:true,cancelable:true}))}});
+const pdfList=()=>S.notes.filter(n=>n.pdf&&!n.trashed).map(n=>({id:n.id,name:n.title||"Untitled",savedAt:n.updated,numPages:n.pages||"–",thumbnail:n.thumb}));
+const thumbing=new Set();
+async function makeThumb(n,W){if(n.thumb||thumbing.has(n.id)||!W.pdfjsLib)return;thumbing.add(n.id);try{const r=await PDFDB.get(n.id);if(!r){thumbing.delete(n.id);return}const d=await W.pdfjsLib.getDocument({data:new W.Uint8Array(new Uint8Array(r.buf))}).promise,pg=await d.getPage(1),v=pg.getViewport({scale:220/pg.getViewport({scale:1}).width}),c=W.document.createElement("canvas");c.width=v.width;c.height=v.height;await pg.render({canvasContext:c.getContext("2d"),viewport:v}).promise;n.thumb=c.toDataURL("image/jpeg",.62);n.pages=d.numPages;d.destroy();commit()}catch(e){}}
+function openMarkHome(rect){const id="markhome";if(wins[id])return revive(wins[id],id,rect);
+ const w=mkWin(id,"markhome",'<div class="tb"><div class="tl"><b></b><b></b><b></b></div><div class="ttl">Mark</div></div><div class="mkb"></div>',"mk"),el=w.el;
+ el.style.width=Math.min(760,innerWidth-24)+"px";el.style.height=Math.min(540,innerHeight-130)+"px";el.style.left=Math.max(8,(innerWidth-el.offsetWidth)/2)+"px";el.style.top=Math.max(32,(innerHeight-el.offsetHeight-80)/2)+"px";el.style.setProperty("--nc","#8e8e93");
+ const f=document.createElement("iframe");f.title="Mark home";let on=false,sig="";
+ w.refresh=()=>{if(!on)return;const l=pdfList(),k=JSON.stringify(l.map(x=>[x.id,x.name,x.savedAt,x.numPages,(x.thumbnail||"").length]));const W=f.contentWindow;if(k!==sig){sig=k;W.renderHomeGrid()}l.forEach(x=>makeThumb(note(x.id),W))};
+ f.__mark={...frameApi(id),list:()=>f.contentWindow.JSON.parse(JSON.stringify(pdfList())),open:i=>openNote(i),trash:i=>trash(note(i)),add:async files=>{const out=await addPdfs([...files],null,false);if(out.length===1)openNote(out[0].id)},ready(){on=true;w.refresh()}};
+ f.srcdoc=markDoc(HOME_BRIDGE,HOME_CSS);el.querySelector(".mkb").append(f);if(rect)genie(el,rect,false)}
 /* runs inside each Mark frame */
 const MARK_BRIDGE=`(()=>{const api=frameElement.__mark,$=i=>document.getElementById(i);let last="",ready=false;
  const data=()=>({pagesState:state.pagesState,bookmarks:state.bookmarks,currentPage:state.currentPage,scale:state.scale});
- const flush=()=>{if(!ready)return;const s=JSON.stringify(data());if(s!==last){last=s;api.save(JSON.parse(s),captureSmallThumbnail())}};
+ const flush=()=>{if(!ready)return;const s=JSON.stringify(data());if(s!==last){last=s;api.save(JSON.parse(s),captureSmallThumbnail(),state.numPages)}};
  window.saveToGallery=async()=>{commitEditIfAny();last="";flush();showToast("Saved","\\u2713")};
+ const g=$("btn-gallery"),h=g.cloneNode(true);g.replaceWith(h);h.title="Mark home";h.onclick=()=>{flush();api.home()};
  const b=$("btn-save"),c=b.cloneNode(true);b.replaceWith(c);c.title="Save (Ctrl+S)";c.onclick=()=>saveToGallery();
  window.MARK={flush,async open(buf,name,d){const u=new Uint8Array(new Uint8Array(buf)).buffer;await loadPdfFromArrayBuffer(u,name);if(!state.pdfDoc)return;
    if(d.pagesState){state.pagesState=dedupeElementIds(d.pagesState);state.bookmarks=d.bookmarks||{};state.scale=d.scale||state.scale}
    else{const p=await state.pdfDoc.getPage(1),w=$("canvas-scroll").clientWidth-48;state.scale=Math.max(.4,Math.min(1.2,w/p.getViewport({scale:1}).width))}
-   await renderThumbnails();await renderPage(Math.min(d.currentPage||1,state.numPages));updateBookmarksPanel();ready=true;last=JSON.stringify(data());api.save(data(),captureSmallThumbnail());setTimeout(fit,350)},
+   await renderThumbnails();await renderPage(Math.min(d.currentPage||1,state.numPages));updateBookmarksPanel();ready=true;last=JSON.stringify(data());api.save(data(),captureSmallThumbnail(),state.numPages);setTimeout(fit,350)},
   name(n){state.fileName=n;$("doc-name").textContent=n},search(){openSearchBar()},export(){exportPdf()}};
  setInterval(flush,600);
  addEventListener("pointerdown",()=>api.focus(),true);addEventListener("pointerup",()=>setTimeout(flush,50),true);
@@ -754,8 +775,8 @@ const MARK_BRIDGE=`(()=>{const api=frameElement.__mark,$=i=>document.getElementB
  addEventListener("resize",()=>{layout();clearTimeout(rt);rt=setTimeout(fit,350)});window.__fit=fit;
  if(!window.pdfjsLib||!window.PDFLib)showToast("Mark needs an internet connection","!");
  api.ready()})();`;
-const MARK_CSS="#home-view,#btn-gallery,.sidebar-footer,#dropzone{display:none!important}#logo-home-link{pointer-events:none}#toolbar{max-width:calc(100% - 96px);overflow-x:auto;scrollbar-width:none}#toolbar>*{flex:none}#sidebar{width:200px}.narrow #sidebar:not(.collapsed){position:absolute;left:0;top:0;bottom:0;background:#fffffff2}.narrow #toolbar{left:62px!important;right:8px;transform:none!important;max-width:none;justify-content:flex-start}.narrow #sidebar-toggle{z-index:30}.narrow #sidebar:not(.collapsed)~#stage-wrap #sidebar-toggle{left:204px}.narrow #page-indicator{left:8px!important;transform:none!important}.narrow #zoom-indicator{right:36px!important}#app{width:100%;height:100%}";
-const markDoc=()=>MARK_HTML.replace("</head>",()=>"<style>"+MARK_CSS+"</style></head>").replace(/<\/body>(?![\s\S]*<\/body>)/,()=>"<script>"+MARK_BRIDGE.replace(/\$\$/g,"$")+"<\/script></body>");
+const MARK_CSS="#home-view,.sidebar-footer,#dropzone{display:none!important}#logo-home-link{pointer-events:none}#toolbar{max-width:calc(100% - 96px);overflow-x:auto;scrollbar-width:none}#toolbar>*{flex:none}#sidebar{width:200px}.narrow #sidebar:not(.collapsed){position:absolute;left:0;top:0;bottom:0;background:#fffffff2}.narrow #toolbar{left:62px!important;right:8px;transform:none!important;max-width:none;justify-content:flex-start}.narrow #sidebar-toggle{z-index:30}.narrow #sidebar:not(.collapsed)~#stage-wrap #sidebar-toggle{left:204px}.narrow #page-indicator{left:8px!important;transform:none!important}.narrow #zoom-indicator{right:36px!important}#app{width:100%;height:100%}";
+const markDoc=(br=MARK_BRIDGE,css=MARK_CSS)=>MARK_HTML.replace("</head>",()=>"<style>"+css+"</style></head>").replace(/<\/body>(?![\s\S]*<\/body>)/,()=>"<script>"+br+"<\/script></body>");
 function openMark(id,rect){const n=note(id);if(wins[id])return revive(wins[id],id,rect);
  const w=mkWin(id,"note",`<div class="tb"><div class="tl"><b></b><b></b><b></b></div><input class="ttl" spellcheck="false" readonly></div><div class="mkb"><div class="mkm">Opening\u2026</div></div>`,"mk"),el=w.el,ti=el.querySelector(".ttl"),body=el.querySelector(".mkb");
  el.style.width=Math.min(860,innerWidth-24)+"px";el.style.height=Math.min(600,innerHeight-130)+"px";el.style.left=Math.max(8,Math.min(el.offsetLeft,innerWidth-el.offsetWidth-8))+"px";el.style.top=Math.max(32,Math.min(el.offsetTop,innerHeight-el.offsetHeight-96))+"px";
@@ -765,9 +786,8 @@ function openMark(id,rect){const n=note(id);if(wins[id])return revive(wins[id],i
  w.rename=()=>{ti.readOnly=false;ti.focus();ti.select()};w.find=()=>run(m=>m.search());w.export=()=>run(m=>m.export());w.flush=()=>{try{M&&M.flush()}catch(e){}};w.refresh();
  PDFDB.get(id).then(r=>{if(wins[id]!==w)return;if(!r){body.firstChild.textContent="This PDF\u2019s data is no longer stored in this browser.";return}rec=r;
   const f=document.createElement("iframe");f.title="Mark";
-  f.__mark={focus(){if(active!==id)focusWin(id);closeMenus();dpClose();closeStack()},
-   key(e){document.dispatchEvent(new KeyboardEvent("keydown",{key:e.key,code:e.code,altKey:true,ctrlKey:e.ctrlKey,shiftKey:e.shiftKey,bubbles:true,cancelable:true}))},
-   save(d,th){const changed=JSON.stringify(d.pagesState)!==JSON.stringify(rec.pagesState||{});Object.assign(rec,d);PDFDB.set(id,rec);const m=note(id);if(!m)return;if(th&&th!==m.thumb){m.thumb=th;if(changed)m.updated=Date.now();save();renderFinder();renderDock()}},
+  f.__mark={...frameApi(id),home:()=>openMarkHome(),
+   save(d,th,np){const changed=JSON.stringify(d.pagesState)!==JSON.stringify(rec.pagesState||{});Object.assign(rec,d);PDFDB.set(id,rec);const m=note(id);if(!m)return;if(np&&m.pages!==np){m.pages=np;save()}if(th&&th!==m.thumb){m.thumb=th;if(changed)m.updated=Date.now();save();renderFinder();renderDock()}},
    ready(){const m=f.contentWindow.MARK;m.open(rec.buf,note(id).title+".pdf",rec).then(()=>{M=m;body.querySelector(".mkm")?.remove();if(queued){queued(m);queued=null}})}};
   f.srcdoc=markDoc();body.append(f)}).catch(()=>{body.firstChild.textContent="Couldn\u2019t open this PDF."});
  if(rect)genie(el,rect,false)}
@@ -827,7 +847,7 @@ function openBrowser(id,loc0,rect){
  <button class="fb2" data-a="sb" title="Show or hide the sidebar"><svg viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="10" rx="2.2"/><path d="M6 3v10"/></svg></button>
  <div class="fnav"><button class="fb2" data-a="back" title="Back"><svg viewBox="0 0 16 16"><path d="M10 3L5 8l5 5"/></svg></button><button class="fb2" data-a="fwd" title="Forward"><svg viewBox="0 0 16 16"><path d="M6 3l5 5-5 5"/></svg></button></div>
  <div class="ttl fti"></div>
- <div class="fctl"><button class="fb2" data-a="up" title="Upload PDF"><svg viewBox="0 0 16 16"><path d="M8 10.5V3M5 5.5l3-3 3 3M3 10.5V13h10v-2.5"/></svg></button><div class="seg"><button data-v="icons" title="as Icons"><svg viewBox="0 0 16 16"><rect x="2.5" y="2.5" width="4.5" height="4.5" rx="1.2"/><rect x="9" y="2.5" width="4.5" height="4.5" rx="1.2"/><rect x="2.5" y="9" width="4.5" height="4.5" rx="1.2"/><rect x="9" y="9" width="4.5" height="4.5" rx="1.2"/></svg></button><button data-v="list" title="as List"><svg viewBox="0 0 16 16"><path d="M6 4h7.5M6 8h7.5M6 12h7.5"/><circle class="f" cx="2.8" cy="4" r=".9"/><circle class="f" cx="2.8" cy="8" r=".9"/><circle class="f" cx="2.8" cy="12" r=".9"/></svg></button></div>
+ <div class="fctl"><div class="seg"><button data-v="icons" title="as Icons"><svg viewBox="0 0 16 16"><rect x="2.5" y="2.5" width="4.5" height="4.5" rx="1.2"/><rect x="9" y="2.5" width="4.5" height="4.5" rx="1.2"/><rect x="2.5" y="9" width="4.5" height="4.5" rx="1.2"/><rect x="9" y="9" width="4.5" height="4.5" rx="1.2"/></svg></button><button data-v="list" title="as List"><svg viewBox="0 0 16 16"><path d="M6 4h7.5M6 8h7.5M6 12h7.5"/><circle class="f" cx="2.8" cy="4" r=".9"/><circle class="f" cx="2.8" cy="8" r=".9"/><circle class="f" cx="2.8" cy="12" r=".9"/></svg></button></div>
  <button class="fb2" data-a="filter" title="Filter and sort"><svg viewBox="0 0 16 16"><path d="M2.5 4h11M4.5 8h7M6.5 12h3"/></svg></button>
  <div class="fs"><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg><input data-q placeholder="Search" autocomplete="off" spellcheck="false"><button class="fx" data-a="clr" title="Clear">\u2715</button></div></div></div>
  <div class="fbody"><div class="fsb"></div><div class="fm"><div class="fsc"></div><div class="body"></div><div class="fpath"></div></div></div>`),el=w.el;
@@ -908,7 +928,7 @@ function openBrowser(id,loc0,rect){
   return[...(one?[{l:"Open",fn:()=>open1(one)}]:[]),{l:"Put on Desktop",fn:()=>mvAll(g,"desk")},{l:"Put in Dock",fn:()=>mvAll(g,"dock")},{l:"Move to",sub:moveSub(g)},
    ...(allN?[{l:"Change color",sub:colorSub(g)}]:[]),...(one&&one.f?folderStyle(one.o):[]),...(one?[{l:"Rename",fn:()=>rn(one)}]:[]),
    {sep:1},{l:one?(one.f?"Delete folder":"Move to Trash"):"Remove "+g.length+" items",fn:()=>trashItems(g)}]};
- const bgMenu=()=>[{l:"New Note",fn:()=>w.newNote()},{l:"New Folder",fn:()=>w.newFolder()},{l:"Upload PDF\u2026",fn:()=>w.upload()},{sep:1},{l:"as Icons",ck:s.view==="icons",fn:()=>setView("icons")},{l:"as List",ck:s.view==="list",fn:()=>setView("list")},{l:"Show Sidebar",ck:sbOn(),fn:toggleSb},{sep:1},{l:"Select All",fn:()=>main.querySelectorAll(".it").forEach(x=>x.classList.add("sel"))}];
+ const bgMenu=()=>[{l:"New Note",fn:()=>w.newNote()},{l:"New Folder",fn:()=>w.newFolder()},{sep:1},{l:"as Icons",ck:s.view==="icons",fn:()=>setView("icons")},{l:"as List",ck:s.view==="list",fn:()=>setView("list")},{l:"Show Sidebar",ck:sbOn(),fn:toggleSb},{sep:1},{l:"Select All",fn:()=>main.querySelectorAll(".it").forEach(x=>x.classList.add("sel"))}];
  const filterMenu=b=>{const r=b.getBoundingClientRect(),H=t=>({l:t,dis:1,hd:1});
   showCtx(r.left,r.bottom+4,[H("Sort by"),...[["name","Name",1],["updated","Date Modified",0],["created","Date Created",0],["color","Color",1],["kind","Kind",1]].map(k=>({l:k[1],ck:s.key===k[0],fn:()=>{s.key=k[0];s.asc=!!k[2];render()}})),
    {l:"Ascending",ck:s.asc,fn:()=>{s.asc=true;render()}},{l:"Descending",ck:!s.asc,fn:()=>{s.asc=false;render()}},{sep:1},
@@ -917,7 +937,7 @@ function openBrowser(id,loc0,rect){
    {l:"Reset Filters",dis:s.show==="all"&&!s.tag,fn:()=>{s.show="all";s.tag=null;render()}}])};
  /* events */
  q(".tb").addEventListener("click",e=>{const b=e.target.closest("[data-a],[data-v]");if(!b)return;if(b.dataset.v)return setView(b.dataset.v);const a=b.dataset.a;
-  if(a==="sb")toggleSb();else if(a==="back")back();else if(a==="fwd")fwd();else if(a==="filter")filterMenu(b);else if(a==="up")w.upload();else if(a==="clr"){inp.value="";s.q="";render();inp.focus()}});
+  if(a==="sb")toggleSb();else if(a==="back")back();else if(a==="fwd")fwd();else if(a==="filter")filterMenu(b);else if(a==="clr"){inp.value="";s.q="";render();inp.focus()}});
  inp.oninput=()=>{s.q=inp.value.trim();render()};
  inp.onkeydown=e=>{if(e.key==="Escape"){e.stopPropagation();inp.value="";s.q="";inp.blur();render()}};
  scEl.onclick=e=>{const b=e.target.closest("[data-sc]");if(b){s.scope=b.dataset.sc;render()}};
@@ -933,7 +953,6 @@ function openBrowser(id,loc0,rect){
   if(e.target.closest(".body")&&!e.target.closest(".lh"))showCtx(e.clientX,e.clientY,bgMenu())};
  w.newNote=()=>{const o={},l=s.loc;if(l.startsWith("f:"))o.folder=l.slice(2);else if(l==="dock")o.docked=true;else if(l==="desk")o.desk=true;else{o.desk=false;if(l.startsWith("tag:"))o.color=l.slice(4)}const n=newNote(o);openNote(n.id,true)};
  w.newFolder=()=>{const l=s.loc;if(/^(notes|recents|tag:)/.test(l))go("all");const f={id:uid(),name:"New Folder",created:Date.now(),parent:s.loc.startsWith("f:")?s.loc.slice(2):null,desk:s.loc==="desk",docked:s.loc==="dock"};S.folders.push(f);commit();rn({f:1,o:f})};
- w.upload=()=>pickPdf(f=>{const l=s.loc;if(/^(recents|folders|tag:)/.test(l))go("all");addPdfs(f,n=>{if(l.startsWith("f:"))putItem(n,0,"folder",l.slice(2));else if(l==="dock"||l==="desk")putItem(n,0,l)})});
  w.reveal=(o,isF)=>{const it=main.querySelector(`.it[data-${isF?"fid":"nid"}="${o.id}"]`);if(it){clearSel();it.classList.add("sel");it.scrollIntoView({block:"nearest"})}};
  w.refresh=()=>{if(isF&&!folder(id.slice(1)))return closeWin(id);if(main.querySelector("[contenteditable=true]"))return;render()};
  Object.assign(w,{go:l=>go(l),back,fwd,up,canBack:()=>s.hi>0,canFwd:()=>s.hi<s.hist.length-1,canUp:()=>s.loc.startsWith("f:"),search:()=>{inp.focus();inp.select()},selected:selItems});
@@ -1036,7 +1055,7 @@ tick();setInterval(tick,10000);
 function genie(el,rect,out,cb){el.style.animation="none";const r=el.getBoundingClientRect(),tx=rect.left+rect.width/2-(r.left+r.width/2),ty=rect.top+rect.height/2-(r.top+r.height/2);
  const sm={transform:`translate(${tx}px,${ty}px) scale(.06,.03)`,clipPath:"polygon(34% 0,66% 0,100% 100%,0 100%)",opacity:.25},fu={transform:"translate(0,0) scale(1,1)",clipPath:"polygon(0 0,100% 0,100% 100%,0 100%)",opacity:1};
  const a=el.animate(out?[fu,sm]:[sm,fu],{duration:out?240:300,easing:out?"cubic-bezier(.5,0,.8,.5)":"cubic-bezier(.2,.9,.3,1)",fill:"forwards"});a.onfinish=()=>{cb&&cb();a.cancel()}}
-function hideWin(id){const w=wins[id];if(!w||w.min)return;w.min=true;renderDock();const di=document.querySelector(`#dock [data-nid="${id}"],#dock [data-fid="${id.slice(1)}"],#dock [data-wall="${id}"],#dock [data-tm="${id}"],#dock [data-files="${id}"]`)||$("#dock");
+function hideWin(id){const w=wins[id];if(!w||w.min)return;w.min=true;renderDock();const di=document.querySelector(`#dock [data-nid="${id}"],#dock [data-fid="${id.slice(1)}"],#dock [data-wall="${id}"],#dock [data-tm="${id}"],#dock [data-files="${id}"],#dock [data-mark="${id}"]`)||$("#dock");
  genie(w.el,di.getBoundingClientRect(),true,()=>{w.el.style.display="none"});
  if(active===id){active=null;const rest=Object.keys(wins).filter(k=>!wins[k].min).sort((a,b)=>wins[b].el.style.zIndex-wins[a].el.style.zIndex)[0];rest?focusWin(rest):title();syncBar()}}
 /* like macOS: the full screen window slides in from the right as its own "space", and the desktop slides away to the left (and back again on exit) */
@@ -1097,12 +1116,12 @@ function exitStageOld(){stage=false;Object.keys(wins).forEach(k=>{const e=wins[k
 function toggleStage(){if(stage)return exitStage();if(multi)exitMulti();stage=true;layoutStage()}
 let peek=false;
 /* StageNote: the tray previews are capped in size (the window itself keeps its real size), and a session holds up to STAGE_MAX notes */
-const stageOn=new Set(),STAGE_MAX=10,TRAY_W=144,TRAY_H=104;
+const stageOn=new Set(),STAGE_MAX=8,/* the active session + 7 in the tray */TRAY_W=144,TRAY_H=104;
 const stageCount=()=>Object.keys(wins).filter(k=>wins[k].kind==="note"&&!wins[k].min).length;
 const trayScale=(e,n)=>Math.min(n>1?.14:.22,TRAY_W/n/e.offsetWidth,TRAY_H/e.offsetHeight);
 function enforceStage(){if(!stage)return;const l=Object.keys(wins).filter(k=>wins[k].kind==="note"&&!wins[k].min).sort((a,b)=>zi(b)-zi(a));if(l.length<=STAGE_MAX)return;
  const out=l.slice(STAGE_MAX);out.forEach(k=>{ungroup(k);const w=wins[k];w.sg=null;w.min=true;w.el.style.display="none";w.el.style.transform="";w.el.classList.remove("st","stm","sthide")});
- renderDock();syncBar();toast(out.length>1?`StageNote holds up to ${STAGE_MAX} notes. ${out.length} older notes were tucked into the Dock.`:`StageNote holds up to ${STAGE_MAX} notes. “${label(note(out[0])||{})}” was tucked into the Dock.`)}
+ renderDock();syncBar();toast(out.length>1?`The StageNote tray holds up to ${STAGE_MAX-1} notes. ${out.length} older notes were tucked into the Dock.`:`The StageNote tray holds up to ${STAGE_MAX-1} notes. “${label(note(out[0])||{})}” was tucked into the Dock.`)}
 const zi=k=>wins[k].el._z!=null?wins[k].el._z:+wins[k].el.style.zIndex;
 function unitOf(k){const g=wins[k].grp;return g?Object.keys(wins).filter(x=>wins[x].grp===g&&!wins[x].min).sort((a,b)=>(wins[a].side||0)-(wins[b].side||0)):[k]}
 function ungroupOld(id){const g=wins[id]&&wins[id].grp;if(g)Object.values(wins).forEach(x=>{if(x.grp===g)x.grp=null})}
@@ -1127,14 +1146,10 @@ function layoutStage(){enforceStage();const l=Object.keys(wins).filter(k=>!wins[
  const ts=(e,u)=>u.casc?trayScale(e,1)*.85:trayScale(e,u.length),avail=innerHeight-28-150;let tot=0;
  const uh=units.map(u=>{const h=Math.max(...u.map(k=>wins[k].el.offsetHeight*ts(wins[k].el,u)))+(u.casc?10*(u.length-1):0);tot+=h+14;return h});
  const fy=Math.min(1,avail/Math.max(tot,1));let y=70;
- /* a crowded tray switches to two columns so up to 10 sessions stay readable and never overlap */
- const two=units.length>1&&(units.length>5||fy<.8),rowH=two?Math.min(TRAY_H,avail/Math.ceil(units.length/2)-12):0;
- units.forEach((u,i)=>{const c=two?i%2:0,cs=u.casc?10*(u.length-1):0,uw=two?u.reduce((a,k)=>u.casc?Math.max(a,wins[k].el.offsetWidth):a+wins[k].el.offsetWidth,0):0,uhh=two?Math.max(...u.map(k=>wins[k].el.offsetHeight)):0;
-  const fit=two?Math.min((94-(u.casc?16*(u.length-1):6*(u.length-1)))/uw,(rowH-cs)/uhh):0;if(two)y=70+Math.floor(i/2)*(rowH+12);
-  let x=two?12+c*104:18;u.forEach((k,j)=>{const e=wins[k].el,s=two?Math.max(.02,fit):ts(e,u)*fy;e.style.animation="none";
+ units.forEach((u,i)=>{let x=18;u.forEach((k,j)=>{const e=wins[k].el,s=ts(e,u)*fy;e.style.animation="none";
   if(peek&&fm){if(e._z==null)e._z=e.style.zIndex;e.style.zIndex=4500}else if(e._z!=null){e.style.zIndex=e._z;e._z=null}
   const dy=y+(u.casc?j*10:0)+e.offsetHeight*s/2-(e.offsetTop+e.offsetHeight/2);e.classList.add("st");if(fm&&!peek)e.classList.add("sthide");
-  e.style.transform=`translate(${x-e.offsetLeft}px,${dy}px) perspective(800px) rotateY(28deg) scale(${s})`;x+=u.casc?16:e.offsetWidth*s+6});if(!two)y+=(uh[i]+14)*fy})}
+  e.style.transform=`translate(${x-e.offsetLeft}px,${dy}px) perspective(800px) rotateY(28deg) scale(${s})`;x+=u.casc?16:e.offsetWidth*s+6});y+=(uh[i]+14)*fy})}
 function exitStage(){stage=false;peek=false;stageOn.clear();Object.values(wins).forEach(w=>w.sg=null);Object.values(wins).forEach(w=>{const e=w.el;e.classList.remove("st","stm","sthide");e.style.transform="";if(e._z!=null){e.style.zIndex=e._z;e._z=null}});
  new Set(Object.values(wins).map(w=>w.grp).filter(Boolean)).forEach(g=>{const ids=Object.keys(wins).filter(k=>wins[k].grp===g&&!wins[k].min).sort((a,b)=>(wins[a].side||0)-(wins[b].side||0));if(ids.length>1)tileGroup(ids,6)})}
 document.addEventListener("mousemove",e=>{if(!stage||multi)return;const m=active&&wins[active];if(!(m&&isFS(m.el))){if(peek){peek=false;layoutStage()}return}
@@ -1144,7 +1159,7 @@ function syncBar(){const mb=$("#mb"),w=active&&wins[active],f=w&&!w.min&&isFS(w.
  const solo=!!(f&&!w.grp&&fk&&w.el.classList.contains("full"));
  Object.values(wins).forEach(x=>x.el.classList.remove("bi","mbrow"));
  /* Files and folder windows keep the menu bar on its own row, above their toolbar */
- const unit=f?Object.values(wins).filter(x=>x===w||(w.grp&&x.grp===w.grp&&!x.min&&isFS(x.el))):[],row=unit.some(x=>BR(x.kind));
+ const unit=f?Object.values(wins).filter(x=>x===w||(w.grp&&x.grp===w.grp&&!x.min&&isFS(x.el))):[],row=unit.some(x=>BR(x.kind)||x.kind==="markhome");
  if(row)unit.forEach(x=>x.el.classList.add("mbrow"));mb.classList.toggle("row",row);
  if(solo){const tb=w.el.querySelector(".tb");if(mb.parentNode!==tb)tb.append(mb);mb.classList.add("inwin");w.el.classList.add("bi")}
  else{if(mb.parentNode!==$("#desk"))$("#desk").prepend(mb);mb.classList.remove("inwin")}
