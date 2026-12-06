@@ -422,6 +422,22 @@ body.pd iframe,.win.mc iframe,.win.st iframe,.win.dragging iframe,.win.min ifram
 .wbb{flex:1;min-height:0;position:relative;background:#fff}
 .wbb iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
 .win.web:not(.act) .wbb iframe{pointer-events:none}
+.wpg{position:absolute;inset:0;z-index:3;overflow:auto;background:var(--win);padding:22px 24px 28px;overscroll-behavior:contain}
+.wpg .wcn{max-width:680px;margin:0 auto}
+.wpg h2{margin:0 0 4px;font-size:18px}.wpg .wmu{color:var(--muted);font-size:12.5px;margin:0 0 16px}
+.wri{position:relative;padding:10px 40px 10px 12px;border-radius:10px;cursor:pointer}
+.wri:hover,.wri:focus-visible{background:rgba(128,128,128,.12);outline:none}
+.wri b{display:block;font-size:15px;color:var(--acc);font-weight:600}
+.wri small{display:block;color:var(--muted);font-size:11.5px;margin:1px 0 3px}
+.wri p{margin:0;font-size:13px;line-height:1.45;opacity:.85}
+.wri .wrx{position:absolute;right:6px;top:8px;width:28px;height:28px;border-radius:8px;border:0;background:none;color:var(--muted);cursor:pointer;font-size:14px}
+.wri .wrx:hover{background:rgba(128,128,128,.2)}
+.wtg{display:inline-block;font-size:10.5px;padding:1px 6px;border-radius:6px;background:rgba(128,128,128,.18);color:var(--muted);margin-left:6px;vertical-align:1px}
+.wex{margin-top:18px;padding-top:14px;border-top:1px solid rgba(128,128,128,.25);font-size:12.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.wbt{border:0;border-radius:8px;padding:7px 13px;font:inherit;font-size:13px;cursor:pointer;background:rgba(128,128,128,.2);color:inherit}
+.wbt.p{background:var(--acc);color:#fff}
+.wfb{text-align:center;max-width:420px;margin:7vh auto 0}.wfb svg{width:54px;height:54px;color:var(--muted)}
+.wfb p{color:var(--muted);line-height:1.5}.wfb .wbs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}
 .wld{position:absolute;left:0;top:0;width:100%;height:2px;z-index:2;background:var(--acc);transform:scaleX(0);transform-origin:left;opacity:0;pointer-events:none}
 .wld.on{opacity:1;animation:wld 1.4s ease-in-out infinite}
 @keyframes wld{0%{transform:scaleX(0);transform-origin:left}50%{transform:scaleX(1);transform-origin:left}51%{transform:scaleX(1);transform-origin:right}100%{transform:scaleX(0);transform-origin:right}}
@@ -1408,7 +1424,7 @@ document.addEventListener("pointerdown",e=>{const it=e.target.closest("#fin .it[
  addEventListener("pointermove",mv);addEventListener("pointerup",up)});
 
 /* ===== 2.1: Browser. A lightweight web window with an address/search bar, back/forward, reload and an iframe ===== */
-const WENG={ddg:["DuckDuckGo","https://html.duckduckgo.com/html/?q="],google:["Google","https://www.google.com/search?igu=1&q="],bing:["Bing","https://www.bing.com/search?q="],brave:["Brave Search","https://search.brave.com/search?q="],wiki:["Wikipedia","https://en.wikipedia.org/w/index.php?search="]};
+const WENG={dn:["Built-in results",""],ddg:["DuckDuckGo","https://html.duckduckgo.com/html/?q="],google:["Google","https://www.google.com/search?igu=1&q="],bing:["Bing","https://www.bing.com/search?q="],brave:["Brave Search","https://search.brave.com/search?q="],wiki:["Wikipedia","https://en.wikipedia.org/w/index.php?search="]};
 const WLINKS=[["Wikipedia","https://en.wikipedia.org/","#6e6e73"],["DuckDuckGo","https://duckduckgo.com/","#de5833"],["OpenStreetMap","https://www.openstreetmap.org/","#30a14e"],["Internet Archive","https://archive.org/","#5e5ce6"],["MDN Web Docs","https://developer.mozilla.org/","#0a84ff"],["Hacker News","https://news.ycombinator.com/","#ff6600"]];
 const WI={host:""};
 const webHost=u=>{try{return new URL(u).hostname.replace(/^www\./,"")}catch(e){return""}};
@@ -1423,7 +1439,24 @@ function webNorm(q){q=(q||"").trim();if(!q)return"";
  if(!/\s/.test(q)&&!scheme){
   if(/^(localhost|(\d{1,3}\.){3}\d{1,3})(:\d+)?([/?#]|$)/i.test(q)){try{return new URL("http://"+q).href}catch(e){}}
   else if(/^[^\s/?#]+\.[a-z]{2,}(:\d+)?([/?#]|$)/i.test(q)){try{return new URL("https://"+q).href}catch(e){}}}
- return(WENG[S.webEng]||WENG.ddg)[1]+encodeURIComponent(q)}
+ const eg=S.webEng||"dn";if(eg==="dn"||!WENG[eg])return"dn:s:"+q;return WENG[eg][1]+encodeURIComponent(q)}
+const WBLOCK=/(^|\.)(google\.[a-z.]+|facebook\.com|instagram\.com|x\.com|twitter\.com|linkedin\.com|github\.com|youtube\.com|reddit\.com|amazon\.[a-z.]+|netflix\.com|bing\.com|search\.brave\.com|stackoverflow\.com|nytimes\.com|paypal\.com|whatsapp\.com|tiktok\.com|pinterest\.com|chatgpt\.com|claude\.ai|discord\.com|twitch\.tv|spotify\.com|microsoft\.com|live\.com|office\.com|zoom\.us|dropbox\.com|medium\.com)$/i;
+/* sites known to refuse framing (X-Frame-Options / CSP frame-ancestors). Pages can't read another site's headers, so this list plus a load timeout is the best a browser page can do */
+const webBlocked=u=>{const h=webHost(u);if(!h||u.startsWith(WENG.google[1]))return false;if(/(^|\.)youtube\.com$/i.test(h)&&/^\/embed\//.test(new URL(u).pathname))return false;return WBLOCK.test(h)};
+const isSrch=u=>u.startsWith("dn:s:"),srchQ=u=>u.slice(5);
+const WSC=new Map();/* query -> results, so Back to a search is instant */
+async function webSearch(q){if(WSC.has(q))return WSC.get(q);
+ const c=new AbortController(),t=setTimeout(()=>c.abort(),9000),e=encodeURIComponent(q),o={signal:c.signal};
+ const j=u=>fetch(u,o).then(r=>{if(!r.ok)throw 0;return r.json()});
+ const [wk,dd]=await Promise.allSettled([j("https://en.wikipedia.org/w/api.php?action=query&list=search&srlimit=10&format=json&origin=*&srsearch="+e),j("https://api.duckduckgo.com/?format=json&no_html=1&skip_disambig=1&q="+e)]);clearTimeout(t);
+ if(wk.status!=="fulfilled"&&dd.status!=="fulfilled")throw new Error("offline");
+ const R=[],seen=new Set(),add=(t,u,s,src)=>{if(!t||!/^https?:/.test(u||"")||seen.has(u))return;seen.add(u);R.push({t,u,s:s||"",src})};
+ const txt=h=>new DOMParser().parseFromString(h||"","text/html").body.textContent;
+ if(dd.status==="fulfilled"){const d=dd.value;add(d.Heading,d.AbstractURL,d.AbstractText,"DuckDuckGo");
+  (d.Results||[]).forEach(r=>add(txt(r.Text).slice(0,70),r.FirstURL,txt(r.Text),"DuckDuckGo"));
+  const fl=a=>a.flatMap(x=>x.Topics?fl(x.Topics):[x]);fl(d.RelatedTopics||[]).slice(0,6).forEach(r=>add((r.Text||"").split(" - ")[0].slice(0,80),r.FirstURL,r.Text,"DuckDuckGo"))}
+ if(wk.status==="fulfilled")((wk.value.query||{}).search||[]).forEach(r=>add(r.title,"https://en.wikipedia.org/wiki/"+encodeURIComponent(r.title.replace(/ /g,"_")),txt(r.snippet),"Wikipedia"));
+ WSC.set(q,R);return R}
 function openWeb(rect,focusAddr,url){const id="web";
  if(wins[id]){revive(wins[id],id,rect);if(url)wins[id].go(url);if(focusAddr)wins[id].focusAddr();return}
  const IC=p=>`<svg viewBox="0 0 16 16">${p}</svg>`;
@@ -1432,30 +1465,47 @@ function openWeb(rect,focusAddr,url){const id="web";
   <button class="fb2" data-a="reload" title="Reload (Alt+R)">${IC('<path d="M13 8a5 5 0 1 1-1.6-3.7"/><path d="M13 2.5v3h-3"/>')}</button>
   <div class="fs wad">${IC('<circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/>')}<input spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Search or enter website" aria-label="Address"><button class="fx" tabindex="-1" title="Clear">\u2715</button></div>
   <button class="fb2" data-a="more" title="More">${IC('<path d="M3.5 8h.01M8 8h.01M12.5 8h.01" stroke-width="2.6"/>')}</button></div>
-  <div class="wbb"><div class="wld"></div><div class="wst"><div class="wsh">${webGlobe(60)}<h2>Browser</h2><p>Search the web or type a website address.</p></div><div class="wgr">${WLINKS.map(l=>`<button class="wtl" data-u="${l[1]}"><i style="background:${l[2]}">${l[0][0]}</i><span>${l[0]}</span></button>`).join("")}</div><p class="wnt">Some sites don&rsquo;t allow being shown inside other pages. If a page stays blank, use &ldquo;Open in new tab&rdquo;.</p></div></div>
+  <div class="wbb"><div class="wld"></div><div class="wst"><div class="wsh">${webGlobe(60)}<h2>Browser</h2><p>Search the web or type a website address.</p></div><div class="wgr">${WLINKS.map(l=>`<button class="wtl" data-u="${l[1]}"><i style="background:${l[2]}">${l[0][0]}</i><span>${l[0]}</span></button>`).join("")}</div><p class="wnt">Some sites don&rsquo;t allow being shown inside other pages. Those open with an &ldquo;Open in new tab&rdquo; option instead.</p></div></div>
   <div class="wft"><span class="wsx"></span><button class="wop" title="Some sites don\u2019t allow being embedded">Blank page? Open in new tab \u2197</button></div>`,"web"),el=w.el;
  const q=s=>el.querySelector(s),inp=q(".wad input"),wad=q(".wad"),bb=q(".wbb"),st=q(".wst"),ld=q(".wld"),sx=q(".wsx");
  el.style.width=Math.min(860,innerWidth-24)+"px";el.style.height=Math.min(580,innerHeight-130)+"px";
  el.style.left=Math.max(8,Math.min(el.offsetLeft,innerWidth-el.offsetWidth-8))+"px";el.style.top=Math.max(32,Math.min(el.offsetTop,innerHeight-el.offsetHeight-96))+"px";
- let h=[""],i=0,f=null,lt=0;/* history: "" is the start page */
+ let h=[""],i=0,f=null,lt=0,pg=null,tok=0;/* history: "" is the start page */
  const cur=()=>h[i]||"";
- const drop=()=>{clearTimeout(lt);ld.classList.remove("on");if(f){f.onload=null;f.remove();f=null}};
+ const drop=()=>{tok++;if(pg){pg.remove();pg=null}clearTimeout(lt);ld.classList.remove("on");if(f){f.onload=null;f.remove();f=null}};
  const sync=()=>{q('[data-a="back"]').disabled=i<=0;q('[data-a="fwd"]').disabled=i>=h.length-1;q('[data-a="reload"]').disabled=!cur();
-  inp.value=cur();wad.classList.toggle("has",!!cur());st.style.display=cur()?"none":"";el.classList.toggle("wh",!cur());sx.textContent=cur()?webHost(cur()):""};
+  inp.value=isSrch(cur())?srchQ(cur()):cur();wad.classList.toggle("has",!!cur());st.style.display=cur()?"none":"";el.classList.toggle("wh",!cur());sx.textContent=isSrch(cur())?"Search":cur()?webHost(cur()):""};
  /* every visit gets a fresh frame: it keeps the page's own history out of DockNotes and makes Reload trivial */
- function show(){drop();const u=cur();WI.host=webHost(u);sync();
-  if(u){f=document.createElement("iframe");f.title="Browser page";f.setAttribute("sandbox","allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox");f.allow="fullscreen";f.referrerPolicy="strict-origin-when-cross-origin";
-   ld.classList.add("on");const mine=f;f.onload=()=>{if(f===mine)ld.classList.remove("on")};lt=setTimeout(()=>ld.classList.remove("on"),15000);f.src=u;bb.append(f)}
+ const mkpg=()=>{pg=document.createElement("div");pg.className="wpg";bb.append(pg);return pg};
+ const pgx=e=>{const x=e.target.closest("[data-x]");if(x){e.stopPropagation();window.open(x.dataset.x,"_blank","noopener,noreferrer");return true}return false};
+ /* graceful fallback when a site refuses to be embedded (or never loads) */
+ function fallback(u,slow){const hs=webHost(u),p=mkpg();
+  p.innerHTML=`<div class="wfb">${webGlobe(54)}<h2>${esc(hs)} ${slow?"is taking a while":"can\u2019t be shown here"}</h2><p>${slow?"This site may not allow being embedded in another page.":"This site doesn\u2019t allow being displayed inside other pages."} You can open it in a new browser tab instead.</p><div class="wbs"><button class="wbt p" data-x="${esc(u)}">Open in new tab \u2197</button><button class="wbt" data-t="1">${slow?"Keep waiting":"Try embedding anyway"}</button>${i>0?'<button class="wbt" data-b="1">Go back</button>':""}</div></div>`;
+  p.onclick=e=>{if(pgx(e))return;const b=e.target.closest("button");if(!b)return;if(b.dataset.b)w.back();else if(b.dataset.t){if(slow){p.remove();pg=null}else{frame(u)}}}}
+ async function results(q){const p=mkpg(),my=tok;p.innerHTML=`<div class="wcn"><h2>${esc(q)}</h2><p class="wmu">Searching\u2026</p></div>`;ld.classList.add("on");
+  let R=null,err=0;try{R=await webSearch(q)}catch(e){err=1}
+  if(my!==tok)return;ld.classList.remove("on");
+  const eng=["google","bing","ddg","brave"].map(k=>`<button class="wbt" data-x="${esc(WENG[k][1]+encodeURIComponent(q))}">${WENG[k][0]} \u2197</button>`).join("");
+  p.innerHTML=`<div class="wcn"><h2>${esc(q)}</h2><p class="wmu">${err?"Couldn\u2019t reach the search services. Check your connection and try again.":R.length?R.length+" results \u00b7 Wikipedia & DuckDuckGo":"No results found. Try different words, or search the full web below."}</p>`
+   +(R||[]).map(r=>`<div class="wri" tabindex="0" data-u="${esc(r.u)}"><b>${esc(r.t)}${webBlocked(r.u)?'<span class="wtg">opens externally</span>':""}</b><small>${esc(webHost(r.u))} \u00b7 ${r.src}</small>${r.s?`<p>${esc(r.s.length>220?r.s.slice(0,220)+"\u2026":r.s)}</p>`:""}<button class="wrx" data-x="${esc(r.u)}" title="Open in new tab">\u2197</button></div>`).join("")
+   +`<div class="wex"><span>Search the full web:</span>${eng}</div></div>`;
+  p.onclick=e=>{if(pgx(e))return;const r=e.target.closest("[data-u]");if(r)nav(r.dataset.u)};
+  p.onkeydown=e=>{if(e.key==="Enter"){const r=e.target.closest("[data-u]");if(r)nav(r.dataset.u)}}}
+ function show(){drop();const u=cur();WI.host=isSrch(u)?"Search":webHost(u);sync();
+  if(isSrch(u))results(srchQ(u));else if(u&&webBlocked(u))fallback(u);else if(u)frame(u);
   renderDock()}
+ function frame(u){drop();
+  if(u){f=document.createElement("iframe");f.title="Browser page";f.setAttribute("sandbox","allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox");f.allow="fullscreen";f.referrerPolicy="strict-origin-when-cross-origin";
+   ld.classList.add("on");const mine=f;f.onload=()=>{if(f===mine){clearTimeout(lt);ld.classList.remove("on")}};lt=setTimeout(()=>{ld.classList.remove("on");if(f===mine)fallback(u,1)},10000);f.src=u;bb.append(f)}}
  const nav=v=>{const u=webNorm(v);if(!u)return;if(u===cur())return show();h=h.slice(0,i+1);h.push(u);i=h.length-1;show()};
- const ext=()=>{const u=cur();if(u)window.open(u,"_blank","noopener,noreferrer")};
+ const ext=()=>{let u=cur();if(isSrch(u))u=WENG.ddg[1].replace("html.","")+encodeURIComponent(srchQ(u));if(u)window.open(u,"_blank","noopener,noreferrer")};
  w.back=()=>{if(i>0){i--;show()}};w.fwd=()=>{if(i<h.length-1){i++;show()}};w.reload=()=>{if(cur())show()};
  w.canBack=()=>i>0;w.canFwd=()=>i<h.length-1;w.go=nav;w.focusAddr=()=>{inp.focus();inp.select()};
  w.home=()=>{if(!cur())return;h=h.slice(0,i+1);h.push("");i=h.length-1;show()};
  q(".tb").addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b||b.disabled)return;const a=b.dataset.a;
   if(a==="back")w.back();else if(a==="fwd")w.fwd();else if(a==="reload")w.reload();
   else{const r=b.getBoundingClientRect();showCtx(r.left,r.bottom+4,[{l:"Home",dis:!cur(),fn:w.home},{l:"Open in new tab",dis:!cur(),fn:ext},{l:"Copy address",dis:!cur(),fn:()=>copyTxt(cur())},{sep:1},
-   {l:"Search engine",sub:Object.keys(WENG).map(k=>({l:WENG[k][0],ck:(S.webEng||"ddg")===k,fn:()=>{S.webEng=k;save()}}))},{sep:1},
+   {l:"Search engine",sub:Object.keys(WENG).map(k=>({l:WENG[k][0],ck:(S.webEng||"dn")===k,fn:()=>{S.webEng=k;save()}}))},{sep:1},
    {l:S.webDocked?"Remove from Dock":"Keep in Dock",fn:()=>{S.webDocked=!S.webDocked;commit()}}])}});
  q(".fx").onclick=()=>{inp.value="";wad.classList.remove("has");inp.focus()};
  inp.onfocus=()=>setTimeout(()=>inp.select());inp.oninput=()=>wad.classList.toggle("has",!!inp.value);
