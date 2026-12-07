@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>DockNotes 3.1</title>
+<title>DockNotes 3.1.5</title>
 <meta name="theme-color" content="#ff375f">
 <meta name="application-name" content="DockNotes"><meta name="apple-mobile-web-app-title" content="DockNotes">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
@@ -384,6 +384,7 @@ select.tm-txt{cursor:pointer;-webkit-appearance:none;appearance:none;text-align-
 .cc-sz input{flex:1;min-width:0;margin:0;accent-color:var(--acc);cursor:pointer}
 .cc-tk{display:flex;justify-content:space-between;margin:6px 26px 0 22px}.cc-tk i{width:4px;height:4px;border-radius:50%;background:var(--muted);opacity:.5}.cc-tk i.on{background:var(--acc);opacity:1}
 .cc-bk{display:grid;grid-template-columns:1fr 1fr;gap:10px}.cc-bk .cc-b{min-height:48px;padding:8px 10px}.cc-bk .cc-b i{width:30px;height:30px}.cc-bk .cc-b i svg{width:16px;height:16px}
+.cc-rl{width:100%}
 .cc-note{font-size:11px;color:var(--muted);margin:8px 4px 0;line-height:1.35}
 /* ===== 1.9: touch-fluid windows ===== */
 .tb,.rz{touch-action:none}
@@ -1371,7 +1372,7 @@ const CCI={dark:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 14.
 const UIZ=[[.85,"Smallest"],[.92,"Small"],[1,"Default"],[1.12,"Large"],[1.25,"Largest"]],uizIdx=()=>{const v=+S.uiz;return v>=0&&v<=4?v:2};
 function applyUI(){document.documentElement.style.setProperty("--z",UIZ[uizIdx()][0])}
 applyUI();
-Object.assign(CCI,{mn:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="4" width="8" height="7" rx="1.6"/><rect x="13" y="4" width="8" height="7" rx="1.6"/><rect x="3" y="13" width="8" height="7" rx="1.6"/><rect x="13" y="13" width="8" height="7" rx="1.6"/></svg>',bk:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/></svg>',rs:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7.5 8.5L12 4l4.5 4.5M5 19.5h14"/></svg>'});
+Object.assign(CCI,{rl:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg>',mn:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="4" width="8" height="7" rx="1.6"/><rect x="13" y="4" width="8" height="7" rx="1.6"/><rect x="3" y="13" width="8" height="7" rx="1.6"/><rect x="13" y="13" width="8" height="7" rx="1.6"/></svg>',bk:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/></svg>',rs:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7.5 8.5L12 4l4.5 4.5M5 19.5h14"/></svg>'});
 function ccHTML(){const T=[["dark","Dark Mode",isDark(),isDark()?"On":"Off"],["stage","Stage Manager",stage,stage?"On":"Off"],["mn","Notexposé",multi,multi?"On":"Open"],["full","Full Screen",osFull(),osFull()?"Exit":"Enter"]],u=uizIdx();
  return`<div class="cc-t">Control Center</div><div class="cc-g">`+T.map(x=>`<button class="cc-b ${x[2]?"on":""}" data-cc="${x[0]}"><i>${CCI[x[0]]}</i><span><b>${x[1]}</b><small>${x[3]}</small></span></button>`).join("")+`</div>`
  +`<div class="cc-sec"><div class="cc-h"><span>Desks</span><em>${S.desks.length} of ${MAXD}</em></div><div class="cc-card"><div class="cc-dks">`
@@ -1379,7 +1380,8 @@ function ccHTML(){const T=[["dark","Dark Mode",isDark(),isDark()?"On":"Off"],["s
  +(S.desks.length<MAXD?`<div class="cc-dk add" data-cc="newdesk" title="New Desk"><div class="dkt">+</div><b>New</b></div>`:"")
  +`</div></div></div>`
  +`<div class="cc-sec"><div class="cc-h"><span>UI Size</span><em id="cczl">${UIZ[u][1]}</em></div><div class="cc-card"><div class="cc-sz"><span class="a1">A</span><input type="range" id="ccz" min="0" max="4" step="1" value="${u}" aria-label="UI size"><span class="a2">A</span></div><div class="cc-tk">${UIZ.map((_,i)=>`<i class="${i===u?"on":""}"></i>`).join("")}</div></div></div>`
- +`<div class="cc-sec"><div class="cc-h"><span>Backup</span></div><div class="cc-bk"><button class="cc-b" data-cc="backup"><i>${CCI.bk}</i><span><b>Back up</b><small>Save a file</small></span></button><button class="cc-b" data-cc="restore"><i>${CCI.rs}</i><span><b>Restore</b><small>Open a file</small></span></button></div><div class="cc-note">Notes, folders, tags, wallpaper, Dock, Desktop, Stacks, Desks and Trash in one file. Use it to protect your data or move it to another device.</div></div>`}
+ +`<div class="cc-sec"><div class="cc-h"><span>Backup</span></div><div class="cc-bk"><button class="cc-b" data-cc="backup"><i>${CCI.bk}</i><span><b>Back up</b><small>Save a file</small></span></button><button class="cc-b" data-cc="restore"><i>${CCI.rs}</i><span><b>Restore</b><small>Open a file</small></span></button></div><div class="cc-note">Notes, folders, tags, wallpaper, Dock, Desktop, Stacks, Desks and Trash in one file. Use it to protect your data or move it to another device.</div></div>`
+ +`<div class="cc-sec"><button class="cc-b cc-rl" data-cc="reload"><i>${CCI.rl}</i><span><b>Reload</b><small>Refresh DockNotes, like Ctrl+R</small></span></button></div>`}
 function ccPlace(){const el=$("#cc"),b=$("#bCC");if(!el)return;const r=b.getBoundingClientRect(),top=r.bottom+6;el.style.top=top+"px";el.style.maxHeight=Math.max(200,innerHeight-top-12)+"px";el.style.left=Math.max(8,Math.min(innerWidth-el.offsetWidth-8,r.right-el.offsetWidth+8))+"px"}
 function ccToggle(){const o=$("#cc");if(o)return ccClose();closeMenus();const b=$("#bCC"),el=document.createElement("div");el.id="cc";el.className="glass";el.innerHTML=ccHTML();document.body.append(el);ccPlace();b.classList.add("open");
  el.onclick=e=>{const t=e.target.closest("[data-cc]");if(!t)return;const k=t.dataset.cc;
@@ -1391,6 +1393,7 @@ function ccToggle(){const o=$("#cc");if(o)return ccClose();closeMenus();const b=
   else if(k==="newdesk"){ccClose();return newDesk()}
   else if(k==="backup"){ccClose();return BK.save()}
   else if(k==="restore"){ccClose();return BK.pick()}
+  else if(k==="reload"){try{Object.values(wins).forEach(w=>w.flush&&w.flush());clearTimeout(st);localStorage.setItem("docknotes1",JSON.stringify(S))}catch(x){}location.reload();return}
   setTimeout(ccRefresh,60)};
  el.oninput=e=>{if(e.target.id!=="ccz")return;S.uiz=+e.target.value;applyUI();save();const u=uizIdx();$("#cczl").textContent=UIZ[u][1];el.querySelectorAll(".cc-tk i").forEach((i,n)=>i.classList.toggle("on",n===u));requestAnimationFrame(()=>{ccPlace();try{stage&&layoutStage();multi&&layoutMulti()}catch(x){}})}}
 addEventListener("resize",ccPlace);
@@ -1463,7 +1466,7 @@ const bin2=full=>`<svg class="bin" viewBox="0 0 44 52" fill="none"><defs><linear
 function syncBarOld(){const mb=$("#mb"),w=active&&wins[active],f=w&&!w.min&&w.el.classList.contains("full")?w.el:null;if(f){const tb=f.querySelector(".tb");if(mb.parentNode!==tb){tb.append(mb);mb.classList.add("inwin")}}else if(mb.classList.contains("inwin")){$("#desk").prepend(mb);mb.classList.remove("inwin")}}
 $("#fan").addEventListener("click",e=>{const c=e.target.closest("[data-t]");if(!c)return;const n=note(c.dataset.t);showCtx(e.clientX,e.clientY-90,[{l:"Put back",fn:()=>{n.trashed=false;commit()}},{l:"Delete permanently",fn:()=>{S.notes=S.notes.filter(x=>x!==n);commit()}}])});
 document.addEventListener("pointerdown",e=>{if(!e.target.closest("#fan,#dtrash,.menu"))$("#fan").classList.remove("show")});
-$("#mtitle").onclick=()=>{const r=$("#mtitle").getBoundingClientRect();showCtx(r.left,r.bottom+2,[{l:"About DockNotes<span style=\"margin-left:26px;opacity:.55\">Version 3.1</span>",dis:1},{sep:1},{l:"Hide all other notes",dis:!active,fn:()=>Object.keys(wins).forEach(k=>k!==active&&hideWin(k))},{l:"Go to the DockNotes finder",fn:()=>Object.keys(wins).forEach(hideWin)}])};
+$("#mtitle").onclick=()=>{const r=$("#mtitle").getBoundingClientRect();showCtx(r.left,r.bottom+2,[{l:"About DockNotes<span style=\"margin-left:26px;opacity:.55\">Version 3.1.5</span>",dis:1},{sep:1},{l:"Hide all other notes",dis:!active,fn:()=>Object.keys(wins).forEach(k=>k!==active&&hideWin(k))},{l:"Go to the DockNotes finder",fn:()=>Object.keys(wins).forEach(hideWin)}])};
 const wallIc='<svg class="wi" viewBox="0 0 54 54"><defs><linearGradient id="wig" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b6cff"/><stop offset=".6" stop-color="#ff7aa8"/><stop offset="1" stop-color="#ffc27a"/></linearGradient><clipPath id="wic"><rect width="54" height="54" rx="12"/></clipPath></defs><g clip-path="url(#wic)"><rect width="54" height="54" fill="url(#wig)"/><circle cx="38" cy="20" r="6" fill="#fff3c4"/><path d="M0 40L14 26 24 36 34 24 54 42V54H0Z" fill="#3c2a73"/><path d="M0 46L16 36 30 46 42 38 54 46V54H0Z" fill="#241647"/></g></svg>';
 const bin3=full=>`<svg class="bin sq" viewBox="0 0 54 54"><defs><linearGradient id="bsq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7f8897"/><stop offset="1" stop-color="#454b57"/></linearGradient></defs><rect width="54" height="54" rx="12" fill="url(#bsq)"/>${full?'<rect x="21" y="8.5" width="11" height="10" rx="1.6" fill="#ffd60a" transform="rotate(-9 27 14)"/><rect x="25" y="10" width="10" height="9" rx="1.6" fill="#fff" transform="rotate(8 30 15)"/>':""}<path d="M15.5 18.5h23" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/><path d="M22.5 18v-2a1.8 1.8 0 0 1 1.8-1.8h5.4a1.8 1.8 0 0 1 1.8 1.8v2" stroke="#fff" stroke-width="2" fill="none"/><path d="M18.5 21.5h17l-1.3 18.4a3.2 3.2 0 0 1-3.2 3h-8a3.2 3.2 0 0 1-3.2-3z" fill="#fff" fill-opacity=".93"/><path d="M24 25.5v13M30 25.5v13" stroke="#6c7482" stroke-width="1.8" stroke-linecap="round"/></svg>`;
 let multi=false;
