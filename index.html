@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>DockNotes 2.6</title>
+<title>DockNotes 2.7</title>
 <meta name="theme-color" content="#ff375f">
 <meta name="application-name" content="DockNotes"><meta name="apple-mobile-web-app-title" content="DockNotes">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
@@ -666,7 +666,23 @@ function declutter(){closeMenus();openStack=null;renderFinder();const {W,H,rows}
  if(!matchMedia("(prefers-reduced-motion:reduce)").matches)f.querySelectorAll(".it").forEach(el=>{const a=old.get(key(el));if(!a)return;const dx=a[0]-el.offsetLeft,dy=a[1]-el.offsetTop;if(dx||dy)el.animate([{transform:`translate(${dx}px,${dy}px)`},{transform:"none"}],{duration:480,easing:"cubic-bezier(.2,1.15,.35,1)"})});
  toast("Finder decluttered")}
 /* Stack: pile notes of the same color together */
-function toggleStack(){S.stacked=!S.stacked;openStack=null;commit();toast(S.stacked?"Notes stacked by color. Click a stack to open it.":"Notes unstacked")}
+function toggleStack(){closeMenus();const f=$("#fin"),on=!S.stacked,rm=matchMedia("(prefers-reduced-motion:reduce)").matches,
+ key=el=>el.dataset.nid?"n"+el.dataset.nid:el.dataset.fid?"f"+el.dataset.fid:el.dataset.stack?"s"+el.dataset.stack:el.dataset.tm?"tm":null,
+ snap=()=>{const m=new Map();f.querySelectorAll(".it").forEach(el=>{const k=key(el);if(k)m.set(k,{el,x:el.offsetLeft,y:el.offsetTop})});return m},
+ old=snap();
+ S.stacked=on;openStack=null;commit();toast(on?"Notes stacked by color. Click a stack to open it.":"Notes unstacked");
+ if(rm)return;
+ const nw=snap(),E="cubic-bezier(.45,0,.2,1)",ease={duration:520,easing:E,fill:"backwards"};let i=0;
+ const ghost=(o,dx,dy,delay)=>{const g=o.el.cloneNode(true);g.style.cssText+=";left:"+o.x+"px;top:"+o.y+"px;pointer-events:none;z-index:30";f.append(g);
+  const a=g.animate([{transform:"none",opacity:1},{transform:`translate(${dx}px,${dy}px) scale(.45)`,opacity:0}],{duration:520,delay,easing:E,fill:"forwards"});a.onfinish=()=>g.remove()};
+ nw.forEach((n,k)=>{const o=old.get(k);
+  if(o){const dx=o.x-n.x,dy=o.y-n.y;if(dx||dy)n.el.animate([{transform:`translate(${dx}px,${dy}px)`},{transform:"none"}],{...ease,duration:480})}
+  else if(k[0]==="s"){n.el.animate([{transform:"scale(.55)",opacity:0},{transform:"scale(1.12)",opacity:1,offset:.7},{transform:"scale(1)",opacity:1}],{duration:460,delay:360,easing:"ease-out",fill:"backwards"})}
+  else if(k[0]==="n"&&!on){const c=n.el.querySelector(".ni")&&n.el.querySelector(".ni").style.getPropertyValue("--nc"),sk=[...old.keys()].find(q=>q[0]==="s"&&old.get(q).el.dataset.stack===(c||(note(n.el.dataset.nid)||{}).color));
+   const nt=note(n.el.dataset.nid),st=old.get("s"+(nt&&nt.color));if(st){const dx=st.x-n.x,dy=st.y-n.y,d=Math.min(i++*30,360);n.el.animate([{transform:`translate(${dx}px,${dy}px) scale(.4)`,opacity:0},{transform:"none",opacity:1}],{duration:560,delay:d,easing:"cubic-bezier(.2,1.2,.4,1)",fill:"backwards"})}}});
+ old.forEach((o,k)=>{if(nw.has(k))return;
+  if(k[0]==="n"&&on){const nt=note(k.slice(1)),st=nt&&nw.get("s"+nt.color);if(st)ghost(o,st.x-o.x,st.y-o.y,Math.min(i++*30,360))}
+  else if(k[0]==="s"&&!on){ghost(o,0,0,0)}})}
 const stkRender=()=>renderFinder();
 /* places a Finder icon where it was dropped (o holds x/y) */
 function placeAt(o,ev,el,sx,sy,i=0){const f=$("#fin"),r=f.getBoundingClientRect();let x,y;if(el&&f.contains(el)){x=el.offsetLeft+(ev.clientX-sx);y=el.offsetTop+(ev.clientY-sy)}else{x=ev.clientX-r.left-46+i*16;y=ev.clientY-r.top-40+i*16}
@@ -1271,7 +1287,7 @@ const bin2=full=>`<svg class="bin" viewBox="0 0 44 52" fill="none"><defs><linear
 function syncBarOld(){const mb=$("#mb"),w=active&&wins[active],f=w&&!w.min&&w.el.classList.contains("full")?w.el:null;if(f){const tb=f.querySelector(".tb");if(mb.parentNode!==tb){tb.append(mb);mb.classList.add("inwin")}}else if(mb.classList.contains("inwin")){$("#desk").prepend(mb);mb.classList.remove("inwin")}}
 $("#fan").addEventListener("click",e=>{const c=e.target.closest("[data-t]");if(!c)return;const n=note(c.dataset.t);showCtx(e.clientX,e.clientY-90,[{l:"Put back",fn:()=>{n.trashed=false;commit()}},{l:"Delete permanently",fn:()=>{S.notes=S.notes.filter(x=>x!==n);commit()}}])});
 document.addEventListener("pointerdown",e=>{if(!e.target.closest("#fan,#dtrash,.menu"))$("#fan").classList.remove("show")});
-$("#mtitle").onclick=()=>{const r=$("#mtitle").getBoundingClientRect();showCtx(r.left,r.bottom+2,[{l:"About DockNotes<span style=\"margin-left:26px;opacity:.55\">Version 2.6</span>",dis:1},{sep:1},{l:"Hide all other notes",dis:!active,fn:()=>Object.keys(wins).forEach(k=>k!==active&&hideWin(k))},{l:"Go to the DockNotes finder",fn:()=>Object.keys(wins).forEach(hideWin)}])};
+$("#mtitle").onclick=()=>{const r=$("#mtitle").getBoundingClientRect();showCtx(r.left,r.bottom+2,[{l:"About DockNotes<span style=\"margin-left:26px;opacity:.55\">Version 2.7</span>",dis:1},{sep:1},{l:"Hide all other notes",dis:!active,fn:()=>Object.keys(wins).forEach(k=>k!==active&&hideWin(k))},{l:"Go to the DockNotes finder",fn:()=>Object.keys(wins).forEach(hideWin)}])};
 const wallIc='<svg class="wi" viewBox="0 0 54 54"><defs><linearGradient id="wig" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b6cff"/><stop offset=".6" stop-color="#ff7aa8"/><stop offset="1" stop-color="#ffc27a"/></linearGradient><clipPath id="wic"><rect width="54" height="54" rx="12"/></clipPath></defs><g clip-path="url(#wic)"><rect width="54" height="54" fill="url(#wig)"/><circle cx="38" cy="20" r="6" fill="#fff3c4"/><path d="M0 40L14 26 24 36 34 24 54 42V54H0Z" fill="#3c2a73"/><path d="M0 46L16 36 30 46 42 38 54 46V54H0Z" fill="#241647"/></g></svg>';
 const bin3=full=>`<svg class="bin sq" viewBox="0 0 54 54"><defs><linearGradient id="bsq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7f8897"/><stop offset="1" stop-color="#454b57"/></linearGradient></defs><rect width="54" height="54" rx="12" fill="url(#bsq)"/>${full?'<rect x="21" y="8.5" width="11" height="10" rx="1.6" fill="#ffd60a" transform="rotate(-9 27 14)"/><rect x="25" y="10" width="10" height="9" rx="1.6" fill="#fff" transform="rotate(8 30 15)"/>':""}<path d="M15.5 18.5h23" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/><path d="M22.5 18v-2a1.8 1.8 0 0 1 1.8-1.8h5.4a1.8 1.8 0 0 1 1.8 1.8v2" stroke="#fff" stroke-width="2" fill="none"/><path d="M18.5 21.5h17l-1.3 18.4a3.2 3.2 0 0 1-3.2 3h-8a3.2 3.2 0 0 1-3.2-3z" fill="#fff" fill-opacity=".93"/><path d="M24 25.5v13M30 25.5v13" stroke="#6c7482" stroke-width="1.8" stroke-linecap="round"/></svg>`;
 let multi=false;
