@@ -561,7 +561,7 @@ body.pd iframe,.win.mc iframe,.win.st iframe,.win.dragging iframe,.win.min ifram
 .dp .wpv{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;font-size:34px;font-weight:600;color:var(--muted);overflow:hidden}
 .dp .wpv svg{width:170px;height:170px}.dp .wpv span{max-width:560px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
-/* ===== 2.1: Desks and Mission Control ===== */
+/* ===== 2.1: Desks and Notexposé ===== */
 .dkh{display:none!important}
 .dkt{position:relative;width:52px;height:32px;border-radius:5px;overflow:hidden;flex:none;box-shadow:0 0 0 1px rgba(0,0,0,.28)}
 .dkt i{position:absolute;background:rgba(255,255,255,.9);border-radius:1.5px;box-shadow:0 0 0 .5px rgba(0,0,0,.3)}
@@ -783,7 +783,7 @@ $("#dock").addEventListener("contextmenu",e=>{const di=e.target.closest(".di");e
  else if(di.dataset.files)showCtx(e.clientX,e.clientY,[{l:"Open",fn:()=>openFiles()},{l:S.filesDocked?"Remove from Dock":"Put in Dock",fn:()=>{S.filesDocked=!S.filesDocked;commit()}},...(wins.files?[{l:"Close",fn:()=>closeWin("files")}]:[])])
  else if(di.dataset.tm){const pvw=di.classList.contains("pv");showCtx(e.clientX,e.clientY,[{l:"Open",fn:()=>openTime()},...(pvw?(S.timeDocked?[]:[{l:"Put in Dock",fn:()=>{S.timeDocked=true;commit()}}]):[{l:"Remove from Dock",fn:()=>{S.timeDocked=false;commit()}}]),...(wins.time?[{l:"Close",fn:()=>closeWin("time")}]:[])])}
  else if(di.dataset.wall)showCtx(e.clientX,e.clientY,[{l:"Open",fn:()=>openWallpapers(di.getBoundingClientRect())},{l:"Close",fn:()=>closeWin("wall")}])
-  else if(di.dataset.desks)showCtx(e.clientX,e.clientY,[{l:"Open Mission Control",fn:toggleMulti},{l:"New Desk",dis:S.desks.length>=MAXD,fn:newDesk}])
+  else if(di.dataset.desks)showCtx(e.clientX,e.clientY,[{l:"Open Notexposé",fn:toggleMulti},{l:"New Desk",dis:S.desks.length>=MAXD,fn:newDesk}])
   else if(di.dataset.web)showCtx(e.clientX,e.clientY,[{l:"Open",fn:()=>openWeb(di.getBoundingClientRect())},{l:S.webDocked?"Remove from Dock":"Put in Dock",fn:()=>{S.webDocked=!S.webDocked;commit()}},...(wins.web?[{l:"Close",fn:()=>closeWin("web")}]:[])])
  else showCtx(e.clientX,e.clientY,[{l:"Open Trash",fn:openTrash},{l:"Empty Trash",dis:!S.notes.some(n=>n.trashed),fn:emptyTrash}])});
 /* Dock folder previews: contents on the icon, and a pop-up grid on click or tap */
@@ -843,7 +843,7 @@ function menuItems(k){const tw=wins.time;
  if(k==="go"){const l=S.notes.filter(n=>!n.trashed).sort((a,b)=>label(a).localeCompare(label(b)));
   const bw=inBr()?wins[active]:null,apps=[...(bw?[{l:"Back",k:"Alt+\u2190",dis:!bw.canBack(),fn:()=>bw.back()},{l:"Forward",k:"Alt+\u2192",dis:!bw.canFwd(),fn:()=>bw.fwd()},{l:"Enclosing Folder",k:"Alt+\u2191",dis:!bw.canUp(),fn:()=>bw.up()},{sep:1}]:[]),...deskMenuItems(),{sep:1},{l:"Apps",dis:1,hd:1},{l:`<span class="ai">${filesIcon(18)}</span>Files`,k:"Alt+F",ck:!!wins.files,fn:()=>openFiles()},{l:`<span class="ai">${markIcon(18)}</span>Mark`,ck:!!wins.markhome,fn:()=>openMarkHome()},{l:`<span class="ai">${calIcon(18)}</span>Calendar`,ck:!!wins.cal,fn:()=>openCal()},{l:`<span class="ai">${timeIcon(18)}</span>Time`,k:"Alt+T",ck:!!wins.time,fn:()=>openTime()},{l:`<span class="ai">${WALLI}</span>Wallpapers`,ck:!!wins.wall,fn:()=>openWallpapers()},{l:`<span class="ai">${webIcon(18)}</span>Browser`,k:"Alt+L",ck:!!wins.web,fn:()=>openWeb()},{sep:1},{l:"Notes and PDFs",dis:1,hd:1}];
   return apps.concat(l.length?l.map(n=>{const fo=n.folder&&folder(n.folder);return{l:`<i class="dot" style="background:${n.color}"></i><span style="max-width:260px;overflow:hidden;text-overflow:ellipsis">${esc(label(n))}</span>${fo?`<span style="margin-left:auto;padding-left:22px;opacity:.5;font-size:11px">${esc(fo.name)}</span>`:""}`,ck:!!wins[n.id],fn:()=>openNote(n.id)}}):[{l:"No notes yet",dis:1}])}
- return[{l:"Mission Control",k:"Alt+M",ck:multi,fn:toggleMulti},{l:"Stage Manager"+(stage?`<span style="margin-left:26px;opacity:.55">${Math.max(0,Math.min(stageCount(),STAGE_MAX)-1)}/${STAGE_MAX-1}</span>`:""),ck:stage,k:"Alt+G",fn:toggleStage},{sep:1},{l:"New Desk",k:"Alt+Shift+N",dis:S.desks.length>=MAXD,fn:newDesk},{l:"Previous Desk",k:"Ctrl+Alt+\u2190",dis:S.desks.length<2,fn:()=>stepDesk(-1)},{l:"Next Desk",k:"Ctrl+Alt+\u2192",dis:S.desks.length<2,fn:()=>stepDesk(1)},{sep:1},{l:"Full screen",k:"Alt+Enter",dis:!active,ck:active&&wins[active].el.classList.contains("full"),fn:()=>toggleFull(wins[active].el)},{l:"Split view",k:"Alt+S",dis:!splitOK(),fn:()=>splitWith(active,"left")},{l:"Reset to default size",dis:!active,fn:resetSize},{sep:1},{l:"Toggle Dark Mode",k:"Alt+B",ck:isDark(),fn:()=>{S.dark=!isDark();applyTheme();save()}}]}
+ return[{l:"Notexposé",k:"Alt+M",ck:multi,fn:toggleMulti},{l:"Stage Manager"+(stage?`<span style="margin-left:26px;opacity:.55">${Math.max(0,Math.min(stageCount(),STAGE_MAX)-1)}/${STAGE_MAX-1}</span>`:""),ck:stage,k:"Alt+G",fn:toggleStage},{sep:1},{l:"New Desk",k:"Alt+Shift+N",dis:S.desks.length>=MAXD,fn:newDesk},{l:"Previous Desk",k:"Ctrl+Alt+\u2190",dis:S.desks.length<2,fn:()=>stepDesk(-1)},{l:"Next Desk",k:"Ctrl+Alt+\u2192",dis:S.desks.length<2,fn:()=>stepDesk(1)},{sep:1},{l:"Full screen",k:"Alt+Enter",dis:!active,ck:active&&wins[active].el.classList.contains("full"),fn:()=>toggleFull(wins[active].el)},{l:"Split view",k:"Alt+S",dis:!splitOK(),fn:()=>splitWith(active,"left")},{l:"Reset to default size",dis:!active,fn:resetSize},{sep:1},{l:"Toggle Dark Mode",k:"Alt+B",ck:isDark(),fn:()=>{S.dark=!isDark();applyTheme();save()}}]}
 document.querySelectorAll(".mbtn").forEach(b=>{const open=()=>{closeMenus();b.classList.add("open");openM=b.dataset.m;const m=menuEl(menuItems(b.dataset.m));document.body.append(m);if(b.dataset.m==="go"){m.style.maxHeight="calc(100vh - 60px)";m.style.overflowY="auto"}const r=b.getBoundingClientRect();m.style.left=r.left+"px";m.style.top=r.bottom+2+"px"};
  b.onclick=()=>openM===b.dataset.m?closeMenus():open();b.onmouseenter=()=>{if(openM&&openM!==b.dataset.m)open()}});
 document.addEventListener("pointerdown",e=>{if(!e.target.closest(".menu,.mbtn"))closeMenus()});
@@ -1863,7 +1863,7 @@ function delDesk(id){if(S.desks.length<2)return toast("You need at least one Des
  const src=(DKS[id]||{}).w||{};delete DKS[id];
  Object.keys(src).forEach(k=>{const w=src[k];if(wins[k]||(dest.id!==S.curDesk&&bagOf(dest.id).w[k])){w.el.remove();return}if(dest.id===S.curDesk){wins[k]=w;w.el.classList.remove("dkh")}else bagOf(dest.id).w[k]=w});
  [...S.notes,...S.folders].forEach(o=>{if(o.dk===id)o.dk=dest.id});S.desks.splice(S.desks.findIndex(d=>d.id===id),1);commit();if(m)toggleMulti()}
-/* Mission Control: drag a window onto another Desk in the strip to move it there */
+/* Notexposé: drag a window onto another Desk in the strip to move it there */
 let mcEnd=0;
 function moveWinToDesk(id,destId){const w=wins[id],dest=S.desks.find(d=>d.id===destId);if(!w||!dest||destId===S.curDesk)return;const e=w.el,bag=bagOf(destId).w;
  ungroup(id);delete wins[id];e.style.transition="";e.style.opacity="";e.style.pointerEvents="";e.style.transform="";e.classList.remove("mc");
@@ -1882,7 +1882,7 @@ document.addEventListener("pointerdown",ev=>{if(!multi||ev.button!==0)return;con
    we.style.transition="transform .24s cubic-bezier(.4,0,.8,.4),opacity .24s";we.style.transform=`translate(${dx}px,${dy}px) ${base} scale(.08)`;we.style.opacity="0";setTimeout(()=>moveWinToDesk(id,h.dataset.d),240)}
   else{we.style.transition="transform .34s cubic-bezier(.2,.9,.3,1)";we.style.transform=base;setTimeout(()=>{if(wins[id]===wins[id]&&we.isConnected)we.style.transition=""},380)}};
  addEventListener("pointermove",mv);addEventListener("pointerup",up);addEventListener("pointercancel",up)});
-/* Mission Control: the Desks strip sits above the windows of the Desk you are on */
+/* Notexposé: the Desks strip sits above the windows of the Desk you are on */
 function renderDkb(){let b=$("#mn .dkb");
  if(!b){b=document.createElement("div");b.className="dkb";$("#mn").append(b);
   b.onclick=e=>{const c=e.target.closest("[data-d],[data-a]");if(!c)return;const a=e.target.closest("[data-a]"),act=a&&a.dataset.a,d=S.desks.find(x=>x.id===c.dataset.d);
