@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>DockNotes 3.1.5</title>
+<title>NoteOS 3.5</title>
 <meta name="theme-color" content="#ff375f">
-<meta name="application-name" content="DockNotes"><meta name="apple-mobile-web-app-title" content="DockNotes">
+<meta name="application-name" content="NoteOS"><meta name="apple-mobile-web-app-title" content="NoteOS">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest">
@@ -386,6 +386,50 @@ select.tm-txt{cursor:pointer;-webkit-appearance:none;appearance:none;text-align-
 .cc-bk{display:grid;grid-template-columns:1fr 1fr;gap:10px}.cc-bk .cc-b{min-height:48px;padding:8px 10px}.cc-bk .cc-b i{width:30px;height:30px}.cc-bk .cc-b i svg{width:16px;height:16px}
 .cc-rl{width:100%}
 .cc-note{font-size:11px;color:var(--muted);margin:8px 4px 0;line-height:1.35}
+
+/* ===== 3.5: phone layout (iPhone style) ===== */
+#hbar,.mback,.mmore,.mfab,.mnone{display:none}
+body.mob{overscroll-behavior:none}
+body.mob #mb .l,body.mob #mb #date,body.mob #mb #bCC{display:none}
+body.mob #mb{padding:0 16px}body.mob #mb .r{width:100%;gap:10px}body.mob #mb #time{margin-right:auto;font-weight:600}
+body.mob #desk{padding-top:calc(28px*var(--z))}
+body.mob #fin{left:6px;right:6px}
+/* Dock: 4 apps at most, smaller, no previews, hidden inside an app */
+body.mob #dock{zoom:calc(var(--z)*.86);bottom:14px;gap:10px;padding:9px 12px;min-height:0;border-radius:28px;max-width:calc(100vw - 20px);transition:transform .3s cubic-bezier(.2,.9,.3,1)}
+body.mob #dock .di[data-desks],body.mob #dock #dtrash,body.mob #dock .dsep,body.mob #dock .di.pv{display:none}
+body.mob #dock .di:after{display:none}
+body.mob.inapp #dock,body.mob.mnon #dock{transform:translate(-50%,200%)!important}
+body.mob #fan{display:none}
+body.mob #toast{bottom:calc(96px*var(--z))}
+/* every window is a full-screen app */
+body.mob .win{left:0!important;top:calc(28px*var(--z))!important;right:0;bottom:auto;width:auto!important;height:calc(var(--vvh,100dvh) - 28px*var(--z))!important;min-width:0;min-height:0;border-radius:0;box-shadow:none;animation:none}
+body.mob .win.mc{border-radius:20px;box-shadow:0 14px 40px rgba(0,0,0,.45)}
+body.mob .rz,body.mob .tl{display:none!important}
+body.mob .win .tb{padding:0 10px;gap:8px}
+body.mob .mback,body.mob .mmore{display:grid;place-items:center;width:34px;height:34px;border:0;border-radius:50%;padding:0;flex:none;background:color-mix(in srgb,var(--text) 9%,transparent);color:var(--text)}
+body.mob .mmore{margin-left:auto}
+body.mob .win .ed{padding:16px 18px 44px}
+body.mob.mhome .win{visibility:hidden;pointer-events:none}
+body.mob.mhome.mnon .win.mc{visibility:visible;pointer-events:auto}
+body.mob #hbar{display:block;position:fixed;left:0;right:0;bottom:0;height:28px;z-index:9500;touch-action:none}
+body.mob #hbar:after{content:"";position:absolute;left:50%;bottom:8px;width:128px;height:5px;margin-left:-64px;border-radius:3px;background:var(--text);opacity:.5}
+/* Notexposé = app switcher */
+body.mob #mn{touch-action:none}body.mob .dkb{display:none}
+body.mob .mnone{position:absolute;left:0;right:0;top:44%;text-align:center;color:#fff;font-size:17px;font-weight:600;text-shadow:0 1px 4px rgba(0,0,0,.5)}
+body.mob.mnon.mnempty .mnone{display:block}
+/* Control Center from the top right */
+body.mob #cc{width:auto!important;right:8px}
+/* menus are larger and drill down instead of flying out */
+body.mob .menu{max-height:72vh;overflow-y:auto}body.mob .menu>.mi{padding-top:11px;padding-bottom:11px;font-size:15px}
+/* Files: simpler */
+body.mob .fwin .fctl .seg,body.mob .fwin [data-a="filter"],body.mob .fwin [data-a="fwd"],body.mob .fwin .fpath{display:none}
+body.mob .fwin>.tb{height:auto;flex-wrap:wrap;padding:8px 10px;row-gap:8px}
+body.mob .fwin .fctl{order:5;flex:1 1 100%}body.mob .fwin .fs{flex:1;width:auto}
+body.mob .fwin .fti{flex:1;min-width:0;font-weight:700;font-size:17px;text-align:left}
+body.mob .fwin .fbody{position:relative}
+body.mob .fwin:not(.nosb) .fsb{position:absolute;left:0;top:0;bottom:0;width:80%;z-index:6;background:var(--win);box-shadow:8px 0 30px rgba(0,0,0,.3)}
+body.mob .fwin .body{padding-bottom:90px}
+body.mob .mfab{display:grid;place-items:center;position:absolute;right:20px;bottom:44px;width:56px;height:56px;border:0;border-radius:50%;background:var(--acc);color:#fff;font-size:30px;font-weight:300;line-height:1;box-shadow:0 8px 24px rgba(0,0,0,.35);z-index:8;padding:0}
 /* ===== 1.9: touch-fluid windows ===== */
 .tb,.rz{touch-action:none}
 .win.dragging{transition:none!important;animation:none!important;will-change:transform;box-shadow:0 0 0 1px var(--line),0 30px 80px rgba(0,0,0,.42)}
@@ -616,7 +660,7 @@ body.pd iframe,.win.mc iframe,.win.st iframe,.win.dragging iframe,.win.min ifram
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="lgf" color-interpolation-filters="sRGB"><feImage href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22100%22%20height%3D%22100%22%20viewBox%3D%220%200%20100%20100%22%20preserveAspectRatio%3D%22none%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22x%22%20x1%3D%220%22%20x2%3D%221%22%20y1%3D%220%22%20y2%3D%220%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23f00%22%2F%3E%3Cstop%20offset%3D%22.14%22%20stop-color%3D%22%23800000%22%2F%3E%3Cstop%20offset%3D%22.86%22%20stop-color%3D%22%23800000%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23000%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22y%22%20x1%3D%220%22%20x2%3D%220%22%20y1%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%230f0%22%2F%3E%3Cstop%20offset%3D%22.14%22%20stop-color%3D%22%23008000%22%2F%3E%3Cstop%20offset%3D%22.86%22%20stop-color%3D%22%23008000%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23000%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22url%28%23x%29%22%2F%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22url%28%23y%29%22%20style%3D%22mix-blend-mode%3Ascreen%22%2F%3E%3C%2Fsvg%3E" preserveAspectRatio="none" result="m"/><feDisplacementMap in="SourceGraphic" in2="m" scale="22" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
 <div id="desk">
   <div id="mb">
-    <div class="l"><div id="mtitle" style="margin-left:4px">DockNotes</div><div class="mbtn" data-m="file">File</div><div class="mbtn" data-m="edit">Edit</div><div class="mbtn" data-m="view">View</div><div class="mbtn" data-m="go">Go</div></div>
+    <div class="l"><div id="mtitle" style="margin-left:4px">Finder</div><div class="mbtn" data-m="file">File</div><div class="mbtn" data-m="edit">Edit</div><div class="mbtn" data-m="view">View</div><div class="mbtn" data-m="go">Go</div></div>
     <div class="r"><span class="clock" id="date"></span><span class="clock" id="time"></span>
       <button class="ibtn" id="bSearch" title="Search notes"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="7" cy="7" r="5"/><path d="M11 11l3.5 3.5"/></svg></button>
       <button class="ibtn" id="bCC" title="Control Center"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="1" y="2.5" width="9" height="4" rx="2"/><circle cx="4.6" cy="4.5" r="1" fill="currentColor" stroke="none" opacity="0"/><circle cx="8" cy="4.5" r="1.1" fill="currentColor" stroke="none"/><rect x="6" y="9.5" width="9" height="4" rx="2"/><circle cx="8" cy="11.5" r="1.1" fill="currentColor" stroke="none" opacity="0"/><circle cx="12.5" cy="11.5" r="1.1" fill="currentColor" stroke="none"/></svg></button>
@@ -683,7 +727,7 @@ function tmBar(){const on=!!(active&&wins[active]&&wins[active].kind==="time");$
   else{b.dataset.m=k;b.classList.remove("hid");b.textContent=k==="file"?"File":k==="edit"?"Edit":k==="go"?"Go":b.textContent}});
  const bs=$("#bSearch"),ba=$("#bAdd");const brw=!on&&active&&wins[active]&&BR(wins[active].kind);if(bs)bs.title=on?"Search alarms and timers":brw?"Search in this location":"Search notes";if(ba)ba.title=on?"Create alarm or timer":brw?"Create here":"Create";
  if(on)$("#mtitle").textContent="Time"}
-function title(){const n=active&&wins[active]&&wins[active].kind==="note"?note(active):null;$("#mtitle").textContent=n?label(n):(active&&wins[active]&&BR(wins[active].kind)?"Files":active&&wins[active]&&wins[active].kind==="markhome"?"Mark":active&&wins[active]&&wins[active].kind==="web"?"Browser":active&&wins[active]&&wins[active].kind==="cal"?"Calendar":"DockNotes");$("#mb").classList.toggle("onnote",!!n);const vb=document.querySelector('.mbtn[data-om="view"]')||document.querySelector('.mbtn[data-m="view"]');if(!(active&&wins[active]&&wins[active].kind==="time"))vb.textContent=n?"View":"Windows";tmBar()}
+function title(){const n=active&&wins[active]&&wins[active].kind==="note"?note(active):null;$("#mtitle").textContent=n?label(n):(active&&wins[active]&&BR(wins[active].kind)?"Files":active&&wins[active]&&wins[active].kind==="markhome"?"Mark":active&&wins[active]&&wins[active].kind==="web"?"Browser":active&&wins[active]&&wins[active].kind==="cal"?"Calendar":"Finder");$("#mb").classList.toggle("onnote",!!n);const vb=document.querySelector('.mbtn[data-om="view"]')||document.querySelector('.mbtn[data-m="view"]');if(!(active&&wins[active]&&wins[active].kind==="time"))vb.textContent=n?"View":"Windows";tmBar()}
 
 /* icons */
 /* each note color has its own icon design: [design, number of <i> parts] */
@@ -1032,6 +1076,7 @@ function openNote(id,fresh,rect){const n=note(id);if(!n)return;if(n.pdf)return o
  more.onpointerdown=e=>e.preventDefault();
  const tbItems=()=>[...pill.children].filter(c=>c!==more),hid=c=>c.classList.contains("ov");
  const layout=()=>{if(!tool.clientWidth)return;const it=tbItems();it.forEach(c=>c.classList.remove("ov"));more.style.display="none";
+  if(isMob()){const keep=["bold","italic","insertUnorderedList"];it.forEach((c,i)=>{if(i===0||keep.includes(c.dataset.c))return;c.classList.add("ov")});more.style.display=""}
   const over=()=>pill.scrollWidth>pill.clientWidth+1;
   if(over()){more.style.display="";for(let i=it.length-1;i>0&&over();i--)it[i].classList.add("ov")}
   const vis=it.filter(c=>!hid(c));let prevSep=true;vis.forEach(c=>{if(c.classList.contains("sp")){if(prevSep)c.classList.add("ov");prevSep=true}else prevSep=false});
@@ -1317,7 +1362,7 @@ document.addEventListener("pointerdown",e=>{if(e.pointerType!=="touch")return;lp
  lpT=setTimeout(()=>{if(!lpP)return;lpP=null;lpFired=true;t.dispatchEvent(new MouseEvent("contextmenu",{bubbles:true,cancelable:true,clientX:x,clientY:y,view:window}))},560)},true);
 document.addEventListener("pointermove",e=>{if(lpP&&Math.hypot(e.clientX-lpP.x,e.clientY-lpP.y)>9){clearTimeout(lpT);lpP=null}},true);
 document.addEventListener("pointercancel",()=>{clearTimeout(lpT);lpP=null},true);
-document.addEventListener("pointerup",e=>{clearTimeout(lpT);lpP=null;if(e.pointerType!=="touch"||Math.hypot(e.clientX-dnP.x,e.clientY-dnP.y)>10)return;
+document.addEventListener("pointerup",e=>{clearTimeout(lpT);lpP=null;if(e.pointerType!=="touch"||isMob()||Math.hypot(e.clientX-dnP.x,e.clientY-dnP.y)>10)return;
  const it=e.target.closest&&e.target.closest(".it:not(.sx)");if(!it||it.dataset.stack){tapL.k="";return}const k=(it.dataset.nid||it.dataset.fid||it.dataset.tm||"")+(it.closest(".win")?"w":"d"),n=Date.now();
  if(tapL.k===k&&n-tapL.t<350){tapL.k="";synthT=n;it.dispatchEvent(new MouseEvent("dblclick",{bubbles:true,cancelable:true,clientX:e.clientX,clientY:e.clientY,view:window}))}else tapL={t:n,k}},true);
 function openTrash(){const id="trash";if(wins[id])return revive(wins[id],id);
@@ -1373,7 +1418,7 @@ const UIZ=[[.85,"Smallest"],[.92,"Small"],[1,"Default"],[1.12,"Large"],[1.25,"La
 function applyUI(){document.documentElement.style.setProperty("--z",UIZ[uizIdx()][0])}
 applyUI();
 Object.assign(CCI,{rl:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg>',mn:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="4" width="8" height="7" rx="1.6"/><rect x="13" y="4" width="8" height="7" rx="1.6"/><rect x="3" y="13" width="8" height="7" rx="1.6"/><rect x="13" y="13" width="8" height="7" rx="1.6"/></svg>',bk:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/></svg>',rs:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7.5 8.5L12 4l4.5 4.5M5 19.5h14"/></svg>'});
-function ccHTML(){const T=[["dark","Dark Mode",isDark(),isDark()?"On":"Off"],["stage","Stage Manager",stage,stage?"On":"Off"],["mn","Notexposé",multi,multi?"On":"Open"],["full","Full Screen",osFull(),osFull()?"Exit":"Enter"]],u=uizIdx();
+function ccHTML(){const T=[["dark","Dark Mode",isDark(),isDark()?"On":"Off"],["stage","Stage Manager",stage,stage?"On":"Off"],["mn","Notexposé",multi,multi?"On":"Open"],["full","Full Screen",osFull(),osFull()?"Exit":"Enter"]].filter(x=>!(isMob()&&(x[0]==="stage"||x[0]==="full"))),u=uizIdx();
  return`<div class="cc-t">Control Center</div><div class="cc-g">`+T.map(x=>`<button class="cc-b ${x[2]?"on":""}" data-cc="${x[0]}"><i>${CCI[x[0]]}</i><span><b>${x[1]}</b><small>${x[3]}</small></span></button>`).join("")+`</div>`
  +`<div class="cc-sec"><div class="cc-h"><span>Desks</span><em>${S.desks.length} of ${MAXD}</em></div><div class="cc-card"><div class="cc-dks">`
  +S.desks.map(d=>`<div class="cc-dk ${d.id===S.curDesk?"cur":""}" data-cc="desk" data-d="${d.id}" title="${esc(d.name)}">${deskPv(d)}<b>${esc(d.name)}</b></div>`).join("")
@@ -1381,8 +1426,8 @@ function ccHTML(){const T=[["dark","Dark Mode",isDark(),isDark()?"On":"Off"],["s
  +`</div></div></div>`
  +`<div class="cc-sec"><div class="cc-h"><span>UI Size</span><em id="cczl">${UIZ[u][1]}</em></div><div class="cc-card"><div class="cc-sz"><span class="a1">A</span><input type="range" id="ccz" min="0" max="4" step="1" value="${u}" aria-label="UI size"><span class="a2">A</span></div><div class="cc-tk">${UIZ.map((_,i)=>`<i class="${i===u?"on":""}"></i>`).join("")}</div></div></div>`
  +`<div class="cc-sec"><div class="cc-h"><span>Backup</span></div><div class="cc-bk"><button class="cc-b" data-cc="backup"><i>${CCI.bk}</i><span><b>Back up</b><small>Save a file</small></span></button><button class="cc-b" data-cc="restore"><i>${CCI.rs}</i><span><b>Restore</b><small>Open a file</small></span></button></div><div class="cc-note">Notes, folders, tags, wallpaper, Dock, Desktop, Stacks, Desks and Trash in one file. Use it to protect your data or move it to another device.</div></div>`
- +`<div class="cc-sec"><button class="cc-b cc-rl" data-cc="reload"><i>${CCI.rl}</i><span><b>Reload</b><small>Refresh DockNotes, like Ctrl+R</small></span></button></div>`}
-function ccPlace(){const el=$("#cc"),b=$("#bCC");if(!el)return;const r=b.getBoundingClientRect(),top=r.bottom+6;el.style.top=top+"px";el.style.maxHeight=Math.max(200,innerHeight-top-12)+"px";el.style.left=Math.max(8,Math.min(innerWidth-el.offsetWidth-8,r.right-el.offsetWidth+8))+"px"}
+ +`<div class="cc-sec"><button class="cc-b cc-rl" data-cc="reload"><i>${CCI.rl}</i><span><b>Reload</b><small>Refresh NoteOS, like Ctrl+R</small></span></button></div>`}
+function ccPlace(){const el=$("#cc"),b=$("#bCC");if(!el)return;if(isMob()){el.style.top="34px";el.style.left="8px";el.style.maxHeight=(innerHeight-60)+"px";return}const r=b.getBoundingClientRect(),top=r.bottom+6;el.style.top=top+"px";el.style.maxHeight=Math.max(200,innerHeight-top-12)+"px";el.style.left=Math.max(8,Math.min(innerWidth-el.offsetWidth-8,r.right-el.offsetWidth+8))+"px"}
 function ccToggle(){const o=$("#cc");if(o)return ccClose();closeMenus();const b=$("#bCC"),el=document.createElement("div");el.id="cc";el.className="glass";el.innerHTML=ccHTML();document.body.append(el);ccPlace();b.classList.add("open");
  el.onclick=e=>{const t=e.target.closest("[data-cc]");if(!t)return;const k=t.dataset.cc;
   if(k==="dark"){S.dark=!isDark();applyTheme();save()}
@@ -1466,7 +1511,7 @@ const bin2=full=>`<svg class="bin" viewBox="0 0 44 52" fill="none"><defs><linear
 function syncBarOld(){const mb=$("#mb"),w=active&&wins[active],f=w&&!w.min&&w.el.classList.contains("full")?w.el:null;if(f){const tb=f.querySelector(".tb");if(mb.parentNode!==tb){tb.append(mb);mb.classList.add("inwin")}}else if(mb.classList.contains("inwin")){$("#desk").prepend(mb);mb.classList.remove("inwin")}}
 $("#fan").addEventListener("click",e=>{const c=e.target.closest("[data-t]");if(!c)return;const n=note(c.dataset.t);showCtx(e.clientX,e.clientY-90,[{l:"Put back",fn:()=>{n.trashed=false;commit()}},{l:"Delete permanently",fn:()=>{S.notes=S.notes.filter(x=>x!==n);commit()}}])});
 document.addEventListener("pointerdown",e=>{if(!e.target.closest("#fan,#dtrash,.menu"))$("#fan").classList.remove("show")});
-$("#mtitle").onclick=()=>{const r=$("#mtitle").getBoundingClientRect();showCtx(r.left,r.bottom+2,[{l:"About DockNotes<span style=\"margin-left:26px;opacity:.55\">Version 3.1.5</span>",dis:1},{sep:1},{l:"Hide all other notes",dis:!active,fn:()=>Object.keys(wins).forEach(k=>k!==active&&hideWin(k))},{l:"Go to the DockNotes finder",fn:()=>Object.keys(wins).forEach(hideWin)}])};
+$("#mtitle").onclick=()=>{const r=$("#mtitle").getBoundingClientRect();showCtx(r.left,r.bottom+2,[{l:"About NoteOS<span style=\"margin-left:26px;opacity:.55\">Version 3.5</span>",dis:1},{sep:1},{l:"Hide all other notes",dis:!active,fn:()=>Object.keys(wins).forEach(k=>k!==active&&hideWin(k))},{l:"Go to the Finder",fn:()=>Object.keys(wins).forEach(hideWin)}])};
 const wallIc='<svg class="wi" viewBox="0 0 54 54"><defs><linearGradient id="wig" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b6cff"/><stop offset=".6" stop-color="#ff7aa8"/><stop offset="1" stop-color="#ffc27a"/></linearGradient><clipPath id="wic"><rect width="54" height="54" rx="12"/></clipPath></defs><g clip-path="url(#wic)"><rect width="54" height="54" fill="url(#wig)"/><circle cx="38" cy="20" r="6" fill="#fff3c4"/><path d="M0 40L14 26 24 36 34 24 54 42V54H0Z" fill="#3c2a73"/><path d="M0 46L16 36 30 46 42 38 54 46V54H0Z" fill="#241647"/></g></svg>';
 const bin3=full=>`<svg class="bin sq" viewBox="0 0 54 54"><defs><linearGradient id="bsq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7f8897"/><stop offset="1" stop-color="#454b57"/></linearGradient></defs><rect width="54" height="54" rx="12" fill="url(#bsq)"/>${full?'<rect x="21" y="8.5" width="11" height="10" rx="1.6" fill="#ffd60a" transform="rotate(-9 27 14)"/><rect x="25" y="10" width="10" height="9" rx="1.6" fill="#fff" transform="rotate(8 30 15)"/>':""}<path d="M15.5 18.5h23" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/><path d="M22.5 18v-2a1.8 1.8 0 0 1 1.8-1.8h5.4a1.8 1.8 0 0 1 1.8 1.8v2" stroke="#fff" stroke-width="2" fill="none"/><path d="M18.5 21.5h17l-1.3 18.4a3.2 3.2 0 0 1-3.2 3h-8a3.2 3.2 0 0 1-3.2-3z" fill="#fff" fill-opacity=".93"/><path d="M24 25.5v13M30 25.5v13" stroke="#6c7482" stroke-width="1.8" stroke-linecap="round"/></svg>`;
 let multi=false;
@@ -1831,7 +1876,7 @@ function openWeb(rect,focusAddr,url){const id="web";
  const drop=()=>{tok++;if(pg){pg.remove();pg=null}clearTimeout(lt);ld.classList.remove("on");if(f){f.onload=null;f.remove();f=null}};
  const sync=()=>{q('[data-a="back"]').disabled=i<=0;q('[data-a="fwd"]').disabled=i>=h.length-1;q('[data-a="reload"]').disabled=!cur();
   inp.value=isSrch(cur())?srchQ(cur()):cur();wad.classList.toggle("has",!!cur());st.style.display=cur()?"none":"";el.classList.toggle("wh",!cur());sx.textContent=isSrch(cur())?"Search":cur()?webHost(cur()):""};
- /* every visit gets a fresh frame: it keeps the page's own history out of DockNotes and makes Reload trivial */
+ /* every visit gets a fresh frame: it keeps the page's own history out of NoteOS and makes Reload trivial */
  const mkpg=()=>{pg=document.createElement("div");pg.className="wpg";bb.append(pg);return pg};
  const pgx=e=>{const x=e.target.closest("[data-x]");if(x){e.stopPropagation();window.open(x.dataset.x,"_blank","noopener,noreferrer");return true}return false};
  /* graceful fallback when a site refuses to be embedded (or never loads) */
@@ -1950,7 +1995,7 @@ document.addEventListener("pointerdown",ev=>{if(!multi||ev.button!==0||ev.target
   const r=t.getBoundingClientRect();g.animate([{left:e.clientX-55+"px",top:e.clientY-34+"px",transform:"scale(1) rotate(0deg)",opacity:.95},{left:r.left+r.width/2-55+"px",top:r.top-4+"px",transform:"scale(.1) rotate(24deg)",opacity:0}],{duration:420,easing:"cubic-bezier(.5,0,.9,.5)"}).onfinish=()=>{g.remove();const nm=d.name;delDesk(d.id);const b=$("#dtrash .dii");b&&b.animate([{transform:"scale(1)"},{transform:"scale(1.3) rotate(-10deg)"},{transform:"scale(.95) rotate(6deg)"},{transform:"scale(1)"}],{duration:420});toast("Closed \u201c"+nm+"\u201d")}};
  addEventListener("pointermove",mv);addEventListener("pointerup",up);addEventListener("pointercancel",up)});
 /* ===== 3.0: Backup. One file with everything, to protect your notes or move them to another device ===== */
-const BK={ver:"3.0",
+const BK={ver:"3.5",
  b64(buf){const u=buf instanceof ArrayBuffer?new Uint8Array(buf):new Uint8Array(buf.buffer,buf.byteOffset,buf.byteLength);let b="";for(let i=0;i<u.length;i+=32768)b+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(b)},
  unb64(t){const b=atob(t),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u},
  enc(v){if(v instanceof ArrayBuffer)return{__ab:BK.b64(v)};if(ArrayBuffer.isView(v))return{__ab:BK.b64(v),__u8:1};if(Array.isArray(v))return v.map(BK.enc);if(v&&typeof v==="object"){const o={};for(const k in v)o[k]=BK.enc(v[k]);return o}return v},
@@ -1959,14 +2004,14 @@ const BK={ver:"3.0",
   /* wallpapers you added yourself that any Desk (or the current one) uses */
   const used=new Set([S.wall,...S.desks.map(d=>d.wall)].filter(Boolean)),walls=UW.filter(u=>used.has(u.id));
   for(const n of S.notes){if(!n.pdf)continue;try{const r=await PDFDB.get(n.id);if(r)pdfs[n.id]=BK.enc(r)}catch(e){}}
-  return{app:"DockNotes",format:1,version:BK.ver,created:new Date().toISOString(),counts:{notes:S.notes.filter(n=>!n.trashed).length,trashed:S.notes.filter(n=>n.trashed).length,folders:S.folders.length,desks:S.desks.length},state,wallpapers:walls,pdfs}},
+  return{app:"NoteOS",format:1,version:BK.ver,created:new Date().toISOString(),counts:{notes:S.notes.filter(n=>!n.trashed).length,trashed:S.notes.filter(n=>n.trashed).length,folders:S.folders.length,desks:S.desks.length},state,wallpapers:walls,pdfs}},
  async save(){toast("Preparing backup\u2026");try{const d=await BK.make(),blob=new Blob([JSON.stringify(d)],{type:"application/json"}),a=document.createElement("a"),t=new Date(),p2=x=>String(x).padStart(2,"0");
-   a.href=URL.createObjectURL(blob);a.download=`DockNotes-Backup-${t.getFullYear()}-${p2(t.getMonth()+1)}-${p2(t.getDate())}.json`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+   a.href=URL.createObjectURL(blob);a.download=`NoteOS-Backup-${t.getFullYear()}-${p2(t.getMonth()+1)}-${p2(t.getDate())}.json`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
    toast(`Backup saved: ${d.counts.notes} notes, ${d.counts.folders} folders, ${d.counts.desks} Desk${d.counts.desks>1?"s":""}, ${d.counts.trashed} in Trash`)}catch(e){toast("Couldn\u2019t create the backup")}},
  pick(){const i=document.createElement("input");i.type="file";i.accept=".json,application/json";i.onchange=()=>i.files[0]&&BK.restore(i.files[0]);i.click()},
- async restore(f){let d;try{d=JSON.parse(await f.text())}catch(e){return toast("That file isn\u2019t a DockNotes backup")}
-  if(!d||d.app!=="DockNotes"||!d.state||!Array.isArray(d.state.notes)||!Array.isArray(d.state.folders))return toast("That file isn\u2019t a DockNotes backup");
-  const c=d.counts||{};if(!confirm(`Restore this backup${d.created?" from "+new Date(d.created).toLocaleString():""}?\n\n${c.notes!=null?c.notes+" notes, "+c.folders+" folders, "+c.desks+" Desks, "+c.trashed+" in Trash.\n\n":""}Everything currently in DockNotes will be replaced.`))return;
+ async restore(f){let d;try{d=JSON.parse(await f.text())}catch(e){return toast("That file isn\u2019t a NoteOS backup")}
+  if(!d||(d.app!=="NoteOS"&&d.app!=="DockNotes")||!d.state||!Array.isArray(d.state.notes)||!Array.isArray(d.state.folders))return toast("That file isn\u2019t a NoteOS backup");
+  const c=d.counts||{};if(!confirm(`Restore this backup${d.created?" from "+new Date(d.created).toLocaleString():""}?\n\n${c.notes!=null?c.notes+" notes, "+c.folders+" folders, "+c.desks+" Desks, "+c.trashed+" in Trash.\n\n":""}Everything currently in NoteOS will be replaced.`))return;
   toast("Restoring\u2026");clearTimeout(st);
   try{const ns=d.state;ns.curDesk=null;
    for(const k of await PDFDB.keys())await PDFDB.del(k);
@@ -1991,7 +2036,7 @@ addEventListener("keydown",e=>{const ctrl=e.ctrlKey||e.metaKey;
  else if(e.altKey&&e.shiftKey&&!ctrl){if(/^Digit[1-7]$/.test(e.code)){e.preventDefault();const d=S.desks[+e.code[5]-1];d&&switchDesk(d.id)}else if(e.code==="KeyN"){e.preventDefault();newDesk()}}});
 
 /* boot */
-if(!S.seeded&&!S.notes.length){S.seeded=true;newNote({title:"Welcome to DockNotes",color:"#ff9f0a",html:"<h1>Welcome to DockNotes</h1><p>Your notes live on the <b>Finder</b>, and your favorites live in the <b>Dock</b>.</p><h2>Try this</h2><ul><li><b>Right-click</b> the desktop to create a note or folder</li><li><i>Drag</i> a note icon onto the Dock to make it a favorite</li><li>Drag a note to the trash can to delete it</li><li>Open <b>Files</b> from the Dock or the Go menu to see every note and folder, then put the ones you want on the Desktop or in the Dock</li><li>Use the <u>File</u>, <u>Edit</u> and <u>View</u> menus for colors, split view and dark mode</li></ul><p>Press Ctrl or ⌘ + K to search every note.</p>"});
+if(!S.seeded&&!S.notes.length){S.seeded=true;newNote({title:"Welcome to NoteOS",color:"#ff9f0a",html:"<h1>Welcome to NoteOS</h1><p>Your notes live on the <b>Finder</b>, and your favorites live in the <b>Dock</b>.</p><h2>Try this</h2><ul><li><b>Right-click</b> the desktop to create a note or folder</li><li><i>Drag</i> a note icon onto the Dock to make it a favorite</li><li>Drag a note to the trash can to delete it</li><li>Open <b>Files</b> from the Dock or the Go menu to see every note and folder, then put the ones you want on the Desktop or in the Dock</li><li>Use the <u>File</u>, <u>Edit</u> and <u>View</u> menus for colors, split view and dark mode</li></ul><p>Press Ctrl or ⌘ + K to search every note.</p>"});
  newNote({title:"Ideas",color:"#30d158",docked:true,html:"<h2>Ideas</h2><p>Docked notes are always one click away.</p>"})}
 if(/Chrome\//.test(navigator.userAgent))document.documentElement.classList.add("lgr");
 applyTheme();applyWall();renderAll();
@@ -2073,4 +2118,76 @@ function openTags(n){if(!n)return;closeMenus();document.querySelectorAll(".tgd")
  inp.onkeydown=e=>{if(e.key==="Enter"||e.key===","){e.preventDefault();add(inp.value);inp.value=""}else if(e.key==="Backspace"&&!inp.value&&n.tags&&n.tags.length){n.tags.pop();if(!n.tags.length)delete n.tags;commit();draw()}};
  inp.onblur=()=>{if(inp.value.trim()){add(inp.value);inp.value=""}};
  draw();inp.focus()}
+
+/* ===== 3.5: phone layout ===== */
+function isMob(){return document.body.classList.contains("mob")}
+let __cx=0,__cy=0,mnx=0,mobSp=1;
+const MQM=matchMedia("(max-width:700px)"),CHEV='<svg viewBox="0 0 16 16" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3L5 8l5 5"/></svg>';
+{const hb=document.createElement("div");hb.id="hbar";document.body.append(hb);const nn=document.createElement("div");nn.className="mnone";nn.textContent="No Open Apps";$("#mn").append(nn)}
+function vvSet(){document.documentElement.style.setProperty("--vvh",(window.visualViewport?visualViewport.height:innerHeight)+"px")}
+vvSet();if(window.visualViewport)visualViewport.addEventListener("resize",vvSet);addEventListener("resize",vvSet);
+function mobDock(){const d=$("#dock");d.querySelectorAll(".di.pv").forEach(x=>x.remove());
+ const all=[...d.querySelectorAll(".di")].filter(x=>x.id!=="dtrash"&&!x.dataset.desks),pri=x=>x.dataset.files?0:(x.dataset.nid||x.dataset.fid)?1:2,
+  keep=new Set(all.map((x,i)=>({x,i})).sort((a,b)=>pri(a.x)-pri(b.x)||a.i-b.i).slice(0,4).map(o=>o.x));
+ all.forEach(x=>{if(!keep.has(x))x.remove()})}
+function mobHome(){if(multi)exitMulti();document.body.classList.add("mhome");active=null;title();mobSync()}
+function mobSync(){const b=document.body;if(!isMob())return;
+ const vis=Object.keys(wins).filter(k=>!wins[k].min);
+ if(!vis.length)b.classList.remove("mhome");
+ b.classList.toggle("inapp",vis.length>0&&!b.classList.contains("mhome")&&!multi);
+ b.classList.toggle("mnon",!!multi);b.classList.toggle("mnempty",!!multi&&!vis.length);
+ for(const k of Object.keys(wins)){const w=wins[k],tb=w.el.querySelector(":scope>.tb");if(!tb)continue;
+  if(!tb.querySelector(".mback")){const bk=document.createElement("button");bk.className="mback";bk.title="Back";bk.innerHTML=CHEV;bk.onclick=e=>{e.stopPropagation();const key=Object.keys(wins).find(x=>wins[x]===w);w.kind==="files"?mobHome():closeWin(key)};tb.prepend(bk)}
+  if(w.kind==="note"&&!tb.querySelector(".mmore")){const mm=document.createElement("button");mm.className="mmore";mm.title="More";mm.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20"><circle cx="5" cy="12" r="1.7" fill="currentColor"/><circle cx="12" cy="12" r="1.7" fill="currentColor"/><circle cx="19" cy="12" r="1.7" fill="currentColor"/></svg>';
+   mm.onclick=e=>{e.stopPropagation();const key=Object.keys(wins).find(x=>wins[x]===w);focusWin(key);const r=mm.getBoundingClientRect();showCtx(Math.max(8,r.right-230),r.bottom+4,[{l:"File",sub:menuItems("file")},{l:"Edit",sub:menuItems("edit")},{l:"View",sub:menuItems("view")},{l:"Go",sub:menuItems("go")}])};tb.append(mm)}
+  if((w.kind==="files"||w.kind==="folder")&&!w.el.querySelector(":scope>.mfab")){const f=document.createElement("button");f.className="mfab";f.title="New note";f.textContent="+";f.onclick=e=>{e.stopPropagation();w.newNote&&w.newNote()};w.el.append(f)}}}
+/* hooks */
+{const _rd=renderDock;renderDock=function(){_rd.apply(this,arguments);if(isMob())mobDock();mobSync()};
+ const _fw=focusWin;focusWin=function(id){if(!multi)document.body.classList.remove("mhome");const r=_fw.apply(this,arguments);mobSync();return r};
+ const _tf=toggleFull;toggleFull=function(){if(isMob())return;return _tf.apply(this,arguments)};
+ const _sd=switchDesk;switchDesk=function(){const h=document.body.classList.contains("mhome"),r=_sd.apply(this,arguments);if(h&&isMob())document.body.classList.add("mhome");mobSync();return r};
+ const _tm=toggleMulti;toggleMulti=function(){if(!multi)mnx=0;const r=_tm.apply(this,arguments);mobSync();return r};
+ const _em=exitMulti;exitMulti=function(){const r=_em.apply(this,arguments);mobSync();return r};
+ const _sc=showCtx;showCtx=function(x,y,items){__cx=x;__cy=y;return _sc.call(this,x,y,items)};
+ const _me=menuEl;menuEl=function(items){if(!isMob())return _me(items);return _me(items.map(it=>it.sub?{...it,sub:null,fn:()=>{const x=__cx,y=__cy;showCtx(x,y,[{l:"\u2039 Back",fn:()=>showCtx(x,y,items)},{sep:1},...it.sub])}}:it))};
+ /* app switcher: a row of cards you swipe through */
+ const _lm=layoutMulti;layoutMulti=function(){if(!isMob())return _lm.apply(this,arguments);
+  const l=Object.keys(wins).filter(k=>!wins[k].min).sort((a,b)=>wins[b].el.style.zIndex-wins[a].el.style.zIndex),W=innerWidth,H=innerHeight;if(!l.length)return;
+  const e0=wins[l[0]].el,ow=e0.offsetWidth,oh=e0.offsetHeight,sc=Math.min(.66*W/ow,.68*(H-150)/oh);mobSp=ow*sc+22;
+  mnx=Math.max(-mobSp*.3,Math.min((l.length-1)*mobSp+mobSp*.3,mnx));
+  l.forEach((k,i)=>{const e=wins[k].el,w=e.offsetWidth,h=e.offsetHeight,cx=W/2+i*mobSp-mnx,cy=H*.5-6;e.style.transform=`translate(${cx-(e.offsetLeft+w/2)}px,${cy-(e.offsetTop+h/2)}px) scale(${sc})`})}}
+function mobApply(){const on=MQM.matches;if(on===isMob())return;document.body.classList.toggle("mob",on);
+ if(on){try{stage&&exitStage()}catch(e){}}else document.body.classList.remove("mhome","inapp","mnon","mnempty");
+ if(multi)exitMulti();renderAll();Object.values(wins).forEach(w=>w.layoutTool&&w.layoutTool());ccRefresh();ccPlace();mobSync()}
+MQM.addEventListener("change",mobApply);mobApply();setInterval(mobSync,700);
+/* note toolbar: only the essentials at first glance, the rest under More */
+{const _nl=null}
+/* one tap opens things */
+document.addEventListener("click",e=>{if(!isMob()||multi||e.defaultPrevented)return;const it=e.target.closest&&e.target.closest("#fin .it:not([data-stack]),.fwin .body .it:not([data-stack])");if(!it||it.querySelector("[contenteditable=true]"))return;
+ it.dispatchEvent(new MouseEvent("dblclick",{bubbles:true,cancelable:true,clientX:e.clientX,clientY:e.clientY,view:window}))});
+document.addEventListener("click",e=>{if(!isMob())return;const r=e.target.closest&&e.target.closest(".fsb .sbi[data-go],.fsb .sbi[data-trash]");if(!r)return;const w=r.closest(".fwin");setTimeout(()=>{if(w&&!w.classList.contains("nosb")){const b=w.querySelector('[data-a="sb"]');b&&b.click()}},60)});
+/* window title bars don't drag on a phone */
+document.addEventListener("pointerdown",e=>{if(isMob()&&e.target.closest(".win .tb")&&!e.target.closest("button,input,.fs,.fctl"))e.stopPropagation()},true);
+/* gestures: swipe down at the top right = Control Center; swipe up at the bottom = Home, swipe up and hold = app switcher */
+{let g=null;
+ document.addEventListener("pointerdown",e=>{if(!isMob()||e.button>0)return;const t=e.target;
+  if(t.closest("#hbar")){g={k:"home",x:e.clientX,y:e.clientY,t:Date.now()};try{$("#hbar").setPointerCapture(e.pointerId)}catch(_){}return}
+  if(e.clientY<36&&e.clientX>innerWidth*.5&&!$("#cc")&&!t.closest(".menu,#cc"))g={k:"cc",x:e.clientX,y:e.clientY}},true);
+ document.addEventListener("pointermove",e=>{if(!g||g.k!=="cc")return;if(e.clientY-g.y>34&&Math.abs(e.clientX-g.x)<90){g=null;if(!$("#cc"))ccToggle()}},true);
+ document.addEventListener("pointerup",e=>{if(!g)return;const k=g.k,dy=e.clientY-g.y,dt=Date.now()-g.t;g=null;
+  if(k==="home"&&dy<-30){if(dy<-170||(dt>450&&dy<-60)){if(!multi)toggleMulti()}else mobHome()}},true);
+ document.addEventListener("pointercancel",()=>{g=null},true)}
+/* app switcher gestures: swipe sideways through apps, swipe a card up to close it */
+document.addEventListener("pointerdown",ev=>{if(!isMob()||!multi||ev.button>0||!ev.target.closest("#mn,.win.mc"))return;
+ const card=ev.target.closest(".win.mc"),id=card&&Object.keys(wins).find(k=>wins[k].el===card);ev.stopImmediatePropagation();
+ const sx=ev.clientX,sy=ev.clientY,m0=mnx,base=card?card.style.transform:"";let ax=null;
+ const cards=()=>Object.values(wins).map(w=>w.el).filter(e=>e.classList.contains("mc"));
+ const mv=e=>{const dx=e.clientX-sx,dy=e.clientY-sy;if(!ax){if(Math.hypot(dx,dy)<8)return;ax=(Math.abs(dx)>Math.abs(dy)||!card)?"x":"y";cards().forEach(c=>c.style.transition="none")}
+  if(ax==="x"){mnx=m0-dx;layoutMulti()}else card.style.transform=`translate(0,${Math.min(0,dy)}px) ${base}`};
+ const up=e=>{removeEventListener("pointermove",mv);removeEventListener("pointerup",up);removeEventListener("pointercancel",up);if(!ax)return;mcEnd=Date.now();const dy=e.clientY-sy,tr="transform .3s cubic-bezier(.2,.9,.3,1),opacity .25s";
+  cards().forEach(c=>c.style.transition=tr);
+  if(ax==="y"&&id&&dy<-90){card.style.transform=`translate(0,${-innerHeight}px) ${base}`;card.style.opacity="0";setTimeout(()=>{closeWin(id);if(multi)layoutMulti();mobSync()},230)}
+  else if(ax==="y")card.style.transform=base;
+  else{mnx=Math.round(mnx/mobSp)*mobSp;layoutMulti()}};
+ addEventListener("pointermove",mv);addEventListener("pointerup",up);addEventListener("pointercancel",up)},true);
 </script></body></html>
