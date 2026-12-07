@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>DockNotes 2.5</title>
+<title>DockNotes 2.6</title>
 <meta name="theme-color" content="#ff375f">
 <meta name="application-name" content="DockNotes"><meta name="apple-mobile-web-app-title" content="DockNotes">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
@@ -45,7 +45,38 @@ html,body{height:100%;margin:0;overflow:hidden;font:13px/1.35 -apple-system,Blin
 .dot{width:11px;height:11px;border-radius:50%;display:inline-block}
 @keyframes pop{from{opacity:0;transform:scale(.97)}}
 /* finder */
-#fin{position:absolute;top:36px;right:12px;bottom:100px;left:12px}#fin .it{position:absolute}
+#fin{position:absolute;top:36px;right:12px;bottom:100px;left:12px}
+/* 2.6 widgets */
+#wg{position:absolute;top:36px;right:12px;bottom:100px;left:12px;pointer-events:none}
+.wgt{position:absolute;pointer-events:auto;box-sizing:border-box;border-radius:22px;padding:12px 14px;background:var(--glass);backdrop-filter:blur(24px) saturate(1.6);-webkit-backdrop-filter:blur(24px) saturate(1.6);border:1px solid var(--line);box-shadow:0 8px 28px rgba(0,0,0,.2);color:var(--text);overflow:hidden;cursor:default;touch-action:none;display:flex;flex-direction:column;gap:6px;user-select:none;-webkit-user-select:none}
+.wgt.drag{box-shadow:0 18px 44px rgba(0,0,0,.3);z-index:5;transition:none}
+.wgt .wh{display:flex;align-items:center;gap:7px;font-size:11.5px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;flex:none}
+.wgt .wh svg,.wgt .wh .wi{width:18px;height:18px;flex:none}
+.wgt .wb{flex:1;min-height:0;overflow:hidden;position:relative}
+.wgt .wt1{font-size:15px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wgt .wtx{font-size:12.5px;line-height:1.4;color:var(--muted);display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden;margin-top:3px}
+.wgt .wnb{font-size:13px;line-height:1.45;margin-top:4px;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent);height:100%}
+.wgt .wnb img{max-width:100%;height:auto;border-radius:6px}.wgt .wnb p,.wgt .wnb h1,.wgt .wnb h2,.wgt .wnb h3{margin:0 0 .35em;font-size:13px}.wgt .wnb h1{font-size:15px}
+.wgt .wbig{font-size:34px;font-weight:300;letter-spacing:-.5px;line-height:1.05;font-variant-numeric:tabular-nums}
+.wgt .wsub{font-size:12.5px;color:var(--muted)}
+.wgt .wrow{display:flex;align-items:center;gap:8px;padding:5px 6px;margin:0 -6px;border-radius:8px;font-size:13px;white-space:nowrap;overflow:hidden}
+.wgt .wrow:hover{background:var(--hl)}.wgt .wrow b{font-weight:500;overflow:hidden;text-overflow:ellipsis;flex:1}
+.wgt .wrow i{width:9px;height:9px;border-radius:50%;flex:none}.wgt .wrow em{font-style:normal;font-size:10.5px;color:var(--muted);flex:none}
+.wgt .wth{display:grid;gap:8px;height:100%}.wgt .wth.c3{grid-template-columns:repeat(3,1fr)}
+.wgt .wtc{min-width:0;display:flex;flex-direction:column;gap:4px;font-size:11px;color:var(--muted);text-align:center}
+.wgt .wtc .ni,.wgt .wtc .pdfi{width:100%;aspect-ratio:3/4;height:auto}.wgt .wtc span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.wgt .wcl{display:flex;justify-content:center;align-items:center}
+.wgt .wbig2{font-size:26px;font-weight:300;font-variant-numeric:tabular-nums}
+.wgt .wempty{font-size:12.5px;color:var(--muted);line-height:1.4}
+.wgt .ed-cl ul.cl{list-style:none;padding:0;margin:.2em 0}
+.wgt ul.cl{list-style:none;padding-left:0;margin:.2em 0}
+.wgt ul.cl li{position:relative;padding-left:26px;margin:.2em 0}
+.wgt ul.cl li:before{content:"";position:absolute;left:2px;top:.2em;width:15px;height:15px;box-sizing:border-box;border-radius:50%;border:2px solid var(--muted)}
+.wgt ul.cl li:after{content:"";position:absolute;left:7px;top:.42em;width:4px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg);opacity:0}
+.wgt ul.cl li[data-done="1"]{color:var(--muted);text-decoration:line-through}
+.wgt ul.cl li[data-done="1"]:before{background:var(--nc,var(--acc));border-color:var(--nc,var(--acc))}.wgt ul.cl li[data-done="1"]:after{opacity:1}
+.wgt.sS{width:150px;height:150px}.wgt.sM{width:320px;height:150px}.wgt.sL{width:320px;height:320px}
+#fin .it{position:absolute}
 .it{width:92px;padding:6px 4px;border-radius:8px;text-align:center;cursor:default;--lc:#fff;display:flex;flex-direction:column;align-items:center;gap:5px}
 .it span{color:var(--lc);font-size:12px;padding:1px 6px;border-radius:4px;max-width:86px;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;text-shadow:0 1px 3px rgba(0,0,0,.45);word-break:break-word;user-select:text}
 .it.sel span{background:var(--acc);text-shadow:none;color:#fff}
@@ -296,7 +327,7 @@ select.tm-txt{cursor:pointer;-webkit-appearance:none;appearance:none;text-align-
 .rh-nw,.rh-ne,.rh-sw{width:14px;height:14px}.rh-nw{left:0;top:0;right:auto;bottom:auto;cursor:nwse-resize}.rh-ne{right:0;top:0;left:auto;bottom:auto;cursor:nesw-resize}.rh-sw{left:0;bottom:0;right:auto;top:auto;cursor:nesw-resize}
 .win.full .rz,.win.fh .rz,.win.mc .rz,.win.st .rz{display:none}
 .sb{padding-right:34px}
-#fin,#fin .it,#dock .di{touch-action:none}
+#fin,#fin .it,#dock .di,.wgt{touch-action:none}
 .body,.ed,.wp-grid,.tm-body,.fsb{-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 /* ===== 1.9: fluid stacks ===== */
 @keyframes sxIn{0%{opacity:0;transform:translate(var(--fx),var(--fy)) scale(.45) rotate(var(--r,0deg))}55%{opacity:1}100%{opacity:1;transform:none}}
@@ -522,7 +553,7 @@ body.pd iframe,.win.mc iframe,.win.st iframe,.win.dragging iframe,.win.min ifram
       <button class="ibtn" id="bCC" title="Control Center"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="1" y="2.5" width="9" height="4" rx="2"/><circle cx="4.6" cy="4.5" r="1" fill="currentColor" stroke="none" opacity="0"/><circle cx="8" cy="4.5" r="1.1" fill="currentColor" stroke="none"/><rect x="6" y="9.5" width="9" height="4" rx="2"/><circle cx="8" cy="11.5" r="1.1" fill="currentColor" stroke="none" opacity="0"/><circle cx="12.5" cy="11.5" r="1.1" fill="currentColor" stroke="none"/></svg></button>
       <button class="ibtn" id="bAdd" title="Create note"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 2v12M2 8h12"/></svg></button></div>
   </div>
-  <div id="fin"></div><div id="mn"></div>
+  <div id="fin"></div><div id="wg"></div><div id="mn"></div>
 </div>
 <div id="dock" class="glass" data-zone="dock"></div><div id="fan"></div>
 <div id="sp"><div class="spb glass"><input id="spi" placeholder="Search notes" autocomplete="off"><div class="spr" id="spr"></div></div></div>
@@ -535,7 +566,7 @@ const colorItem=n=>({l:"Change color",sub:COLORS.map(c=>({l:`<i class="dot" styl
 const COLORS=[["Gray","#8e8e93"],["Yellow","#ffcc00"],["Orange","#ff9f0a"],["Pink","#ff375f"],["Purple","#bf5af2"],["Blue","#0a84ff"],["Green","#30d158"]];
 let S={notes:[],folders:[],dark:null,sort:"updated",wall:null,seeded:false};
 try{const r=localStorage.getItem("docknotes1");if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
-S.time=Object.assign({timers:[],alarms:[],sw:{acc:0,start:null,laps:[]}},S.time||{});if(S.timeDocked===undefined)S.timeDocked=true;if(S.markDocked===undefined)S.markDocked=true;S.tmPos=S.tmPos||{};S.stackPos=S.stackPos||{};if(S.filesDocked===undefined)S.filesDocked=true;if(S.webDocked===undefined)S.webDocked=true;
+S.time=Object.assign({timers:[],alarms:[],sw:{acc:0,start:null,laps:[]}},S.time||{});if(S.timeDocked===undefined)S.timeDocked=true;if(S.markDocked===undefined)S.markDocked=true;S.tmPos=S.tmPos||{};S.stackPos=S.stackPos||{};S.widgets=Array.isArray(S.widgets)?S.widgets:[];const WSZ={S:[150,150],M:[320,150],L:[320,320]},WSN={S:"Small",M:"Medium",L:"Large"},WAPPS=[["notes","Notes"],["mark","Mark"],["time","Time"],["files","Files"]];if(S.filesDocked===undefined)S.filesDocked=true;if(S.webDocked===undefined)S.webDocked=true;
 if(!S.desks||!S.desks.length)S.desks=[{id:"d1",name:"Desk 1",wall:S.wall||null}];else S.wall=S.desks[0].wall||null;S.curDesk=S.desks[0].id;
 /* 1.9: every note and folder lives in Files; "desk" means it is also placed on the Finder */
 if(!S.v2){S.v2=1;S.notes.forEach(n=>{if(n.desk===undefined)n.desk=!n.docked&&!n.folder});S.folders.forEach(f=>{if(f.desk===undefined)f.desk=!f.docked;if(f.parent===undefined)f.parent=null})}
@@ -617,15 +648,15 @@ function renderFinder(){const f=$("#fin"),{W,H,rows}=finDims(),list=[];let exp=n
  const fn=sorted(S.notes.filter(n=>!n.trashed&&n.desk&&!n.docked&&!n.folder&&inDk(n)));
  if(S.stacked){const by={};fn.forEach(n=>(by[n.color]=by[n.color]||[]).push(n));Object.entries(by).forEach(([c,a])=>{if(a.length>1){const o=(S.stackPos[c]=S.stackPos[c]||{});list.push({o,t:st=>stackItem(c,a,st)});if(openStack===c)exp={c,a,o}}else list.push({o:a[0],t:st=>noteItemS(a[0],st)})})}
  else fn.forEach(n=>list.push({o:n,t:st=>noteItemS(n,st)}));
- const taken=list.filter(i=>i.o.x!=null).map(i=>finClamp(i.o,W,H));
- list.filter(i=>i.o.x==null).forEach(i=>{let c=0,r=0,p;while(c<80){p={x:Math.max(0,W-FW-c*CW),y:r*CH};if(!taken.some(q=>Math.abs(q.x-p.x)<FW&&Math.abs(q.y-p.y)<FH))break;if(++r>=rows){r=0;c++}}i.o.x=p.x;i.o.y=p.y;taken.push(p)});
+ const taken=list.filter(i=>i.o.x!=null).map(i=>finClamp(i.o,W,H)).concat(S.widgets.filter(inDk).map(w=>({x:w.x||0,y:w.y||0,w:WSZ[w.size][0],h:WSZ[w.size][1]})));
+ list.filter(i=>i.o.x==null).forEach(i=>{let c=0,r=0,p;while(c<80){p={x:Math.max(0,W-FW-c*CW),y:r*CH};if(!taken.some(q=>p.x<q.x+(q.w||FW)&&q.x<p.x+FW&&p.y<q.y+(q.h||FH)&&q.y<p.y+FH))break;if(++r>=rows){r=0;c++}}i.o.x=p.x;i.o.y=p.y;taken.push(p)});
  finList=list.slice();
  if(exp){const sp=finClamp(exp.o,W,H),occ=list.map(i=>finClamp(i.o,W,H)),cols=Math.max(Math.floor(W/CW),1),slots=[];
   for(let c=0;c<cols;c++)for(let r=0;r<rows;r++)slots.push({x:Math.max(0,W-FW-c*CW),y:r*CH});
   sorted(exp.a).forEach((n,k)=>{let bi=-1,bd=Infinity;slots.forEach((q,i)=>{if(occ.some(z=>Math.abs(z.x-q.x)<FW&&Math.abs(z.y-q.y)<FH))return;const d=(q.x-sp.x)**2+(q.y-sp.y)**2;if(d<bd){bd=d;bi=i}});
    const q=bi>=0?slots[bi]:{x:Math.max(0,sp.x-(k+1)*16),y:Math.min(H-FH,sp.y+(k+1)*16)};occ.push(q);
    list.push({o:q,t:st=>noteItemS(n,st+`;--fx:${sp.x-q.x}px;--fy:${sp.y-q.y}px;--d:${k*28}ms;--r:${(k%3-1)*9}deg`).replace('class="it"','class="it sx'+(stkAnim?" go":"")+'"')})})}
- stkAnim=false;f.innerHTML=list.map(i=>{const c=finClamp(i.o,W,H);return i.t(`left:${c.x}px;top:${c.y}px`)}).join("")}
+ stkAnim=false;f.innerHTML=list.map(i=>{const c=finClamp(i.o,W,H);return i.t(`left:${c.x}px;top:${c.y}px`)}).join("");renderWidgets()}
 /* Declutter: pack every icon into a compact grid from the top right, column by column, leaving no gaps */
 function declutter(){closeMenus();openStack=null;renderFinder();const {W,H,rows}=finDims(),f=$("#fin");if(!finList.length)return toast("Nothing to arrange");
  const key=el=>el.dataset.nid||el.dataset.fid||el.dataset.stack||el.dataset.tm,old=new Map([...f.querySelectorAll(".it")].map(el=>[key(el),[el.offsetLeft,el.offsetTop]]));
@@ -762,7 +793,7 @@ $("#desk").addEventListener("contextmenu",e=>{if(e.target.closest(".win")){e.pre
  if(it&&it.dataset.nid){const n=note(it.dataset.nid);return showCtx(e.clientX,e.clientY,[{l:"Open",fn:()=>openNote(n.id)},{l:"Put in Dock",fn:()=>{putItem(n,0,"dock");commit()}},{l:"Remove from Desktop",fn:()=>{putItem(n,0,"root");commit()}},{l:"Show in Files",fn:()=>showInFiles(n,0)},colorItem(n),{sep:1},{l:"Move to Trash",fn:()=>deleteNotes([n])}])}
  if(it&&it.dataset.fid){const f=folder(it.dataset.fid);return showCtx(e.clientX,e.clientY,[{l:"Open",fn:()=>openFolder(f.id)},{l:"Rename",fn:()=>renameEl(it,f)},...folderMenu(f),{l:"Show in Files",fn:()=>showInFiles(f,1)},{sep:1},{l:"Delete folder",fn:()=>trashItems([{f:1,o:f}])}])}
  const rec=sorted(S.notes.filter(n=>!n.trashed)).slice(0,6);
- showCtx(e.clientX,e.clientY,[{l:"Create note",fn:createAndOpen},{l:"Sort notes in the Finder",sub:[["name","By name"],["updated","By date modified"],["created","By date created"]].map(s=>({l:s[1],ck:S.sort===s[0],fn:()=>{S.sort=s[0];[...S.notes,...S.folders,S.tmPos,...Object.values(S.stackPos)].forEach(o=>{delete o.x;delete o.y});commit()}}))},{l:"Create new folder",fn:newFolder},{l:"Declutter",fn:declutter},{l:"Stack",ck:!!S.stacked,fn:toggleStack},{sep:1},{l:"Open recent note",dis:!rec.length,sub:rec.map(n=>({l:esc(label(n)),fn:()=>openNote(n.id)}))}])});
+ showCtx(e.clientX,e.clientY,[{l:"Create note",fn:createAndOpen},{l:"Sort notes in the Finder",sub:[["name","By name"],["updated","By date modified"],["created","By date created"]].map(s=>({l:s[1],ck:S.sort===s[0],fn:()=>{S.sort=s[0];[...S.notes,...S.folders,S.tmPos,...Object.values(S.stackPos)].forEach(o=>{delete o.x;delete o.y});commit()}}))},{l:"Create new folder",fn:newFolder},{l:"Add Widget",sub:WAPPS.map(a=>({l:a[1],sub:["S","M","L"].map(s=>({l:WSN[s],fn:()=>addWidget(a[0],s,e)}))}))},{l:"Declutter",fn:declutter},{l:"Stack",ck:!!S.stacked,fn:toggleStack},{sep:1},{l:"Open recent note",dis:!rec.length,sub:rec.map(n=>({l:esc(label(n)),fn:()=>openNote(n.id)}))}])});
 function newFolder(){const f={id:uid(),name:"New Folder",created:Date.now(),parent:null,desk:true,dk:S.curDesk};S.folders.push(f);commit();const el=document.querySelector(`#fin [data-fid="${f.id}"]`);if(el)renameEl(el,f)}
 function renameEl(el,f){renameIt(el,f,true)}
 
@@ -1240,7 +1271,7 @@ const bin2=full=>`<svg class="bin" viewBox="0 0 44 52" fill="none"><defs><linear
 function syncBarOld(){const mb=$("#mb"),w=active&&wins[active],f=w&&!w.min&&w.el.classList.contains("full")?w.el:null;if(f){const tb=f.querySelector(".tb");if(mb.parentNode!==tb){tb.append(mb);mb.classList.add("inwin")}}else if(mb.classList.contains("inwin")){$("#desk").prepend(mb);mb.classList.remove("inwin")}}
 $("#fan").addEventListener("click",e=>{const c=e.target.closest("[data-t]");if(!c)return;const n=note(c.dataset.t);showCtx(e.clientX,e.clientY-90,[{l:"Put back",fn:()=>{n.trashed=false;commit()}},{l:"Delete permanently",fn:()=>{S.notes=S.notes.filter(x=>x!==n);commit()}}])});
 document.addEventListener("pointerdown",e=>{if(!e.target.closest("#fan,#dtrash,.menu"))$("#fan").classList.remove("show")});
-$("#mtitle").onclick=()=>{const r=$("#mtitle").getBoundingClientRect();showCtx(r.left,r.bottom+2,[{l:"About DockNotes<span style=\"margin-left:26px;opacity:.55\">Version 2.5</span>",dis:1},{sep:1},{l:"Hide all other notes",dis:!active,fn:()=>Object.keys(wins).forEach(k=>k!==active&&hideWin(k))},{l:"Go to the DockNotes finder",fn:()=>Object.keys(wins).forEach(hideWin)}])};
+$("#mtitle").onclick=()=>{const r=$("#mtitle").getBoundingClientRect();showCtx(r.left,r.bottom+2,[{l:"About DockNotes<span style=\"margin-left:26px;opacity:.55\">Version 2.6</span>",dis:1},{sep:1},{l:"Hide all other notes",dis:!active,fn:()=>Object.keys(wins).forEach(k=>k!==active&&hideWin(k))},{l:"Go to the DockNotes finder",fn:()=>Object.keys(wins).forEach(hideWin)}])};
 const wallIc='<svg class="wi" viewBox="0 0 54 54"><defs><linearGradient id="wig" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b6cff"/><stop offset=".6" stop-color="#ff7aa8"/><stop offset="1" stop-color="#ffc27a"/></linearGradient><clipPath id="wic"><rect width="54" height="54" rx="12"/></clipPath></defs><g clip-path="url(#wic)"><rect width="54" height="54" fill="url(#wig)"/><circle cx="38" cy="20" r="6" fill="#fff3c4"/><path d="M0 40L14 26 24 36 34 24 54 42V54H0Z" fill="#3c2a73"/><path d="M0 46L16 36 30 46 42 38 54 46V54H0Z" fill="#241647"/></g></svg>';
 const bin3=full=>`<svg class="bin sq" viewBox="0 0 54 54"><defs><linearGradient id="bsq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7f8897"/><stop offset="1" stop-color="#454b57"/></linearGradient></defs><rect width="54" height="54" rx="12" fill="url(#bsq)"/>${full?'<rect x="21" y="8.5" width="11" height="10" rx="1.6" fill="#ffd60a" transform="rotate(-9 27 14)"/><rect x="25" y="10" width="10" height="9" rx="1.6" fill="#fff" transform="rotate(8 30 15)"/>':""}<path d="M15.5 18.5h23" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/><path d="M22.5 18v-2a1.8 1.8 0 0 1 1.8-1.8h5.4a1.8 1.8 0 0 1 1.8 1.8v2" stroke="#fff" stroke-width="2" fill="none"/><path d="M18.5 21.5h17l-1.3 18.4a3.2 3.2 0 0 1-3.2 3h-8a3.2 3.2 0 0 1-3.2-3z" fill="#fff" fill-opacity=".93"/><path d="M24 25.5v13M30 25.5v13" stroke="#6c7482" stroke-width="1.8" stroke-linecap="round"/></svg>`;
 let multi=false;
@@ -1733,4 +1764,58 @@ if(!S.seeded&&!S.notes.length){S.seeded=true;newNote({title:"Welcome to DockNote
  newNote({title:"Ideas",color:"#30d158",docked:true,html:"<h2>Ideas</h2><p>Docked notes are always one click away.</p>"})}
 if(/Chrome\//.test(navigator.userAgent))document.documentElement.classList.add("lgr");
 applyTheme();applyWall();renderAll();
+
+/* 2.6 Widgets: Notes, Mark, Time and Files can live in the Finder in three sizes */
+function addWidget(app,size,ev){const f=$("#fin"),r=f.getBoundingClientRect(),[w,h]=WSZ[size],o={id:uid(),app,size,dk:S.curDesk,ref:null};
+ o.x=Math.max(0,Math.min(f.clientWidth-w,ev.clientX-r.left-w/2));o.y=Math.max(0,Math.min(f.clientHeight-h,ev.clientY-r.top-h/2));S.widgets.push(o);commit();toast(WAPPS.find(a=>a[0]===app)[1]+" widget added")}
+function wgNote(w){const ok=S.notes.filter(n=>!n.trashed&&!n.pdf);return ok.find(n=>n.id===w.ref)||sorted(ok)[0]}
+const wgText=h=>{const d=document.createElement("div");d.innerHTML=h.replace(/<br\s*\/?>/gi," ").replace(/<\/(p|div|h[1-6]|li)>/gi," ");return d.textContent.replace(/\s+/g," ").trim()};
+const wgHead=(ic,t)=>`<div class="wh">${ic}<span>${t}</span></div>`;
+const wgIco={notes:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2.5h4.6l3 3V12a1.5 1.5 0 0 1-1.500 1.500H5A1.5 1.5 0 0 1 3.500 12V4A1.5 1.5 0 0 1 5 2.500z"/><path d="M5.800 8h4.400M5.800 10.500h3"/></svg>',files:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4.500A1.500 1.500 0 0 1 3.500 3h2.800l1.400 1.600h4.800A1.500 1.500 0 0 1 14 6.100V11.500A1.500 1.500 0 0 1 12.500 13h-9A1.500 1.500 0 0 1 2 11.500z"/></svg>'};
+function wgBody(w){const sz=w.size;
+ if(w.app==="notes"){const n=wgNote(w);if(!n)return wgHead(wgIco.notes,"Notes")+`<div class="wb"><div class="wempty">No notes yet.<br>Click to create one.</div></div>`;
+  const hd=`<div class="wh" style="color:${n.color}"><i class="wi" style="background:${n.color};border-radius:5px"></i><span>${esc(label(n))}</span></div>`;
+  if(sz==="S")return hd+`<div class="wb"><div class="wtx" style="-webkit-line-clamp:5">${esc(wgText(n.html||""))||"Empty note"}</div></div>`;
+  return hd+`<div class="wb"><div class="wnb" style="--nc:${n.color}">${n.html||'<span class="wempty">Empty note</span>'}</div></div>`}
+ if(w.app==="mark"){const pd=sorted(S.notes.filter(n=>!n.trashed&&n.pdf)),mk=`<span class="wi">${markIcon(18)}</span>`;
+  if(sz==="S")return wgHead(mk,"Mark")+`<div class="wb"><div class="wbig">${pd.length}</div><div class="wsub">${pd.length===1?"PDF":"PDFs"}</div></div>`;
+  if(!pd.length)return wgHead(mk,"Mark")+`<div class="wb"><div class="wempty">No PDFs yet.<br>Click to open Mark.</div></div>`;
+  const k=sz==="M"?3:6;return wgHead(mk,"Mark")+`<div class="wb"><div class="wth c3" style="${sz==="L"?"grid-template-rows:repeat(2,1fr)":""}">${pd.slice(0,k).map(n=>`<div class="wtc" data-pdf="${n.id}">${pdfIc(n)}<span>${esc(label(n))}</span></div>`).join("")}</div></div>`}
+ if(w.app==="time"){const d=new Date(),hm=d.toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit",hour12:!S.h24}),dt=d.toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"}),
+  al=S.time.alarms.filter(a=>a.on).map(a=>({a,t:nextAlarm(a)})).filter(x=>isFinite(x.t)).sort((a,b)=>a.t-b.t)[0],
+  alt=al?`Alarm ${fmtClock(al.a.time)}${al.a.label?" · "+esc(al.a.label):""}`:"No alarms",tm=S.time.timers.length,
+  th=timeIcon(18);
+  if(sz==="S")return wgHead(`<span class="wi">${th}</span>`,"Time")+`<div class="wb"><div class="wbig" data-wt="hm">${hm}</div><div class="wsub" data-wt="wd">${d.toLocaleDateString("en-US",{weekday:"long"})}</div></div>`;
+  if(sz==="M")return wgHead(`<span class="wi">${th}</span>`,"Time")+`<div class="wb"><div class="wbig" data-wt="hm">${hm}</div><div class="wsub" data-wt="dt">${dt}</div><div class="wsub" style="margin-top:6px">${alt}</div></div>`;
+  const a=clockAng(),sec=d.getSeconds()*6;
+  return wgHead(`<span class="wi">${th}</span>`,"Time")+`<div class="wb"><div class="wcl"><svg viewBox="0 0 120 120" width="170" height="170"><circle cx="60" cy="60" r="56" fill="var(--win)" stroke="var(--line)" stroke-width="2"/>${[...Array(12)].map((_,i)=>`<line x1="60" y1="8" x2="60" y2="${i%3?12:15}" stroke="var(--text)" stroke-width="${i%3?1.5:2.5}" stroke-linecap="round" transform="rotate(${i*30} 60 60)"/>`).join("")}<line class="wth-h" x1="60" y1="60" x2="60" y2="32" stroke="var(--text)" stroke-width="4" stroke-linecap="round" transform="rotate(${a[0]} 60 60)"/><line class="wth-m" x1="60" y1="60" x2="60" y2="18" stroke="var(--text)" stroke-width="3" stroke-linecap="round" transform="rotate(${a[1]} 60 60)"/><line class="wth-s" x1="60" y1="66" x2="60" y2="14" stroke="#ff453a" stroke-width="1.5" stroke-linecap="round" transform="rotate(${sec} 60 60)"/><circle cx="60" cy="60" r="3" fill="#ff453a"/></svg></div><div class="wsub" style="text-align:center;margin-top:6px" data-wt="dt">${dt}</div><div class="wsub" style="text-align:center">${alt}${tm?" · "+tm+(tm>1?" timers":" timer"):""}</div></div>`}
+ if(w.app==="files"){const fl=S.notes.filter(n=>!n.trashed),rec=sorted(fl),fo=S.folders.filter(f=>!f.trashed).length,hd=wgHead(wgIco.files,"Files");
+  if(sz==="S")return hd+`<div class="wb"><div class="wbig">${fl.length}</div><div class="wsub">${fl.length===1?"file":"files"}${fo?" · "+fo+(fo===1?" folder":" folders"):""}</div></div>`;
+  const k=sz==="M"?3:8;return hd+`<div class="wb">${rec.length?rec.slice(0,k).map(n=>`<div class="wrow" data-open="${n.id}"><i style="background:${n.color}"></i><b>${esc(label(n))}</b><em>${n.pdf?"PDF":new Date(n.updated).toLocaleDateString("en-US",{month:"short",day:"numeric"})}</em></div>`).join(""):'<div class="wempty">Nothing here yet.</div>'}</div>`}
+ return ""}
+function renderWidgets(){const g=$("#wg");if(!g)return;const {W,H}=finDims();
+ g.innerHTML=S.widgets.filter(inDk).map(w=>{const [pw,ph]=WSZ[w.size]||WSZ.S,x=Math.max(0,Math.min(w.x||0,W-pw)),y=Math.max(0,Math.min(w.y||0,H-ph));return `<div class="wgt s${w.size}" data-wid="${w.id}" style="left:${x}px;top:${y}px">${wgBody(w)}</div>`}).join("")}
+function wgOpen(w,el,t){const o=t&&t.closest("[data-open]"),p=t&&t.closest("[data-pdf]");
+ if(w.app==="notes"){const n=wgNote(w);n?openNote(n.id):createAndOpen()}
+ else if(w.app==="mark"){p?openMark(p.dataset.pdf):openMarkHome()}
+ else if(w.app==="time")openTime();
+ else if(o){const n=note(o.dataset.open);n&&(n.pdf?openMark(n.id):openNote(n.id))}else openFiles()}
+$("#wg").addEventListener("pointerdown",e=>{const el=e.target.closest(".wgt");if(!el||e.button)return;const w=S.widgets.find(x=>x.id===el.dataset.wid);if(!w)return;
+ const li=e.target;if(w.app==="notes"&&li.tagName==="LI"&&li.parentNode.classList&&li.parentNode.classList.contains("cl")&&e.offsetX<24){const n=wgNote(w),all=[...el.querySelectorAll(".wnb ul.cl li")],i=all.indexOf(li);
+  if(n&&i>=0){e.preventDefault();const tmp=document.createElement("div");tmp.innerHTML=n.html;const t=tmp.querySelectorAll("ul.cl li")[i];if(t){if(t.dataset.done)t.removeAttribute("data-done");else t.dataset.done="1";n.html=tmp.innerHTML;n.updated=Date.now();commit()}return}}
+ const sx=e.clientX,sy=e.clientY,ox=el.offsetLeft,oy=el.offsetTop,{W,H}=finDims(),[pw,ph]=WSZ[w.size];let moved=false;const tg=e.target;
+ const mv=ev=>{const dx=ev.clientX-sx,dy=ev.clientY-sy;if(!moved&&Math.hypot(dx,dy)<5)return;if(!moved){moved=true;el.classList.add("drag");closeMenus()}
+  el.style.left=Math.max(0,Math.min(ox+dx,W-pw))+"px";el.style.top=Math.max(0,Math.min(oy+dy,H-ph))+"px"};
+ const up=()=>{removeEventListener("pointermove",mv);removeEventListener("pointerup",up);removeEventListener("pointercancel",up);el.classList.remove("drag");
+  if(moved){w.x=el.offsetLeft;w.y=el.offsetTop;commit()}else if(e.pointerType!=="touch"||true)wgOpen(w,el,tg)};
+ addEventListener("pointermove",mv);addEventListener("pointerup",up);addEventListener("pointercancel",up)});
+$("#wg").addEventListener("contextmenu",e=>{const el=e.target.closest(".wgt");if(!el)return;const w=S.widgets.find(x=>x.id===el.dataset.wid);if(!w)return;e.preventDefault();e.stopPropagation();
+ const n=w.app==="notes"?S.notes.filter(x=>!x.trashed&&!x.pdf):[],cur=wgNote(w);
+ showCtx(e.clientX,e.clientY,[{l:"Open",fn:()=>wgOpen(w,el,null)},{l:"Size",sub:["S","M","L"].map(s=>({l:WSN[s],ck:w.size===s,fn:()=>{w.size=s;commit()}}))},
+  ...(w.app==="notes"?[{l:"Choose Note",sub:[{l:"Most Recent",ck:!w.ref,fn:()=>{w.ref=null;commit()}},{sep:1},...sorted(n).slice(0,12).map(x=>({l:esc(label(x)),ck:!!w.ref&&cur&&cur.id===x.id,fn:()=>{w.ref=x.id;commit()}}))]}]:[]),
+  {sep:1},{l:"Remove Widget",fn:()=>{S.widgets=S.widgets.filter(x=>x!==w);commit()}}])});
+/* keep the Time widgets ticking without re-rendering the whole layer */
+setInterval(()=>{const g=$("#wg");if(!g||!g.querySelector('[data-wid] [data-wt],.wth-s'))return;const d=new Date(),hm=d.toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit",hour12:!S.h24}),a=clockAng();
+ g.querySelectorAll('[data-wt="hm"]').forEach(e=>{if(e.textContent!==hm)e.textContent=hm});
+ g.querySelectorAll(".wth-h").forEach(e=>e.setAttribute("transform","rotate("+a[0]+" 60 60)"));g.querySelectorAll(".wth-m").forEach(e=>e.setAttribute("transform","rotate("+a[1]+" 60 60)"));g.querySelectorAll(".wth-s").forEach(e=>e.setAttribute("transform","rotate("+d.getSeconds()*6+" 60 60)"))},1000);
 </script></body></html>
