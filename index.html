@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>DockNotes 2.8</title>
+<title>DockNotes 3.0</title>
 <meta name="theme-color" content="#ff375f">
 <meta name="application-name" content="DockNotes"><meta name="apple-mobile-web-app-title" content="DockNotes">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
@@ -575,7 +575,7 @@ body.pd iframe,.win.mc iframe,.win.st iframe,.win.dragging iframe,.win.min ifram
 .dkc button{position:absolute;top:4px;width:20px;height:20px;border:0;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font-size:10px;line-height:20px;padding:0;opacity:0;transition:opacity .15s;cursor:pointer}
 .dkc:hover button{opacity:1}.dkc .dkx{right:4px}.dkc .dke{left:4px}
 .dkc.drop .dkt{box-shadow:0 0 0 3px #30d158,0 8px 24px rgba(0,0,0,.35);transform:scale(1.07)}.win.mc{touch-action:none}body.mcdrag .win.mc{cursor:grabbing}
-.dkc.add .dkt{background:rgba(255,255,255,.14);display:grid;place-items:center;font-size:30px;font-weight:300;box-shadow:0 0 0 1.5px rgba(255,255,255,.4)}
+.dkc[data-d]{touch-action:none}.dkc.add .dkt{background:rgba(255,255,255,.14);display:grid;place-items:center;font-size:30px;font-weight:300;box-shadow:0 0 0 1.5px rgba(255,255,255,.4)}
 #dkn{position:fixed;top:36px;left:12px;z-index:7500;display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);box-shadow:0 12px 40px rgba(0,0,0,.3);animation:pop .18s}
 #dkn input{width:150px;border:0;border-radius:6px;padding:4px 8px;background:var(--hl);color:var(--text);font:inherit;outline:0;user-select:text}
 #dkn input:focus{box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 40%,transparent)}
@@ -838,7 +838,7 @@ function menuItems(k){const tw=wins.time;
  if(k==="tdate"){const d=new Date(),f=o=>d.toLocaleDateString("en-US",o);return[{l:f({weekday:"long",month:"long",day:"numeric",year:"numeric"}),dis:1},{l:"Week "+(()=>{const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())),n=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-n);return Math.ceil(((t-Date.UTC(t.getUTCFullYear(),0,1))/864e5+1)/7)})()+" of the year",dis:1},{sep:1},{l:"Copy date",fn:()=>copyTxt(f({weekday:"long",month:"long",day:"numeric",year:"numeric"}))},{l:"Copy date (ISO)",fn:()=>copyTxt(d.toISOString().slice(0,10))}]}
  if(k==="ttime"){const d=new Date(),ts=d.toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit",second:"2-digit",hour12:!S.h24});return[{l:ts,dis:1},{sep:1},{l:"24-hour clock",ck:!!S.h24,fn:()=>{S.h24=!S.h24;tick();commit()}},{l:"Copy time",fn:()=>copyTxt(ts)},{sep:1},{l:"New alarm…",fn:()=>tw&&tw.create("alarm")},{l:"New timer…",fn:()=>tw&&tw.create("timer")},{l:S.time.sw.start?"Stop stopwatch":"Start stopwatch",fn:()=>tw&&tw.create("sw")}]}
  const n=curNote(),w=n&&wins[n.id];
- if(k==="file")return[{l:"Create new note",k:"Alt+N",fn:newHere},{l:"Create new folder",fn:()=>inBr()?wins[active].newFolder():newFolder()},{l:"Delete note",dis:!n,fn:()=>trash(n)},{sep:1},{l:"Export note",dis:!n,sub:n&&n.pdf?[{l:"As marked-up PDF",fn:()=>exportNote(n)}]:[{l:"As text (.txt)",fn:()=>exportNote(n,"txt")},{l:"As HTML (.html)",fn:()=>exportNote(n,"html")}]},{l:"Import note…",fn:()=>$("#imp").click()},{sep:1},{l:"Exit",k:"Alt+W",dis:!active,fn:()=>closeWin(active)}];
+ if(k==="file")return[{l:"Create new note",k:"Alt+N",fn:newHere},{l:"Create new folder",fn:()=>inBr()?wins[active].newFolder():newFolder()},{l:"Delete note",dis:!n,fn:()=>trash(n)},{sep:1},{l:"Export note",dis:!n,sub:n&&n.pdf?[{l:"As marked-up PDF",fn:()=>exportNote(n)}]:[{l:"As text (.txt)",fn:()=>exportNote(n,"txt")},{l:"As HTML (.html)",fn:()=>exportNote(n,"html")}]},{l:"Import note…",fn:()=>$("#imp").click()},{sep:1},{l:"Back up everything…",fn:()=>BK.save()},{l:"Restore from backup…",fn:()=>BK.pick()},{sep:1},{l:"Exit",k:"Alt+W",dis:!active,fn:()=>closeWin(active)}];
  if(k==="edit")return[{l:"Change note color",dis:!n,sub:COLORS.map(c=>({l:`<i class="dot" style="background:${c[1]}"></i>${c[0]}`,ck:n&&n.color===c[1],fn:()=>{n.color=c[1];commit()}}))},{l:"Tags…",dis:!n,fn:()=>openTags(n)},{l:"Rename note",k:"F2",dis:!n,fn:()=>w.rename()},{l:"Search in note",k:"Ctrl+F",dis:!n,fn:()=>w.find()},{sep:1},{l:"Add Link…",k:"Ctrl+Shift+K",dis:!n||!!n.pdf||!(w&&w.link),fn:()=>w.link()},{l:"Checklist",dis:!n||!!n.pdf||!(w&&w.checklist),ck:!!(w&&w.isChecklist&&w.isChecklist()),fn:()=>w.checklist()},{sep:1},{l:n&&n.docked?"Remove note from the Dock":"Put note in the Dock",dis:!n,fn:()=>{putItem(n,0,n.docked?"root":"dock");commit()}},{l:n&&n.desk?"Remove note from the Desktop":"Put note on the Desktop",dis:!n,fn:()=>{putItem(n,0,n.desk?"root":"desk");commit()}},{l:"Show in Files",dis:!n,fn:()=>showInFiles(n,0)}];
  if(k==="go"){const l=S.notes.filter(n=>!n.trashed).sort((a,b)=>label(a).localeCompare(label(b)));
   const bw=inBr()?wins[active]:null,apps=[...(bw?[{l:"Back",k:"Alt+\u2190",dis:!bw.canBack(),fn:()=>bw.back()},{l:"Forward",k:"Alt+\u2192",dis:!bw.canFwd(),fn:()=>bw.fwd()},{l:"Enclosing Folder",k:"Alt+\u2191",dis:!bw.canUp(),fn:()=>bw.up()},{sep:1}]:[]),...deskMenuItems(),{sep:1},{l:"Apps",dis:1,hd:1},{l:`<span class="ai">${filesIcon(18)}</span>Files`,k:"Alt+F",ck:!!wins.files,fn:()=>openFiles()},{l:`<span class="ai">${markIcon(18)}</span>Mark`,ck:!!wins.markhome,fn:()=>openMarkHome()},{l:`<span class="ai">${calIcon(18)}</span>Calendar`,ck:!!wins.cal,fn:()=>openCal()},{l:`<span class="ai">${timeIcon(18)}</span>Time`,k:"Alt+T",ck:!!wins.time,fn:()=>openTime()},{l:`<span class="ai">${WALLI}</span>Wallpapers`,ck:!!wins.wall,fn:()=>openWallpapers()},{l:`<span class="ai">${webIcon(18)}</span>Browser`,k:"Alt+L",ck:!!wins.web,fn:()=>openWeb()},{sep:1},{l:"Notes and PDFs",dis:1,hd:1}];
@@ -847,7 +847,9 @@ function menuItems(k){const tw=wins.time;
 document.querySelectorAll(".mbtn").forEach(b=>{const open=()=>{closeMenus();b.classList.add("open");openM=b.dataset.m;const m=menuEl(menuItems(b.dataset.m));document.body.append(m);if(b.dataset.m==="go"){m.style.maxHeight="calc(100vh - 60px)";m.style.overflowY="auto"}const r=b.getBoundingClientRect();m.style.left=r.left+"px";m.style.top=r.bottom+2+"px"};
  b.onclick=()=>openM===b.dataset.m?closeMenus():open();b.onmouseenter=()=>{if(openM&&openM!==b.dataset.m)open()}});
 document.addEventListener("pointerdown",e=>{if(!e.target.closest(".menu,.mbtn"))closeMenus()});
-$("#desk").addEventListener("contextmenu",e=>{if(e.target.closest(".win")){e.preventDefault();const ed=e.target.closest(".ed");if(ed)edMenu(e,ed);else{const bw=e.target.closest(".fwin"),bk=bw&&Object.keys(wins).find(k=>wins[k].el===bw);bk&&wins[bk].ctx&&wins[bk].ctx(e)}return}e.preventDefault();
+$("#desk").addEventListener("contextmenu",e=>{if(e.target.closest(".win")){const tt=e.target.closest(".ttl");if(tt&&!tt.readOnly&&tt.tagName==="INPUT")return;e.preventDefault();
+  if(tt){const we=tt.closest(".win"),tk=Object.keys(wins).find(k=>wins[k].el===we),tw=tk&&wins[tk];if(tw&&tw.kind==="note"&&tw.rename){return showCtx(e.clientX,e.clientY,[{l:"Rename",k:"F2",fn:()=>tw.rename()},{sep:1},{l:"Close",k:"Alt+W",fn:()=>closeWin(tk)}])}}
+const ed=e.target.closest(".ed");if(ed)edMenu(e,ed);else{const bw=e.target.closest(".fwin"),bk=bw&&Object.keys(wins).find(k=>wins[k].el===bw);bk&&wins[bk].ctx&&wins[bk].ctx(e)}return}e.preventDefault();
  const it=e.target.closest(".it");
  if(it&&it.dataset.tm)return showCtx(e.clientX,e.clientY,[{l:"Open",fn:()=>openTime()},{l:"Put in Dock",fn:()=>{S.timeDocked=true;commit()}}]);
  if(it&&it.dataset.nid&&it.classList.contains("sel")){const g=[...document.querySelectorAll("#fin .it.sel[data-nid]")].map(x=>note(x.dataset.nid)).filter(Boolean);
@@ -1410,7 +1412,7 @@ const bin2=full=>`<svg class="bin" viewBox="0 0 44 52" fill="none"><defs><linear
 function syncBarOld(){const mb=$("#mb"),w=active&&wins[active],f=w&&!w.min&&w.el.classList.contains("full")?w.el:null;if(f){const tb=f.querySelector(".tb");if(mb.parentNode!==tb){tb.append(mb);mb.classList.add("inwin")}}else if(mb.classList.contains("inwin")){$("#desk").prepend(mb);mb.classList.remove("inwin")}}
 $("#fan").addEventListener("click",e=>{const c=e.target.closest("[data-t]");if(!c)return;const n=note(c.dataset.t);showCtx(e.clientX,e.clientY-90,[{l:"Put back",fn:()=>{n.trashed=false;commit()}},{l:"Delete permanently",fn:()=>{S.notes=S.notes.filter(x=>x!==n);commit()}}])});
 document.addEventListener("pointerdown",e=>{if(!e.target.closest("#fan,#dtrash,.menu"))$("#fan").classList.remove("show")});
-$("#mtitle").onclick=()=>{const r=$("#mtitle").getBoundingClientRect();showCtx(r.left,r.bottom+2,[{l:"About DockNotes<span style=\"margin-left:26px;opacity:.55\">Version 2.8</span>",dis:1},{sep:1},{l:"Hide all other notes",dis:!active,fn:()=>Object.keys(wins).forEach(k=>k!==active&&hideWin(k))},{l:"Go to the DockNotes finder",fn:()=>Object.keys(wins).forEach(hideWin)}])};
+$("#mtitle").onclick=()=>{const r=$("#mtitle").getBoundingClientRect();showCtx(r.left,r.bottom+2,[{l:"About DockNotes<span style=\"margin-left:26px;opacity:.55\">Version 3.0</span>",dis:1},{sep:1},{l:"Back up everything…",fn:()=>BK.save()},{l:"Restore from backup…",fn:()=>BK.pick()},{sep:1},{l:"Hide all other notes",dis:!active,fn:()=>Object.keys(wins).forEach(k=>k!==active&&hideWin(k))},{l:"Go to the DockNotes finder",fn:()=>Object.keys(wins).forEach(hideWin)}])};
 const wallIc='<svg class="wi" viewBox="0 0 54 54"><defs><linearGradient id="wig" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b6cff"/><stop offset=".6" stop-color="#ff7aa8"/><stop offset="1" stop-color="#ffc27a"/></linearGradient><clipPath id="wic"><rect width="54" height="54" rx="12"/></clipPath></defs><g clip-path="url(#wic)"><rect width="54" height="54" fill="url(#wig)"/><circle cx="38" cy="20" r="6" fill="#fff3c4"/><path d="M0 40L14 26 24 36 34 24 54 42V54H0Z" fill="#3c2a73"/><path d="M0 46L16 36 30 46 42 38 54 46V54H0Z" fill="#241647"/></g></svg>';
 const bin3=full=>`<svg class="bin sq" viewBox="0 0 54 54"><defs><linearGradient id="bsq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7f8897"/><stop offset="1" stop-color="#454b57"/></linearGradient></defs><rect width="54" height="54" rx="12" fill="url(#bsq)"/>${full?'<rect x="21" y="8.5" width="11" height="10" rx="1.6" fill="#ffd60a" transform="rotate(-9 27 14)"/><rect x="25" y="10" width="10" height="9" rx="1.6" fill="#fff" transform="rotate(8 30 15)"/>':""}<path d="M15.5 18.5h23" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/><path d="M22.5 18v-2a1.8 1.8 0 0 1 1.8-1.8h5.4a1.8 1.8 0 0 1 1.8 1.8v2" stroke="#fff" stroke-width="2" fill="none"/><path d="M18.5 21.5h17l-1.3 18.4a3.2 3.2 0 0 1-3.2 3h-8a3.2 3.2 0 0 1-3.2-3z" fill="#fff" fill-opacity=".93"/><path d="M24 25.5v13M30 25.5v13" stroke="#6c7482" stroke-width="1.8" stroke-linecap="round"/></svg>`;
 let multi=false;
@@ -1882,10 +1884,46 @@ document.addEventListener("pointerdown",ev=>{if(!multi||ev.button!==0)return;con
    we.style.transition="transform .24s cubic-bezier(.4,0,.8,.4),opacity .24s";we.style.transform=`translate(${dx}px,${dy}px) ${base} scale(.08)`;we.style.opacity="0";setTimeout(()=>moveWinToDesk(id,h.dataset.d),240)}
   else{we.style.transition="transform .34s cubic-bezier(.2,.9,.3,1)";we.style.transform=base;setTimeout(()=>{if(wins[id]===wins[id]&&we.isConnected)we.style.transition=""},380)}};
  addEventListener("pointermove",mv);addEventListener("pointerup",up);addEventListener("pointercancel",up)});
+/* 2.9: drag a Desk preview from the Notexposé strip onto the Trash in the Dock to close it */
+document.addEventListener("pointerdown",ev=>{if(!multi||ev.button!==0||ev.target.closest("button"))return;const card=ev.target.closest&&ev.target.closest(".dkc[data-d]");if(!card)return;const d=S.desks.find(x=>x.id===card.dataset.d);if(!d)return;
+ const sx=ev.clientX,sy=ev.clientY,tr=()=>$("#dtrash");let on=false,g=null,hot=false;
+ const over=e=>{const c=document.elementFromPoint(e.clientX,e.clientY);return !!(c&&c.closest("#dtrash"))};
+ const mv=e=>{if(!on){if(Math.hypot(e.clientX-sx,e.clientY-sy)<6)return;on=true;g=document.createElement("div");g.className="ghost";g.style.width="110px";g.innerHTML=deskPv(d);const t=g.querySelector(".dkt");t.style.width="110px";t.style.height="68px";document.body.append(g);card.style.opacity=".35";document.body.classList.add("mcdrag")}
+  g.style.left=e.clientX-55+"px";g.style.top=e.clientY-34+"px";const h=over(e);if(h!==hot){hot=h;tr()&&tr().classList.toggle("drop",h)}};
+ const up=e=>{removeEventListener("pointermove",mv);removeEventListener("pointerup",up);removeEventListener("pointercancel",up);if(!on)return;mcEnd=Date.now();document.body.classList.remove("mcdrag");const t=tr();t&&t.classList.remove("drop");card.style.opacity="";
+  if(!over(e)||e.type==="pointercancel"){g.remove();return}
+  if(S.desks.length<2){g.remove();return toast("You need at least one Desk")}
+  const r=t.getBoundingClientRect();g.animate([{left:e.clientX-55+"px",top:e.clientY-34+"px",transform:"scale(1) rotate(0deg)",opacity:.95},{left:r.left+r.width/2-55+"px",top:r.top-4+"px",transform:"scale(.1) rotate(24deg)",opacity:0}],{duration:420,easing:"cubic-bezier(.5,0,.9,.5)"}).onfinish=()=>{g.remove();const nm=d.name;delDesk(d.id);const b=$("#dtrash .dii");b&&b.animate([{transform:"scale(1)"},{transform:"scale(1.3) rotate(-10deg)"},{transform:"scale(.95) rotate(6deg)"},{transform:"scale(1)"}],{duration:420});toast("Closed \u201c"+nm+"\u201d")}};
+ addEventListener("pointermove",mv);addEventListener("pointerup",up);addEventListener("pointercancel",up)});
+/* ===== 3.0: Backup. One file with everything, to protect your notes or move them to another device ===== */
+const BK={ver:"3.0",
+ b64(buf){const u=buf instanceof ArrayBuffer?new Uint8Array(buf):new Uint8Array(buf.buffer,buf.byteOffset,buf.byteLength);let b="";for(let i=0;i<u.length;i+=32768)b+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(b)},
+ unb64(t){const b=atob(t),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u},
+ enc(v){if(v instanceof ArrayBuffer)return{__ab:BK.b64(v)};if(ArrayBuffer.isView(v))return{__ab:BK.b64(v),__u8:1};if(Array.isArray(v))return v.map(BK.enc);if(v&&typeof v==="object"){const o={};for(const k in v)o[k]=BK.enc(v[k]);return o}return v},
+ dec(v){if(Array.isArray(v))return v.map(BK.dec);if(v&&typeof v==="object"){if(typeof v.__ab==="string"){const u=BK.unb64(v.__ab);return v.__u8?u:u.buffer}const o={};for(const k in v)o[k]=BK.dec(v[k]);return o}return v},
+ async make(){syncDw();const state=JSON.parse(JSON.stringify(S)),pdfs={};
+  /* wallpapers you added yourself that any Desk (or the current one) uses */
+  const used=new Set([S.wall,...S.desks.map(d=>d.wall)].filter(Boolean)),walls=UW.filter(u=>used.has(u.id));
+  for(const n of S.notes){if(!n.pdf)continue;try{const r=await PDFDB.get(n.id);if(r)pdfs[n.id]=BK.enc(r)}catch(e){}}
+  return{app:"DockNotes",format:1,version:BK.ver,created:new Date().toISOString(),counts:{notes:S.notes.filter(n=>!n.trashed).length,trashed:S.notes.filter(n=>n.trashed).length,folders:S.folders.length,desks:S.desks.length},state,wallpapers:walls,pdfs}},
+ async save(){toast("Preparing backup\u2026");try{const d=await BK.make(),blob=new Blob([JSON.stringify(d)],{type:"application/json"}),a=document.createElement("a"),t=new Date(),p2=x=>String(x).padStart(2,"0");
+   a.href=URL.createObjectURL(blob);a.download=`DockNotes-Backup-${t.getFullYear()}-${p2(t.getMonth()+1)}-${p2(t.getDate())}.json`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+   toast(`Backup saved: ${d.counts.notes} notes, ${d.counts.folders} folders, ${d.counts.desks} Desk${d.counts.desks>1?"s":""}, ${d.counts.trashed} in Trash`)}catch(e){toast("Couldn\u2019t create the backup")}},
+ pick(){const i=document.createElement("input");i.type="file";i.accept=".json,application/json";i.onchange=()=>i.files[0]&&BK.restore(i.files[0]);i.click()},
+ async restore(f){let d;try{d=JSON.parse(await f.text())}catch(e){return toast("That file isn\u2019t a DockNotes backup")}
+  if(!d||d.app!=="DockNotes"||!d.state||!Array.isArray(d.state.notes)||!Array.isArray(d.state.folders))return toast("That file isn\u2019t a DockNotes backup");
+  const c=d.counts||{};if(!confirm(`Restore this backup${d.created?" from "+new Date(d.created).toLocaleString():""}?\n\n${c.notes!=null?c.notes+" notes, "+c.folders+" folders, "+c.desks+" Desks, "+c.trashed+" in Trash.\n\n":""}Everything currently in DockNotes will be replaced.`))return;
+  toast("Restoring\u2026");clearTimeout(st);
+  try{const ns=d.state;ns.curDesk=null;
+   for(const k of await PDFDB.keys())await PDFDB.del(k);
+   for(const id in(d.pdfs||{}))await PDFDB.set(id,BK.dec(d.pdfs[id]));
+   const have=new Set(UW.map(u=>u.id));(d.wallpapers||[]).forEach(u=>{if(u&&u.id&&!have.has(u.id))UW.push(u)});saveUW();
+   localStorage.setItem("docknotes1",JSON.stringify(ns));
+   window.__restored=1;location.reload()}catch(e){toast("Restore failed. Your current data was not saved over.")}}};
 /* Notexposé: the Desks strip sits above the windows of the Desk you are on */
 function renderDkb(){let b=$("#mn .dkb");
  if(!b){b=document.createElement("div");b.className="dkb";$("#mn").append(b);
-  b.onclick=e=>{const c=e.target.closest("[data-d],[data-a]");if(!c)return;const a=e.target.closest("[data-a]"),act=a&&a.dataset.a,d=S.desks.find(x=>x.id===c.dataset.d);
+  b.onclick=e=>{const c=e.target.closest("[data-d],[data-a]");if(!c)return;const a=e.target.closest("[data-a]"),act=a&&a.dataset.a,dc=e.target.closest("[data-d]"),d=dc&&S.desks.find(x=>x.id===dc.dataset.d);if(act!=="add"&&!d)return;
    if(act==="add")return newDesk();if(act==="del")return delDesk(d.id);if(act==="ren")return nameDesk(d);
    d.id===S.curDesk?exitMulti():switchDesk(d.id)}}
  b.innerHTML=S.desks.map(d=>`<div class="dkc ${d.id===S.curDesk?"cur":""}" data-d="${d.id}">${deskPv(d)}${S.desks.length>1?'<button class="dkx" data-a="del" title="Close Desk">\u2715</button>':""}<button class="dke" data-a="ren" title="Rename">\u270E</button><b>${esc(d.name)}</b><small>${deskCap(d)}</small></div>`).join("")+(S.desks.length<MAXD?'<div class="dkc add" data-a="add"><div class="dkt">+</div><b>New Desk</b></div>':"")}
