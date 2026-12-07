@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>DockNotes 2.7.1</title>
+<title>DockNotes 2.8</title>
 <meta name="theme-color" content="#ff375f">
 <meta name="application-name" content="DockNotes"><meta name="apple-mobile-web-app-title" content="DockNotes">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
@@ -137,6 +137,19 @@ html,body{height:100%;margin:0;overflow:hidden;font:13px/1.35 -apple-system,Blin
 .pill svg.sm{width:10px;height:10px;opacity:.55}.pill svg .f{fill:currentColor;stroke:none}
 .pill{flex-wrap:nowrap;min-width:0;max-width:100%;flex:0 1 auto}.pill>.ov{display:none!important}.pill>*{flex:none}.tool{min-width:0}.pill .sp{width:1px;height:14px;background:var(--line);margin:0 2px}.pill{gap:1px}.pill button{min-width:28px;padding:0 5px}
 .pill .tx{font-size:14px;letter-spacing:-.2px}
+/* 2.8 tags popup */
+.tgd{position:fixed;inset:0;z-index:7500;display:grid;place-items:center;background:rgba(0,0,0,.2);animation:pop .14s ease-out}
+.tgc{width:380px;max-width:calc(100vw - 32px);box-sizing:border-box;padding:18px 20px 16px;border-radius:18px;background:var(--glass);backdrop-filter:blur(30px) saturate(180%);-webkit-backdrop-filter:blur(30px) saturate(180%);border:1px solid var(--line);box-shadow:0 24px 70px rgba(0,0,0,.35);color:var(--text);display:flex;flex-direction:column;gap:8px}
+.tgh{display:flex;align-items:baseline;gap:10px;margin-bottom:2px}.tgh b{font-size:17px}.tgh .tgn{font-size:12.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.tgs{font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;margin-top:8px}
+.tgcol{display:flex;gap:9px;flex-wrap:wrap}.tgdot{width:24px;height:24px;border-radius:50%;border:0;padding:0;cursor:default;box-shadow:inset 0 0 0 1px rgba(0,0,0,.2);transition:transform .12s}.tgdot:hover{transform:scale(1.15)}.tgdot.on{box-shadow:inset 0 0 0 1px rgba(0,0,0,.2),0 0 0 2px var(--win),0 0 0 4px var(--acc)}
+.tgchips{display:flex;gap:6px;flex-wrap:wrap;min-height:26px;align-items:center}.tgem{font-size:12.5px;color:var(--muted)}
+.tgchip{display:inline-flex;align-items:center;gap:4px;padding:3px 4px 3px 10px;border-radius:99px;font-size:12.5px;font-weight:500;background:color-mix(in srgb,var(--nc,#8e8e93) 20%,transparent);border:1px solid color-mix(in srgb,var(--nc,#8e8e93) 40%,transparent)}
+.tgchip button{border:0;background:none;color:var(--muted);width:18px;height:18px;border-radius:50%;font-size:14px;line-height:1;padding:0;cursor:default}.tgchip button:hover{background:color-mix(in srgb,var(--text) 15%,transparent);color:var(--text)}
+.tgin{height:34px;border-radius:9px;border:1px solid var(--line);background:var(--win);color:var(--text);font:inherit;font-size:13.5px;padding:0 11px;outline:0;margin-top:2px}.tgin:focus{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 28%,transparent)}
+.tgsug{display:flex;gap:6px;flex-wrap:wrap}.tgsg{border:0;background:color-mix(in srgb,var(--text) 8%,transparent);color:var(--text);font:inherit;font-size:12px;padding:3px 10px;border-radius:99px;cursor:default}.tgsg:hover{background:color-mix(in srgb,var(--text) 15%,transparent)}
+.tgf{display:flex;justify-content:flex-end;margin-top:8px}.tgdone{border:0;background:var(--acc);color:#fff;font:inherit;font-weight:600;font-size:13px;padding:6px 18px;border-radius:9px;cursor:default}
+
 /* 2.8 toolbar */
 .pill button.dis{opacity:.32;pointer-events:none}
 .pill .szs{display:inline-flex;align-items:center;background:color-mix(in srgb,var(--text) 7%,transparent);border-radius:8px;height:26px;overflow:hidden}
@@ -591,7 +604,7 @@ const colorItem=n=>({l:"Change color",sub:COLORS.map(c=>({l:`<i class="dot" styl
 const COLORS=[["Gray","#8e8e93"],["Yellow","#ffcc00"],["Orange","#ff9f0a"],["Pink","#ff375f"],["Purple","#bf5af2"],["Blue","#0a84ff"],["Green","#30d158"]];
 let S={notes:[],folders:[],dark:null,sort:"updated",wall:null,seeded:false};
 try{const r=localStorage.getItem("docknotes1");if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
-S.time=Object.assign({timers:[],alarms:[],sw:{acc:0,start:null,laps:[]}},S.time||{});if(S.timeDocked===undefined)S.timeDocked=true;if(S.markDocked===undefined)S.markDocked=true;S.tmPos=S.tmPos||{};S.stackPos=S.stackPos||{};S.widgets=Array.isArray(S.widgets)?S.widgets:[];const WSZ={S:[150,150],M:[320,150],L:[320,320]},WSN={S:"Small",M:"Medium",L:"Large"},WAPPS=[["notes","Notes"],["mark","Mark"],["time","Time"],["files","Files"]];if(S.filesDocked===undefined)S.filesDocked=true;if(S.webDocked===undefined)S.webDocked=true;
+S.time=Object.assign({timers:[],alarms:[],sw:{acc:0,start:null,laps:[]}},S.time||{});if(S.timeDocked===undefined)S.timeDocked=true;if(S.markDocked===undefined)S.markDocked=true;S.tmPos=S.tmPos||{};S.stackPos=S.stackPos||{};S.widgets=Array.isArray(S.widgets)?S.widgets:[];S.stackBy=S.stackBy||"color";const WSZ={S:[150,150],M:[320,150],L:[320,320]},WSN={S:"Small",M:"Medium",L:"Large"},WAPPS=[["notes","Notes"],["mark","Mark"],["time","Time"],["files","Files"]];if(S.filesDocked===undefined)S.filesDocked=true;if(S.webDocked===undefined)S.webDocked=true;
 if(!S.desks||!S.desks.length)S.desks=[{id:"d1",name:"Desk 1",wall:S.wall||null}];else S.wall=S.desks[0].wall||null;S.curDesk=S.desks[0].id;
 /* 1.9: every note and folder lives in Files; "desk" means it is also placed on the Finder */
 if(!S.v2){S.v2=1;S.notes.forEach(n=>{if(n.desk===undefined)n.desk=!n.docked&&!n.folder});S.folders.forEach(f=>{if(f.desk===undefined)f.desk=!f.docked;if(f.parent===undefined)f.parent=null})}
@@ -663,7 +676,14 @@ const noteItemS=(n,st)=>`<div class="it" data-nid="${n.id}"${st?` style="${st}"`
 function sorted(list){const k=S.sort;return [...list].sort((a,b)=>k==="name"?label(a).localeCompare(label(b)):k==="created"?b.created-a.created:b.updated-a.updated)}
 const FW=92,FH=118,CW=98,CH=126;let finList=[],openStack=null;
 const colorName=c=>(COLORS.find(x=>x[1]===c)||["Gray"])[0];
-const stackItem=(c,a,st)=>`<div class="it${openStack===c?" open":""}" data-stack="${c}" style="${st}"><div class="ic"><div class="stk">${a.slice(0,3).reverse().map(n=>noteIc(n)).join("")}<b class="cnt">${a.length}</b></div></div><span>${esc(colorName(c))} notes</span></div>`;
+/* 2.8 text tags */
+const tagKey=t=>String(t).trim().toLowerCase(),normTag=v=>String(v).replace(/^#+/,"").replace(/\s+/g," ").trim().slice(0,30);
+const hasTag=(n,t)=>(n.tags||[]).some(x=>tagKey(x)===tagKey(t));
+function allTags(){const m=new Map();S.notes.filter(n=>!n.trashed).forEach(n=>(n.tags||[]).forEach(t=>{const k=tagKey(t),e=m.get(k);if(e)e.count++;else m.set(k,{key:k,name:t,count:1})}));return[...m.values()].sort((a,b)=>a.name.localeCompare(b.name))}
+const matchNote=(n,t)=>t[0]==="#"?(n.tags||[]).some(x=>tagKey(x).includes(t.slice(1))):(label(n)+" "+toText(n.html)+" "+(n.tags||[]).join(" ")+" "+colorName(n.color)).toLowerCase().includes(t);
+const stackKeyOf=(n,mode)=>mode==="tag"?(n.tags&&n.tags.length?"t:"+tagKey(n.tags[0]):null):n.color;
+const stackLabel=(c,a)=>c.startsWith("t:")?"#"+((a[0].tags||[]).find(t=>tagKey(t)===c.slice(2))||c.slice(2)):colorName(c)+" notes";
+const stackItem=(c,a,st)=>`<div class="it${openStack===c?" open":""}" data-stack="${esc(c)}" style="${st}"><div class="ic"><div class="stk">${a.slice(0,3).reverse().map(n=>noteIc(n)).join("")}<b class="cnt">${a.length}</b></div></div><span>${esc(stackLabel(c,a))}</span></div>`;
 function finDims(){const f=$("#fin"),W=f.clientWidth||innerWidth-24,H=f.clientHeight||innerHeight-136;return{W,H,rows:Math.max(1,Math.floor(H/CH))}}
 const finClamp=(o,W,H)=>({x:Math.max(0,Math.min(o.x,W-FW)),y:Math.max(0,Math.min(o.y,H-FH))});
 let stkAnim=false;
@@ -671,7 +691,7 @@ function renderFinder(){const f=$("#fin"),{W,H,rows}=finDims(),list=[];let exp=n
  [...S.folders].filter(x=>x.desk&&!x.docked&&inDk(x)).sort((a,b)=>a.name.localeCompare(b.name)).forEach(x=>list.push({o:x,t:st=>`<div class="it" data-fid="${x.id}" style="${st}"><div class="ic">${folderIc(x)}</div><span>${esc(x.name)}</span></div>`}));
  if(!S.timeDocked)list.push({o:S.tmPos,t:st=>`<div class="it" data-tm="time" style="${st}"><div class="ic">${timeIcon(64)}</div><span>Time</span></div>`});
  const fn=sorted(S.notes.filter(n=>!n.trashed&&n.desk&&!n.docked&&!n.folder&&inDk(n)));
- if(S.stacked){const by={};fn.forEach(n=>(by[n.color]=by[n.color]||[]).push(n));Object.entries(by).forEach(([c,a])=>{if(a.length>1){const o=(S.stackPos[c]=S.stackPos[c]||{});list.push({o,t:st=>stackItem(c,a,st)});if(openStack===c)exp={c,a,o}}else list.push({o:a[0],t:st=>noteItemS(a[0],st)})})}
+ if(S.stacked){const by={},loose=[],md=S.stackBy||"color";fn.forEach(n=>{const k=stackKeyOf(n,md);if(k==null)loose.push(n);else(by[k]=by[k]||[]).push(n)});Object.entries(by).forEach(([c,a])=>{if(a.length>1){const o=(S.stackPos[c]=S.stackPos[c]||{});list.push({o,t:st=>stackItem(c,a,st)});if(openStack===c)exp={c,a,o}}else list.push({o:a[0],t:st=>noteItemS(a[0],st)})});loose.forEach(n=>list.push({o:n,t:st=>noteItemS(n,st)}))}
  else fn.forEach(n=>list.push({o:n,t:st=>noteItemS(n,st)}));
  const taken=list.filter(i=>i.o.x!=null).map(i=>finClamp(i.o,W,H)).concat(S.widgets.filter(inDk).map(w=>({x:w.x||0,y:w.y||0,w:WSZ[w.size][0],h:WSZ[w.size][1]})));
  list.filter(i=>i.o.x==null).forEach(i=>{let c=0,r=0,p;while(c<80){p={x:Math.max(0,W-FW-c*CW),y:r*CH};if(!taken.some(q=>p.x<q.x+(q.w||FW)&&q.x<p.x+FW&&p.y<q.y+(q.h||FH)&&q.y<p.y+FH))break;if(++r>=rows){r=0;c++}}i.o.x=p.x;i.o.y=p.y;taken.push(p)});
@@ -691,11 +711,12 @@ function declutter(){closeMenus();openStack=null;renderFinder();const {W,H,rows}
  if(!matchMedia("(prefers-reduced-motion:reduce)").matches)f.querySelectorAll(".it").forEach(el=>{const a=old.get(key(el));if(!a)return;const dx=a[0]-el.offsetLeft,dy=a[1]-el.offsetTop;if(dx||dy)el.animate([{transform:`translate(${dx}px,${dy}px)`},{transform:"none"}],{duration:480,easing:"cubic-bezier(.2,1.15,.35,1)"})});
  toast("Finder decluttered")}
 /* Stack: pile notes of the same color together */
-function toggleStack(){closeMenus();const f=$("#fin"),on=!S.stacked,rm=matchMedia("(prefers-reduced-motion:reduce)").matches,
+function toggleStack(mode){closeMenus();const f=$("#fin"),om=S.stacked?(S.stackBy||"color"):null,nm=mode===undefined?(om?null:(S.stackBy||"color")):(mode==="off"?null:mode);if(mode!==undefined&&om===nm)return;
+ const rm=matchMedia("(prefers-reduced-motion:reduce)").matches,
  key=el=>el.dataset.nid?"n"+el.dataset.nid:el.dataset.fid?"f"+el.dataset.fid:el.dataset.stack?"s"+el.dataset.stack:el.dataset.tm?"tm":null,
  snap=()=>{const m=new Map();f.querySelectorAll(".it").forEach(el=>{const k=key(el);if(k)m.set(k,{el,x:el.offsetLeft,y:el.offsetTop})});return m},
  old=snap();
- S.stacked=on;openStack=null;commit();toast(on?"Notes stacked by color. Click a stack to open it.":"Notes unstacked");
+ S.stacked=!!nm;if(nm)S.stackBy=nm;openStack=null;commit();toast(nm?(nm==="tag"?"Notes stacked by text tag. Click a stack to open it.":"Notes stacked by color. Click a stack to open it."):"Notes unstacked");
  if(rm)return;
  const nw=snap(),E="cubic-bezier(.45,0,.2,1)",ease={duration:520,easing:E,fill:"backwards"};let i=0;
  const ghost=(o,dx,dy,delay)=>{const g=o.el.cloneNode(true);g.style.cssText+=";left:"+o.x+"px;top:"+o.y+"px;pointer-events:none;z-index:30";f.append(g);
@@ -703,11 +724,11 @@ function toggleStack(){closeMenus();const f=$("#fin"),on=!S.stacked,rm=matchMedi
  nw.forEach((n,k)=>{const o=old.get(k);
   if(o){const dx=o.x-n.x,dy=o.y-n.y;if(dx||dy)n.el.animate([{transform:`translate(${dx}px,${dy}px)`},{transform:"none"}],{...ease,duration:480})}
   else if(k[0]==="s"){n.el.animate([{transform:"scale(.55)",opacity:0},{transform:"scale(1.12)",opacity:1,offset:.7},{transform:"scale(1)",opacity:1}],{duration:460,delay:360,easing:"ease-out",fill:"backwards"})}
-  else if(k[0]==="n"&&!on){const c=n.el.querySelector(".ni")&&n.el.querySelector(".ni").style.getPropertyValue("--nc"),sk=[...old.keys()].find(q=>q[0]==="s"&&old.get(q).el.dataset.stack===(c||(note(n.el.dataset.nid)||{}).color));
-   const nt=note(n.el.dataset.nid),st=old.get("s"+(nt&&nt.color));if(st){const dx=st.x-n.x,dy=st.y-n.y,d=Math.min(i++*30,360);n.el.animate([{transform:`translate(${dx}px,${dy}px) scale(.4)`,opacity:0},{transform:"none",opacity:1}],{duration:560,delay:d,easing:"cubic-bezier(.2,1.2,.4,1)",fill:"backwards"})}}});
+  else if(k[0]==="n"&&om){const nt=note(k.slice(1)),kk=nt&&stackKeyOf(nt,om),st=kk!=null&&old.get("s"+kk);
+   if(st){const dx=st.x-n.x,dy=st.y-n.y,d=Math.min(i++*30,360);n.el.animate([{transform:`translate(${dx}px,${dy}px) scale(.4)`,opacity:0},{transform:"none",opacity:1}],{duration:560,delay:d,easing:"cubic-bezier(.2,1.2,.4,1)",fill:"backwards"})}}});
  old.forEach((o,k)=>{if(nw.has(k))return;
-  if(k[0]==="n"&&on){const nt=note(k.slice(1)),st=nt&&nw.get("s"+nt.color);if(st)ghost(o,st.x-o.x,st.y-o.y,Math.min(i++*30,360))}
-  else if(k[0]==="s"&&!on){ghost(o,0,0,0)}})}
+  if(k[0]==="n"&&nm){const nt=note(k.slice(1)),kk=nt&&stackKeyOf(nt,nm),st=kk!=null&&nw.get("s"+kk);if(st)ghost(o,st.x-o.x,st.y-o.y,Math.min(i++*30,360))}
+  else if(k[0]==="s")ghost(o,0,0,0)})}
 const stkRender=()=>renderFinder();
 /* places a Finder icon where it was dropped (o holds x/y) */
 function placeAt(o,ev,el,sx,sy,i=0){const f=$("#fin"),r=f.getBoundingClientRect();let x,y;if(el&&f.contains(el)){x=el.offsetLeft+(ev.clientX-sx);y=el.offsetTop+(ev.clientY-sy)}else{x=ev.clientX-r.left-46+i*16;y=ev.clientY-r.top-40+i*16}
@@ -725,7 +746,7 @@ function toggleStackOpen(c){if(stkClosing)return;if(openStack===c)return closeSt
 $("#fin").addEventListener("click",e=>{const it=e.target.closest(".it[data-stack]");if(!it||Date.now()-dragEnd<250)return;toggleStackOpen(it.dataset.stack)});
 document.addEventListener("pointerdown",e=>{if(openStack&&!e.target.closest(".it[data-stack],.it.sx")&&!e.target.closest(".menu"))closeStack()});
 /* dragging a stack moves all of its notes together */
-document.addEventListener("pointerdown",e=>{const it=e.target.closest("#fin .it[data-stack]");if(!it||e.button!==0)return;const c=it.dataset.stack,grp=S.notes.filter(n=>!n.trashed&&n.desk&&!n.docked&&!n.folder&&inDk(n)&&n.color===c),sx=e.clientX,sy=e.clientY;let g=null;
+document.addEventListener("pointerdown",e=>{const it=e.target.closest("#fin .it[data-stack]");if(!it||e.button!==0)return;const c=it.dataset.stack,grp=S.notes.filter(n=>!n.trashed&&n.desk&&!n.docked&&!n.folder&&inDk(n)&&stackKeyOf(n,S.stackBy)===c),sx=e.clientX,sy=e.clientY;let g=null;
  const mv=ev=>{if(!g&&Math.hypot(ev.clientX-sx,ev.clientY-sy)>6){g=document.createElement("div");g.className="ghost";g.style.fontSize="10px";g.innerHTML=noteIc(grp[0])+`<b style="position:absolute;right:-4px;top:-4px;background:var(--acc);color:#fff;border-radius:99px;padding:1px 7px;font-size:12px">${grp.length}</b>`;document.body.append(g);it.classList.add("dim")}if(g){g.style.left=ev.clientX-35+"px";g.style.top=ev.clientY-35+"px";hl(ev)}};
  const up=ev=>{removeEventListener("pointermove",mv);removeEventListener("pointerup",up);if(!g)return;it.classList.remove("dim");hl(null);dragEnd=Date.now();const t=document.elementFromPoint(ev.clientX,ev.clientY);
   if(!t||t.closest(".win,#mb"))return g.remove();if(t.closest("[data-fid],[data-zone]"))return dropOn(ev,grp,g,sx,sy);g.remove();placeAt(S.stackPos[c]=S.stackPos[c]||{},ev,it,sx,sy);commit()};
@@ -818,7 +839,7 @@ function menuItems(k){const tw=wins.time;
  if(k==="ttime"){const d=new Date(),ts=d.toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit",second:"2-digit",hour12:!S.h24});return[{l:ts,dis:1},{sep:1},{l:"24-hour clock",ck:!!S.h24,fn:()=>{S.h24=!S.h24;tick();commit()}},{l:"Copy time",fn:()=>copyTxt(ts)},{sep:1},{l:"New alarm…",fn:()=>tw&&tw.create("alarm")},{l:"New timer…",fn:()=>tw&&tw.create("timer")},{l:S.time.sw.start?"Stop stopwatch":"Start stopwatch",fn:()=>tw&&tw.create("sw")}]}
  const n=curNote(),w=n&&wins[n.id];
  if(k==="file")return[{l:"Create new note",k:"Alt+N",fn:newHere},{l:"Create new folder",fn:()=>inBr()?wins[active].newFolder():newFolder()},{l:"Delete note",dis:!n,fn:()=>trash(n)},{sep:1},{l:"Export note",dis:!n,sub:n&&n.pdf?[{l:"As marked-up PDF",fn:()=>exportNote(n)}]:[{l:"As text (.txt)",fn:()=>exportNote(n,"txt")},{l:"As HTML (.html)",fn:()=>exportNote(n,"html")}]},{l:"Import note…",fn:()=>$("#imp").click()},{sep:1},{l:"Exit",k:"Alt+W",dis:!active,fn:()=>closeWin(active)}];
- if(k==="edit")return[{l:"Change note color",dis:!n,sub:COLORS.map(c=>({l:`<i class="dot" style="background:${c[1]}"></i>${c[0]}`,ck:n&&n.color===c[1],fn:()=>{n.color=c[1];commit()}}))},{l:"Rename note",k:"F2",dis:!n,fn:()=>w.rename()},{l:"Search in note",k:"Ctrl+F",dis:!n,fn:()=>w.find()},{sep:1},{l:"Add Link…",k:"Ctrl+Shift+K",dis:!n||!!n.pdf||!(w&&w.link),fn:()=>w.link()},{l:"Checklist",dis:!n||!!n.pdf||!(w&&w.checklist),ck:!!(w&&w.isChecklist&&w.isChecklist()),fn:()=>w.checklist()},{sep:1},{l:n&&n.docked?"Remove note from the Dock":"Put note in the Dock",dis:!n,fn:()=>{putItem(n,0,n.docked?"root":"dock");commit()}},{l:n&&n.desk?"Remove note from the Desktop":"Put note on the Desktop",dis:!n,fn:()=>{putItem(n,0,n.desk?"root":"desk");commit()}},{l:"Show in Files",dis:!n,fn:()=>showInFiles(n,0)}];
+ if(k==="edit")return[{l:"Change note color",dis:!n,sub:COLORS.map(c=>({l:`<i class="dot" style="background:${c[1]}"></i>${c[0]}`,ck:n&&n.color===c[1],fn:()=>{n.color=c[1];commit()}}))},{l:"Tags…",dis:!n,fn:()=>openTags(n)},{l:"Rename note",k:"F2",dis:!n,fn:()=>w.rename()},{l:"Search in note",k:"Ctrl+F",dis:!n,fn:()=>w.find()},{sep:1},{l:"Add Link…",k:"Ctrl+Shift+K",dis:!n||!!n.pdf||!(w&&w.link),fn:()=>w.link()},{l:"Checklist",dis:!n||!!n.pdf||!(w&&w.checklist),ck:!!(w&&w.isChecklist&&w.isChecklist()),fn:()=>w.checklist()},{sep:1},{l:n&&n.docked?"Remove note from the Dock":"Put note in the Dock",dis:!n,fn:()=>{putItem(n,0,n.docked?"root":"dock");commit()}},{l:n&&n.desk?"Remove note from the Desktop":"Put note on the Desktop",dis:!n,fn:()=>{putItem(n,0,n.desk?"root":"desk");commit()}},{l:"Show in Files",dis:!n,fn:()=>showInFiles(n,0)}];
  if(k==="go"){const l=S.notes.filter(n=>!n.trashed).sort((a,b)=>label(a).localeCompare(label(b)));
   const bw=inBr()?wins[active]:null,apps=[...(bw?[{l:"Back",k:"Alt+\u2190",dis:!bw.canBack(),fn:()=>bw.back()},{l:"Forward",k:"Alt+\u2192",dis:!bw.canFwd(),fn:()=>bw.fwd()},{l:"Enclosing Folder",k:"Alt+\u2191",dis:!bw.canUp(),fn:()=>bw.up()},{sep:1}]:[]),...deskMenuItems(),{sep:1},{l:"Apps",dis:1,hd:1},{l:`<span class="ai">${filesIcon(18)}</span>Files`,k:"Alt+F",ck:!!wins.files,fn:()=>openFiles()},{l:`<span class="ai">${markIcon(18)}</span>Mark`,ck:!!wins.markhome,fn:()=>openMarkHome()},{l:`<span class="ai">${calIcon(18)}</span>Calendar`,ck:!!wins.cal,fn:()=>openCal()},{l:`<span class="ai">${timeIcon(18)}</span>Time`,k:"Alt+T",ck:!!wins.time,fn:()=>openTime()},{l:`<span class="ai">${WALLI}</span>Wallpapers`,ck:!!wins.wall,fn:()=>openWallpapers()},{l:`<span class="ai">${webIcon(18)}</span>Browser`,k:"Alt+L",ck:!!wins.web,fn:()=>openWeb()},{sep:1},{l:"Notes and PDFs",dis:1,hd:1}];
   return apps.concat(l.length?l.map(n=>{const fo=n.folder&&folder(n.folder);return{l:`<i class="dot" style="background:${n.color}"></i><span style="max-width:260px;overflow:hidden;text-overflow:ellipsis">${esc(label(n))}</span>${fo?`<span style="margin-left:auto;padding-left:22px;opacity:.5;font-size:11px">${esc(fo.name)}</span>`:""}`,ck:!!wins[n.id],fn:()=>openNote(n.id)}}):[{l:"No notes yet",dis:1}])}
@@ -831,10 +852,10 @@ $("#desk").addEventListener("contextmenu",e=>{if(e.target.closest(".win")){e.pre
  if(it&&it.dataset.tm)return showCtx(e.clientX,e.clientY,[{l:"Open",fn:()=>openTime()},{l:"Put in Dock",fn:()=>{S.timeDocked=true;commit()}}]);
  if(it&&it.dataset.nid&&it.classList.contains("sel")){const g=[...document.querySelectorAll("#fin .it.sel[data-nid]")].map(x=>note(x.dataset.nid)).filter(Boolean);
   if(g.length>1)return showCtx(e.clientX,e.clientY,[{l:"Put in Dock",fn:()=>{g.forEach(n=>putItem(n,0,"dock"));commit()}},{l:"Remove from Desktop",fn:()=>{g.forEach(n=>putItem(n,0,"root"));commit()}},{l:"Change color",sub:COLORS.map(c=>({l:`<i class="dot" style="background:${c[1]}"></i>${c[0]}`,fn:()=>{g.forEach(n=>n.color=c[1]);commit()}}))},{sep:1},{l:"Delete",fn:()=>deleteNotes(g)}])}
- if(it&&it.dataset.nid){const n=note(it.dataset.nid);return showCtx(e.clientX,e.clientY,[{l:"Open",fn:()=>openNote(n.id)},{l:"Put in Dock",fn:()=>{putItem(n,0,"dock");commit()}},{l:"Remove from Desktop",fn:()=>{putItem(n,0,"root");commit()}},{l:"Show in Files",fn:()=>showInFiles(n,0)},colorItem(n),{sep:1},{l:"Move to Trash",fn:()=>deleteNotes([n])}])}
+ if(it&&it.dataset.nid){const n=note(it.dataset.nid);return showCtx(e.clientX,e.clientY,[{l:"Open",fn:()=>openNote(n.id)},{l:"Put in Dock",fn:()=>{putItem(n,0,"dock");commit()}},{l:"Remove from Desktop",fn:()=>{putItem(n,0,"root");commit()}},{l:"Show in Files",fn:()=>showInFiles(n,0)},colorItem(n),{l:"Tags…",fn:()=>openTags(n)},{sep:1},{l:"Move to Trash",fn:()=>deleteNotes([n])}])}
  if(it&&it.dataset.fid){const f=folder(it.dataset.fid);return showCtx(e.clientX,e.clientY,[{l:"Open",fn:()=>openFolder(f.id)},{l:"Rename",fn:()=>renameEl(it,f)},...folderMenu(f),{l:"Show in Files",fn:()=>showInFiles(f,1)},{sep:1},{l:"Delete folder",fn:()=>trashItems([{f:1,o:f}])}])}
  const rec=sorted(S.notes.filter(n=>!n.trashed)).slice(0,6);
- showCtx(e.clientX,e.clientY,[{l:"Create note",fn:createAndOpen},{l:"Sort notes in the Finder",sub:[["name","By name"],["updated","By date modified"],["created","By date created"]].map(s=>({l:s[1],ck:S.sort===s[0],fn:()=>{S.sort=s[0];[...S.notes,...S.folders,S.tmPos,...Object.values(S.stackPos)].forEach(o=>{delete o.x;delete o.y});commit()}}))},{l:"Create new folder",fn:newFolder},{l:"Add Widget",sub:WAPPS.map(a=>({l:a[1],sub:["S","M","L"].map(s=>({l:WSN[s],fn:()=>addWidget(a[0],s,e)}))}))},{l:"Declutter",fn:declutter},{l:"Stack",ck:!!S.stacked,fn:toggleStack},{sep:1},{l:"Open recent note",dis:!rec.length,sub:rec.map(n=>({l:esc(label(n)),fn:()=>openNote(n.id)}))}])});
+ showCtx(e.clientX,e.clientY,[{l:"Create note",fn:createAndOpen},{l:"Sort notes in the Finder",sub:[["name","By name"],["updated","By date modified"],["created","By date created"]].map(s=>({l:s[1],ck:S.sort===s[0],fn:()=>{S.sort=s[0];[...S.notes,...S.folders,S.tmPos,...Object.values(S.stackPos)].forEach(o=>{delete o.x;delete o.y});commit()}}))},{l:"Create new folder",fn:newFolder},{l:"Add Widget",sub:WAPPS.map(a=>({l:a[1],sub:["S","M","L"].map(s=>({l:WSN[s],fn:()=>addWidget(a[0],s,e)}))}))},{l:"Declutter",fn:declutter},{l:"Stack",sub:[{l:"Off",ck:!S.stacked,fn:()=>toggleStack("off")},{l:"By Color",ck:!!S.stacked&&S.stackBy!=="tag",fn:()=>toggleStack("color")},{l:"By Text Tag",ck:!!S.stacked&&S.stackBy==="tag",fn:()=>toggleStack("tag")}]},{sep:1},{l:"Open recent note",dis:!rec.length,sub:rec.map(n=>({l:esc(label(n)),fn:()=>openNote(n.id)}))}])});
 function newFolder(){const f={id:uid(),name:"New Folder",created:Date.now(),parent:null,desk:true,dk:S.curDesk};S.folders.push(f);commit();const el=document.querySelector(`#fin [data-fid="${f.id}"]`);if(el)renameEl(el,f)}
 function renameEl(el,f){renameIt(el,f,true)}
 
@@ -1109,7 +1130,8 @@ const SBI={
 const filesIcon=sz=>`<svg viewBox="0 0 54 54" style="width:${sz}px;height:${sz}px;filter:drop-shadow(0 3px 6px rgba(0,0,0,.3))"><defs><linearGradient id="fib" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7d838e"/><stop offset="1" stop-color="#474c55"/></linearGradient><linearGradient id="fif" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fafbfc"/><stop offset="1" stop-color="#d6dae0"/></linearGradient></defs><rect width="54" height="54" rx="12" fill="url(#fib)"/><path d="M8 17a4 4 0 0 1 4-4h10l4.5 4.5H42a4 4 0 0 1 4 4V40a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4z" fill="#b9bec7"/><path d="M8 17a4 4 0 0 1 4-4h10l4.5 4.5H8z" fill="#30d158"/><rect x="13" y="19.5" width="28" height="13" rx="2" fill="#fff" opacity=".95"/><path d="M17 24h14M17 28h9" stroke="#c4c8cf" stroke-width="1.8" stroke-linecap="round"/><path d="M8 26a4 4 0 0 1 4-4h30a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4z" fill="url(#fif)"/><rect x="13" y="35" width="13" height="3" rx="1.5" fill="#30d158"/><rect x="29" y="35" width="12" height="3" rx="1.5" fill="#aab0ba"/></svg>`;
 const miniF=f=>`<svg class="mg" viewBox="0 0 16 16" style="fill:${f.color||"#1e8cf0"};stroke:none"><path d="M1.8 4.6A1.6 1.6 0 0 1 3.4 3h2.9l1.4 1.6h4.9A1.6 1.6 0 0 1 14.2 6.2v5.2A1.6 1.6 0 0 1 12.6 13H3.4a1.6 1.6 0 0 1-1.6-1.6z"/></svg>`;
 const LOCN={all:"All Files",recents:"Recents",notes:"All Notes",folders:"All Folders",desk:"Desktop",dock:"Dock"};
-const locName=l=>LOCN[l]||(l.startsWith("f:")?(folder(l.slice(2))||{name:"Folder"}).name:l.startsWith("tag:")?colorName(l.slice(4))+" Notes":"Files");
+const TAGI='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8.2V3.5a1 1 0 0 1 1-1h4.7l5.300 5.300a1 1 0 0 1 0 1.400l-3.600 3.600a1 1 0 0 1-1.400 0z"/><circle cx="5.600" cy="5.600" r="1" fill="currentColor" stroke="none"/></svg>';
+const locName=l=>LOCN[l]||(l.startsWith("tt:")?"#"+(((allTags().find(t=>t.key===l.slice(3))||{}).name)||l.slice(3)):null)||(l.startsWith("f:")?(folder(l.slice(2))||{name:"Folder"}).name:l.startsWith("tag:")?colorName(l.slice(4))+" Notes":"Files");
 const locOk=l=>!l.startsWith("f:")||!!folder(l.slice(2));
 const locOf=(o,isF)=>{const p=isF?o.parent:o.folder;return p&&folder(p)?"f:"+p:o.docked?"dock":o.desk?"desk":"all"};
 const fpath=id=>{const a=[];let f=folder(id),n=0;while(f&&n++<60){a.unshift(f);f=f.parent?folder(f.parent):null}return a};
@@ -1145,7 +1167,7 @@ function openBrowser(id,loc0,rect){
  <div class="fbody"><div class="fsb"></div><div class="fm"><div class="fsc"></div><div class="body"></div><div class="fpath"></div></div></div>`),el=w.el;
  const q=x=>el.querySelector(x),main=q(".body"),sb=q(".fsb"),inp=q("[data-q]"),fsEl=q(".fs"),scEl=q(".fsc"),pEl=q(".fpath"),fti=q(".fti"),bB=q('[data-a="back"]'),bF=q('[data-a="fwd"]'),bFl=q('[data-a="filter"]');
  el.classList.add("fwin");el.style.width=Math.min(720,innerWidth-24)+"px";el.style.height=Math.min(440,innerHeight-130)+"px";el.style.setProperty("--nc","#0a84ff");
- const s={loc:loc0,hist:[loc0],hi:0,q:"",scope:"here",view:S.fview||"icons",key:"name",asc:true,show:"all",tag:null,exp:new Set(),sb:true,forced:false,nr:false};
+ const s={loc:loc0,hist:[loc0],hi:0,q:"",scope:"here",view:S.fview||"icons",key:"name",asc:true,show:"all",tag:null,ttag:null,exp:new Set(),sb:true,forced:false,nr:false};
  const reveal=l=>{if(l.startsWith("f:")){let f=folder(l.slice(2)),n=0;while(f&&f.parent&&n++<60){s.exp.add(f.parent);f=folder(f.parent)}}};
  /* sidebar */
  const miniI=(f)=>miniF(f);
@@ -1155,7 +1177,7 @@ function openBrowser(id,loc0,rect){
   return'<div class="sbh">Favorites</div>'+row("all",SBI.all,"All Files")+row("recents",SBI.recents,"Recents")+row("notes",SBI.notes,"All Notes")+row("folders",SBI.folders,"All Folders")
   +'<div class="sbh">Places</div>'+row("desk",SBI.desk,"Desktop",' data-zone="desk"')+row("dock",SBI.dock,"Dock",' data-zone="dock"')
   +'<div class="sbh">Folders</div>'+(tr||'<div class="sbi" style="opacity:.5;pointer-events:none"><span>No folders yet</span></div>')
-  +'<div class="sbh">Tags</div>'+COLORS.map(c=>row("tag:"+c[1],`<i class="dot" style="background:${c[1]}"></i>`,c[0])).join("")
+  +'<div class="sbh">Tags</div>'+COLORS.map(c=>row("tag:"+c[1],`<i class="dot" style="background:${c[1]}"></i>`,c[0])).join("")+allTags().map(t=>row("tt:"+esc(t.key),TAGI,esc(t.name))).join("")
   +'<div class="sbh"></div><div class="sbi" data-trash data-zone="trash">'+SBI.trash+'<span>Trash</span></div>'};
  /* what the current location shows (search, filter and sort applied) */
  const rows=()=>{const nn=S.notes.filter(n=>!n.trashed),ff=S.folders,F=o=>({f:1,o}),N=o=>({o}),l=s.loc;let L;
@@ -1163,13 +1185,14 @@ function openBrowser(id,loc0,rect){
   else if(l==="desk")L=[...ff.filter(f=>f.desk).map(F),...nn.filter(n=>n.desk&&!n.folder&&!n.docked).map(N)];
   else if(l==="dock")L=[...ff.filter(f=>f.docked).map(F),...nn.filter(n=>n.docked).map(N)];
   else if(l.startsWith("f:")){const d=l.slice(2);L=[...ff.filter(f=>f.parent===d).map(F),...nn.filter(n=>n.folder===d).map(N)]}
+  else if(l.startsWith("tt:"))L=nn.filter(n=>hasTag(n,l.slice(3))).map(N);
   else L=nn.filter(n=>n.color===l.slice(4)).map(N);
   if(s.q){const t=s.q.toLowerCase();let base=L;
    if(s.scope==="all"||l==="all")base=[...ff.map(F),...nn.map(N)];
    else if(l.startsWith("f:")){const ids=descIds(l.slice(2));base=[...ff.filter(f=>f.parent&&ids.has(f.parent)).map(F),...nn.filter(n=>n.folder&&ids.has(n.folder)).map(N)]}
-   L=base.filter(x=>x.f?x.o.name.toLowerCase().includes(t):(label(x.o)+" "+toText(x.o.html)).toLowerCase().includes(t))}
+   L=base.filter(x=>x.f?(t[0]!=="#"&&x.o.name.toLowerCase().includes(t)):matchNote(x.o,t))}
   if(s.show==="notes")L=L.filter(x=>!x.f);else if(s.show==="folders")L=L.filter(x=>x.f);
-  if(s.tag)L=L.filter(x=>!x.f&&x.o.color===s.tag);
+  if(s.tag)L=L.filter(x=>!x.f&&x.o.color===s.tag);if(s.ttag)L=L.filter(x=>!x.f&&hasTag(x.o,s.ttag));
   if(l==="recents"&&!s.q)return L.sort((a,b)=>b.o.updated-a.o.updated).slice(0,40);
   const nm=x=>(x.f?x.o.name:label(x.o)).toLowerCase(),tm=x=>x.f?(x.o.created||0):x.o.updated,cr=x=>x.o.created||0,ci=x=>x.f?-1:Math.max(0,COLORS.findIndex(c=>c[1]===x.o.color));
   return L.sort((a,b)=>{if(a.f!==b.f)return(a.f?-1:1)*(s.key==="kind"&&!s.asc?-1:1);let r=0;if(s.key==="updated")r=tm(a)-tm(b);else if(s.key==="created")r=cr(a)-cr(b);else if(s.key==="color")r=ci(a)-ci(b);
@@ -1177,7 +1200,7 @@ function openBrowser(id,loc0,rect){
  const emptyMsg=()=>s.q?"No results for \u201c"+esc(s.q)+"\u201d.<br>Try another search, or search All Files.":({desk:"Nothing on the Desktop.<br>Right-click an item in Files and choose Put on Desktop.",dock:"Nothing in the Dock.<br>Drag notes or folders here to keep them close.",recents:"No notes yet.",notes:"No notes yet.",folders:"No folders yet.<br>Right-click to create one.",all:"Nothing here yet.<br>Right-click to create a note or folder."}[s.loc]||(s.loc.startsWith("f:")?"This folder is empty.<br>Drag items here, or right-click to create one.":"No notes with this color tag."));
  function render(dir){
   if(!locOk(s.loc))s.loc="all";reveal(s.loc);
-  const L=rows(),wc=!!s.q||/^(all|notes|folders|recents|tag:)/.test(s.loc),keep=new Set([...main.querySelectorAll(".it.sel")].map(x=>x.dataset.nid||x.dataset.fid)),st=main.scrollTop;
+  const L=rows(),wc=!!s.q||/^(all|notes|folders|recents|tag:|tt:)/.test(s.loc),keep=new Set([...main.querySelectorAll(".it.sel")].map(x=>x.dataset.nid||x.dataset.fid)),st=main.scrollTop;
   sb.innerHTML=sbHTML();
   fti.textContent=s.q?"Searching "+(s.scope==="all"||s.loc==="all"?"All Files":locName(s.loc)):locName(s.loc);
   bB.disabled=s.hi<=0;bF.disabled=s.hi>=s.hist.length-1;bFl.classList.toggle("act",s.show!=="all"||!!s.tag);
@@ -1226,7 +1249,8 @@ function openBrowser(id,loc0,rect){
    {l:"Ascending",ck:s.asc,fn:()=>{s.asc=true;render()}},{l:"Descending",ck:!s.asc,fn:()=>{s.asc=false;render()}},{sep:1},
    H("Show"),...[["all","All Items"],["notes","Notes Only"],["folders","Folders Only"]].map(k=>({l:k[1],ck:s.show===k[0],fn:()=>{s.show=k[0];render()}})),{sep:1},
    H("Color tag"),{l:"Any Color",ck:!s.tag,fn:()=>{s.tag=null;render()}},...COLORS.map(c=>({l:`<i class="dot" style="background:${c[1]}"></i>${c[0]}`,ck:s.tag===c[1],fn:()=>{s.tag=s.tag===c[1]?null:c[1];render()}})),{sep:1},
-   {l:"Reset Filters",dis:s.show==="all"&&!s.tag,fn:()=>{s.show="all";s.tag=null;render()}}])};
+   H("Text tag"),{l:"Any Tag",ck:!s.ttag,fn:()=>{s.ttag=null;render()}},...(allTags().length?allTags().slice(0,24).map(t=>({l:"#"+esc(t.name),ck:!!s.ttag&&tagKey(s.ttag)===t.key,fn:()=>{s.ttag=s.ttag&&tagKey(s.ttag)===t.key?null:t.name;render()}})):[{l:"No text tags yet",dis:1}]),{sep:1},
+   {l:"Reset Filters",dis:s.show==="all"&&!s.tag&&!s.ttag,fn:()=>{s.show="all";s.tag=null;s.ttag=null;render()}}])};
  /* events */
  q(".tb").addEventListener("click",e=>{const b=e.target.closest("[data-a],[data-v]");if(!b)return;if(b.dataset.v)return setView(b.dataset.v);const a=b.dataset.a;
   if(a==="sb")toggleSb();else if(a==="back")back();else if(a==="fwd")fwd();else if(a==="filter")filterMenu(b);else if(a==="clr"){inp.value="";s.q="";render();inp.focus()}});
@@ -1243,8 +1267,8 @@ function openBrowser(id,loc0,rect){
   const it=e.target.closest(".it");
   if(it){if(!it.classList.contains("sel")){clearSel();it.classList.add("sel")}return showCtx(e.clientX,e.clientY,itemMenu(selItems()))}
   if(e.target.closest(".body")&&!e.target.closest(".lh"))showCtx(e.clientX,e.clientY,bgMenu())};
- w.newNote=()=>{const o={},l=s.loc;if(l.startsWith("f:"))o.folder=l.slice(2);else if(l==="dock")o.docked=true;else if(l==="desk")o.desk=true;else{o.desk=false;if(l.startsWith("tag:"))o.color=l.slice(4)}const n=newNote(o);openNote(n.id,true)};
- w.newFolder=()=>{const l=s.loc;if(/^(notes|recents|tag:)/.test(l))go("all");const f={id:uid(),name:"New Folder",created:Date.now(),parent:s.loc.startsWith("f:")?s.loc.slice(2):null,desk:s.loc==="desk",docked:s.loc==="dock"};S.folders.push(f);commit();rn({f:1,o:f})};
+ w.newNote=()=>{const o={},l=s.loc;if(l.startsWith("f:"))o.folder=l.slice(2);else if(l==="dock")o.docked=true;else if(l==="desk")o.desk=true;else{o.desk=false;if(l.startsWith("tag:"))o.color=l.slice(4);if(l.startsWith("tt:")){const t=allTags().find(x=>x.key===l.slice(3));o.tags=[t?t.name:l.slice(3)]}}const n=newNote(o);openNote(n.id,true)};
+ w.newFolder=()=>{const l=s.loc;if(/^(notes|recents|tag:|tt:)/.test(l))go("all");const f={id:uid(),name:"New Folder",created:Date.now(),parent:s.loc.startsWith("f:")?s.loc.slice(2):null,desk:s.loc==="desk",docked:s.loc==="dock"};S.folders.push(f);commit();rn({f:1,o:f})};
  w.reveal=(o,isF)=>{const it=main.querySelector(`.it[data-${isF?"fid":"nid"}="${o.id}"]`);if(it){clearSel();it.classList.add("sel");it.scrollIntoView({block:"nearest"})}};
  w.refresh=()=>{if(isF&&!folder(id.slice(1)))return closeWin(id);if(main.querySelector("[contenteditable=true]"))return;render()};
  Object.assign(w,{go:l=>go(l),back,fwd,up,canBack:()=>s.hi>0,canFwd:()=>s.hi<s.hist.length-1,canUp:()=>s.loc.startsWith("f:"),search:()=>{inp.focus();inp.select()},selected:selItems});
@@ -1304,8 +1328,8 @@ $("#imp").onchange=async e=>{const f=e.target.files[0];if(!f)return;const t=awai
 let sel=0,res=[];
 function spOpen(){$("#sp").classList.add("show");$("#spi").value="";spRender();$("#spi").focus()}
 function spClose(){$("#sp").classList.remove("show")}
-function spRender(){const q=$("#spi").value.trim().toLowerCase();res=sorted(S.notes.filter(n=>!n.trashed&&(!q||(label(n)+" "+toText(n.html)).toLowerCase().includes(q)))).slice(0,8);sel=0;draw()}
-function draw(){$("#spr").innerHTML=res.map((n,i)=>`<div class="sri ${i===sel?"on":""}" data-i="${i}">${noteIc(n)}<div><b>${esc(label(n))}</b><small>${esc(toText(n.html).trim().slice(0,90)||"No additional text")}</small></div></div>`).join("")||'<div class="empty" style="padding:16px">No notes found.</div>'}
+function spRender(){const q=$("#spi").value.trim().toLowerCase();res=sorted(S.notes.filter(n=>!n.trashed&&(!q||matchNote(n,q)))).slice(0,8);sel=0;draw()}
+function draw(){$("#spr").innerHTML=res.map((n,i)=>`<div class="sri ${i===sel?"on":""}" data-i="${i}">${noteIc(n)}<div><b>${esc(label(n))}</b><small>${(n.tags&&n.tags.length?esc(n.tags.map(t=>"#"+t).join(" "))+" \u00b7 ":"")+esc(toText(n.html).trim().slice(0,90)||"No additional text")}</small></div></div>`).join("")||'<div class="empty" style="padding:16px">No notes found.</div>'}
 $("#spi").oninput=spRender;
 $("#spr").onclick=e=>{const r=e.target.closest(".sri");if(r){spClose();openNote(res[r.dataset.i].id)}};
 $("#spi").onkeydown=e=>{if(e.key==="ArrowDown"){sel=Math.min(res.length-1,sel+1);draw();e.preventDefault()}else if(e.key==="ArrowUp"){sel=Math.max(0,sel-1);draw();e.preventDefault()}else if(e.key==="Enter"&&res[sel]){spClose();openNote(res[sel].id)}};
@@ -1386,7 +1410,7 @@ const bin2=full=>`<svg class="bin" viewBox="0 0 44 52" fill="none"><defs><linear
 function syncBarOld(){const mb=$("#mb"),w=active&&wins[active],f=w&&!w.min&&w.el.classList.contains("full")?w.el:null;if(f){const tb=f.querySelector(".tb");if(mb.parentNode!==tb){tb.append(mb);mb.classList.add("inwin")}}else if(mb.classList.contains("inwin")){$("#desk").prepend(mb);mb.classList.remove("inwin")}}
 $("#fan").addEventListener("click",e=>{const c=e.target.closest("[data-t]");if(!c)return;const n=note(c.dataset.t);showCtx(e.clientX,e.clientY-90,[{l:"Put back",fn:()=>{n.trashed=false;commit()}},{l:"Delete permanently",fn:()=>{S.notes=S.notes.filter(x=>x!==n);commit()}}])});
 document.addEventListener("pointerdown",e=>{if(!e.target.closest("#fan,#dtrash,.menu"))$("#fan").classList.remove("show")});
-$("#mtitle").onclick=()=>{const r=$("#mtitle").getBoundingClientRect();showCtx(r.left,r.bottom+2,[{l:"About DockNotes<span style=\"margin-left:26px;opacity:.55\">Version 2.7</span>",dis:1},{sep:1},{l:"Hide all other notes",dis:!active,fn:()=>Object.keys(wins).forEach(k=>k!==active&&hideWin(k))},{l:"Go to the DockNotes finder",fn:()=>Object.keys(wins).forEach(hideWin)}])};
+$("#mtitle").onclick=()=>{const r=$("#mtitle").getBoundingClientRect();showCtx(r.left,r.bottom+2,[{l:"About DockNotes<span style=\"margin-left:26px;opacity:.55\">Version 2.8</span>",dis:1},{sep:1},{l:"Hide all other notes",dis:!active,fn:()=>Object.keys(wins).forEach(k=>k!==active&&hideWin(k))},{l:"Go to the DockNotes finder",fn:()=>Object.keys(wins).forEach(hideWin)}])};
 const wallIc='<svg class="wi" viewBox="0 0 54 54"><defs><linearGradient id="wig" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b6cff"/><stop offset=".6" stop-color="#ff7aa8"/><stop offset="1" stop-color="#ffc27a"/></linearGradient><clipPath id="wic"><rect width="54" height="54" rx="12"/></clipPath></defs><g clip-path="url(#wic)"><rect width="54" height="54" fill="url(#wig)"/><circle cx="38" cy="20" r="6" fill="#fff3c4"/><path d="M0 40L14 26 24 36 34 24 54 42V54H0Z" fill="#3c2a73"/><path d="M0 46L16 36 30 46 42 38 54 46V54H0Z" fill="#241647"/></g></svg>';
 const bin3=full=>`<svg class="bin sq" viewBox="0 0 54 54"><defs><linearGradient id="bsq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7f8897"/><stop offset="1" stop-color="#454b57"/></linearGradient></defs><rect width="54" height="54" rx="12" fill="url(#bsq)"/>${full?'<rect x="21" y="8.5" width="11" height="10" rx="1.6" fill="#ffd60a" transform="rotate(-9 27 14)"/><rect x="25" y="10" width="10" height="9" rx="1.6" fill="#fff" transform="rotate(8 30 15)"/>':""}<path d="M15.5 18.5h23" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/><path d="M22.5 18v-2a1.8 1.8 0 0 1 1.8-1.8h5.4a1.8 1.8 0 0 1 1.8 1.8v2" stroke="#fff" stroke-width="2" fill="none"/><path d="M18.5 21.5h17l-1.3 18.4a3.2 3.2 0 0 1-3.2 3h-8a3.2 3.2 0 0 1-3.2-3z" fill="#fff" fill-opacity=".93"/><path d="M24 25.5v13M30 25.5v13" stroke="#6c7482" stroke-width="1.8" stroke-linecap="round"/></svg>`;
 let multi=false;
@@ -1934,4 +1958,27 @@ $("#wg").addEventListener("contextmenu",e=>{const el=e.target.closest(".wgt");if
 setInterval(()=>{const g=$("#wg");if(!g||!g.querySelector('[data-wid] [data-wt],.wth-s'))return;const d=new Date(),hm=d.toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit",hour12:!S.h24}),a=clockAng();
  g.querySelectorAll('[data-wt="hm"]').forEach(e=>{if(e.textContent!==hm)e.textContent=hm});
  g.querySelectorAll(".wth-h").forEach(e=>e.setAttribute("transform","rotate("+a[0]+" 60 60)"));g.querySelectorAll(".wth-m").forEach(e=>e.setAttribute("transform","rotate("+a[1]+" 60 60)"));g.querySelectorAll(".wth-s").forEach(e=>e.setAttribute("transform","rotate("+d.getSeconds()*6+" 60 60)"))},1000);
+
+/* 2.8 Tags popup: a color tag and as many text tags as you like, used together */
+function openTags(n){if(!n)return;closeMenus();document.querySelectorAll(".tgd").forEach(x=>x.remove());
+ const d=document.createElement("div");d.className="tgd";
+ d.innerHTML=`<div class="tgc" role="dialog" aria-label="Tags"><div class="tgh"><b>Tags</b><span class="tgn"></span></div><div class="tgs">Color tag</div><div class="tgcol"></div><div class="tgs">Text tags</div><div class="tgchips"></div><input class="tgin" placeholder="Add a tag, then press Enter" maxlength="30" spellcheck="false" autocomplete="off"><div class="tgs tgss">Your tags</div><div class="tgsug"></div><div class="tgf"><button class="tgdone">Done</button></div></div>`;
+ document.body.append(d);const c=d.querySelector(".tgc"),inp=d.querySelector(".tgin");
+ const draw=()=>{c.style.setProperty("--nc",n.color);d.querySelector(".tgn").textContent=label(n);
+  d.querySelector(".tgcol").innerHTML=COLORS.map(x=>`<button class="tgdot${n.color===x[1]?" on":""}" data-c="${x[1]}" style="background:${x[1]}" title="${x[0]}"></button>`).join("");
+  const tg=n.tags||[];d.querySelector(".tgchips").innerHTML=tg.length?tg.map((t,i)=>`<span class="tgchip">${esc(t)}<button data-x="${i}" title="Remove tag">\u00d7</button></span>`).join(""):'<span class="tgem">No text tags yet</span>';
+  const sg=allTags().filter(t=>!hasTag(n,t.name)).slice(0,14);d.querySelector(".tgss").style.display=d.querySelector(".tgsug").style.display=sg.length?"":"none";
+  d.querySelector(".tgsug").innerHTML=sg.map(t=>`<button class="tgsg" data-s="${esc(t.name)}">+ ${esc(t.name)}</button>`).join("")};
+ const add=v=>{let ch=false;String(v).split(/[,\n]/).map(normTag).filter(Boolean).forEach(t=>{n.tags=n.tags||[];if(n.tags.length<20&&!hasTag(n,t)){n.tags.push(t);ch=true}});if(ch){commit();draw()}};
+ const close=()=>{document.removeEventListener("keydown",kd,true);d.remove()};
+ const kd=e=>{if(e.key==="Escape"){e.stopPropagation();close()}};document.addEventListener("keydown",kd,true);
+ d.onpointerdown=e=>{if(e.target===d)close()};
+ d.onclick=e=>{const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.c){n.color=b.dataset.c;commit();draw()}
+  else if(b.dataset.x!=null){n.tags.splice(+b.dataset.x,1);if(!n.tags.length)delete n.tags;commit();draw();inp.focus()}
+  else if(b.dataset.s){add(b.dataset.s);inp.focus()}
+  else if(b.classList.contains("tgdone"))close()};
+ inp.onkeydown=e=>{if(e.key==="Enter"||e.key===","){e.preventDefault();add(inp.value);inp.value=""}else if(e.key==="Backspace"&&!inp.value&&n.tags&&n.tags.length){n.tags.pop();if(!n.tags.length)delete n.tags;commit();draw()}};
+ inp.onblur=()=>{if(inp.value.trim()){add(inp.value);inp.value=""}};
+ draw();inp.focus()}
 </script></body></html>
