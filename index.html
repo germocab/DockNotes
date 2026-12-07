@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>DockNotes 2.7</title>
+<title>DockNotes 2.7.1</title>
 <meta name="theme-color" content="#ff375f">
 <meta name="application-name" content="DockNotes"><meta name="apple-mobile-web-app-title" content="DockNotes">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
@@ -168,7 +168,7 @@ html,body{height:100%;margin:0;overflow:hidden;font:13px/1.35 -apple-system,Blin
 .find{display:none;align-items:center;gap:6px;padding:6px 12px;border-bottom:1px solid var(--line);flex:none}
 .find.show{display:flex}.find input{flex:1;height:26px;border-radius:6px;border:1px solid var(--line);background:var(--win);color:var(--text);padding:0 8px;font:inherit;outline:0;user-select:text}
 .find button{border:0;background:var(--hl);color:var(--text);border-radius:6px;height:26px;padding:0 9px;font:inherit}
-.win .ed{font-size:12px}.ed{flex:1;overflow:auto;padding:20px 30px;font-size:16px;line-height:1.6;outline:0;user-select:text;cursor:text}
+.win .ed{font-size:16px}.ed{flex:1;overflow:auto;padding:20px 30px;font-size:16px;line-height:1.6;outline:0;user-select:text;cursor:text}
 .ed h1{font-size:30px;margin:.3em 0}.ed h2{font-size:23px;margin:.4em 0}.ed h3{font-size:18px;margin:.5em 0}.ed p{margin:.4em 0}
 .ed img{max-width:100%;height:auto;border-radius:8px;display:block;margin:.5em 0}.ed img:hover{outline:2px solid color-mix(in srgb,var(--acc) 55%,transparent);outline-offset:2px}
 .ed blockquote{margin:.6em 0;padding-left:14px;border-left:3px solid var(--nc,#8e8e93);color:var(--muted)}
@@ -894,7 +894,7 @@ function openNote(id,fresh,rect){const n=note(id);if(!n)return;if(n.pdf)return o
  const w=mkWin(id,"note",`<div class="tb"><div class="tl"><b></b><b></b><b></b></div><input class="ttl" spellcheck="false" readonly></div>
  <div class="tool"><div class="pill">
  <button data-menu="style" title="Text style"><span class="tx">Aa</span><svg class="sm" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
- <span class="szs" title="Font size (px)"><button data-sz="-1" title="Smaller">−</button><input class="sz" type="text" inputmode="numeric" value="12" maxlength="3" spellcheck="false"><button data-sz="1" title="Larger">+</button></span> <span class="sp"></span>
+ <span class="szs" title="Font size (px)"><button data-sz="-1" title="Smaller">−</button><input class="sz" type="text" inputmode="numeric" value="16" maxlength="3" spellcheck="false"><button data-sz="1" title="Larger">+</button></span> <span class="sp"></span>
  <button data-c="bold" title="Bold"><svg viewBox="0 0 24 24"><path d="M7 5h6a3.5 3.5 0 0 1 0 7H7zM7 12h7a3.5 3.5 0 0 1 0 7H7z"/></svg></button>
  <button data-c="italic" title="Italic"><svg viewBox="0 0 24 24"><path d="M14 5h-4M14 19h-4M15 5l-6 14"/></svg></button>
  <button data-c="underline" title="Underline"><svg viewBox="0 0 24 24"><path d="M7 4v7a5 5 0 0 0 10 0V4M5 20h14"/></svg></button>
@@ -925,7 +925,7 @@ function openNote(id,fresh,rect){const n=note(id);if(!n)return;if(n.pdf)return o
  ed.addEventListener("paste",e=>{const f=imgFiles(e.clipboardData&&e.clipboardData.files);if(f.length){e.preventDefault();f.forEach(insertFile)}});
  ed.addEventListener("dragover",e=>{if(e.dataTransfer&&[...e.dataTransfer.types].includes("Files"))e.preventDefault()});
  ed.addEventListener("drop",e=>{const f=imgFiles(e.dataTransfer&&e.dataTransfer.files);if(f.length){e.preventDefault();f.forEach(insertFile)}});
- let pendPx=12,lastPx=null;const PX=(v)=>Math.max(6,Math.min(200,Math.round(parseFloat(v))));
+ let pendPx=16,lastPx=null;const PX=(v)=>Math.max(6,Math.min(200,Math.round(parseFloat(v))));
  const fixUp=()=>{const sl=getSelection(),an=sl.anchorNode,ao=sl.anchorOffset,fn=sl.focusNode,fo=sl.focusOffset;let ch=false;
   ed.querySelectorAll('font[size="7"]').forEach(f=>{const sp=document.createElement("span");sp.style.fontSize=pendPx+"px";while(f.firstChild)sp.append(f.firstChild);sp.querySelectorAll('[style*="font-size"]').forEach(x=>{x.style.removeProperty("font-size");if(!x.getAttribute("style"))x.removeAttribute("style");if(x.tagName==="SPAN"&&!x.attributes.length){while(x.firstChild)x.before(x.firstChild);x.remove()}});f.replaceWith(sp);ch=true});
   ed.querySelectorAll('font[color="#010203"]').forEach(f=>{while(f.firstChild)f.before(f.firstChild);f.remove();ch=true});
@@ -934,9 +934,9 @@ function openNote(id,fresh,rect){const n=note(id);if(!n)return;if(n.pdf)return o
  const szIn=el.querySelector(".sz");
  const setPx=v=>{const px=PX(v);if(!isFinite(px)){showPx();return}if(px===lastPx)return;lastPx=px;pendPx=px;szIn.value=px;run("fontSize","7")};
  const showPx=()=>{if(document.activeElement===szIn)return;const s=getSelection();if(!s.rangeCount||!ed.contains(s.anchorNode))return;let x=s.anchorNode;x=x.nodeType===1?x:x.parentNode;const v=parseFloat(getComputedStyle(x).fontSize);if(v)szIn.value=Math.round(v)};
- const setStyle=v=>{if(v==="sm")setPx(10);else{run("formatBlock","<"+v+">");if(v==="p")setPx(12)}};
+ const setStyle=v=>{if(v==="sm")setPx(10);else{run("formatBlock","<"+v+">");if(v==="p")setPx(16)}};
  const sty=(v,t,z,wt)=>({l:`<span style="font-size:${z}px;font-weight:${wt}">${t}</span>`,fn:()=>setStyle(v)});
- szIn.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();setPx(szIn.value);ed.focus()}else if(e.key==="Escape"){e.preventDefault();ed.focus();showPx()}else if(e.key==="ArrowUp"||e.key==="ArrowDown"){e.preventDefault();lastPx=null;setPx((parseFloat(szIn.value)||12)+(e.key==="ArrowUp"?1:-1));szIn.select()}};
+ szIn.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();setPx(szIn.value);ed.focus()}else if(e.key==="Escape"){e.preventDefault();ed.focus();showPx()}else if(e.key==="ArrowUp"||e.key==="ArrowDown"){e.preventDefault();lastPx=null;setPx((parseFloat(szIn.value)||16)+(e.key==="ArrowUp"?1:-1));szIn.select()}};
  szIn.onchange=()=>setPx(szIn.value);szIn.onfocus=()=>szIn.select();szIn.oninput=()=>{szIn.value=szIn.value.replace(/\D/g,"")};
  const hx=(h,s,l)=>{s/=100;l/=100;const k=n=>(n+h/30)%12,a=s*Math.min(l,1-l),f=n=>l-a*Math.max(-1,Math.min(k(n)-3,Math.min(9-k(n),1)));return"#"+[f(0),f(8),f(4)].map(v=>Math.round(v*255).toString(16).padStart(2,"0")).join("")};
  const cbtn=el.querySelector("[data-color]");let curCol=null;
@@ -967,11 +967,11 @@ function openNote(id,fresh,rect){const n=note(id);if(!n)return;if(n.pdf)return o
  ed.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("a[href]");if(a){e.preventDefault();if(e.ctrlKey||e.metaKey)window.open(a.href,"_blank","noopener")}});
  el.querySelectorAll(".tool button").forEach(b=>{b.onpointerdown=e=>e.preventDefault();b.onclick=()=>{
   if(b.dataset.img!=null)return pickImages(true,fs=>fs.forEach(insertFile));
-  if(b.dataset.sz){lastPx=null;return setPx((parseFloat(szIn.value)||12)+ +b.dataset.sz)}
+  if(b.dataset.sz){lastPx=null;return setPx((parseFloat(szIn.value)||16)+ +b.dataset.sz)}
   if(b.dataset.color!=null)return openColor(b);
   if(b.dataset.link!=null)return openLink(b);
   const m=b.dataset.menu;if(!m)return run(b.dataset.c);const r=b.getBoundingClientRect();
-  showCtx(r.left,r.bottom+6,[sty("p","Body",12,400),sty("h1","Title",19,700),sty("h2","Heading",16,700),sty("h3","Subheading",14,600),sty("sm","Small",10,400)])}});
+  showCtx(r.left,r.bottom+6,[sty("p","Body",16,400),sty("h1","Title",19,700),sty("h2","Heading",16,700),sty("h3","Subheading",14,600),sty("sm","Small",10,400)])}});
  /* responsive toolbar: whatever doesn't fit moves into a "More" menu */
  const pill=el.querySelector(".pill"),tool=el.querySelector(".tool"),more=document.createElement("button");
  more.title="More";more.dataset.more="1";more.style.display="none";more.innerHTML='<svg viewBox="0 0 24 24"><circle class="f" cx="5" cy="12" r="1.5"/><circle class="f" cx="12" cy="12" r="1.5"/><circle class="f" cx="19" cy="12" r="1.5"/></svg>';pill.append(more);
@@ -986,8 +986,8 @@ function openNote(id,fresh,rect){const n=note(id);if(!n)return;if(n.pdf)return o
  const moreItems=()=>{const out=[];let sepPending=false;
   tbItems().filter(hid).forEach(c=>{if(c.classList.contains("sp")){if(out.length)sepPending=true;return}
    let e=[];if(sepPending){out.push({sep:1});sepPending=false}
-   if(c.classList.contains("szs")){const cur=parseFloat(szIn.value)||12;e=[{l:"Font size",sub:[10,11,12,14,16,18,24,32,48].map(v=>({l:v+" px",ck:cur===v,fn:()=>{lastPx=null;setPx(v)}}))},{l:"Larger text",fn:()=>{lastPx=null;setPx(cur+1)}},{l:"Smaller text",fn:()=>{lastPx=null;setPx(cur-1)}}]}
-   else if(c.dataset.menu)e=[{l:"Text style",sub:[sty("p","Body",12,400),sty("h1","Title",19,700),sty("h2","Heading",16,700),sty("h3","Subheading",14,600),sty("sm","Small",10,400)]}];
+   if(c.classList.contains("szs")){const cur=parseFloat(szIn.value)||16;e=[{l:"Font size",sub:[10,11,12,14,16,18,24,32,48].map(v=>({l:v+" px",ck:cur===v,fn:()=>{lastPx=null;setPx(v)}}))},{l:"Larger text",fn:()=>{lastPx=null;setPx(cur+1)}},{l:"Smaller text",fn:()=>{lastPx=null;setPx(cur-1)}}]}
+   else if(c.dataset.menu)e=[{l:"Text style",sub:[sty("p","Body",16,400),sty("h1","Title",19,700),sty("h2","Heading",16,700),sty("h3","Subheading",14,600),sty("sm","Small",10,400)]}];
    else if(c.dataset.img!=null)e=[{l:"Insert image\u2026",fn:()=>pickImages(true,fs=>fs.forEach(insertFile))}];
    else if(c.dataset.link!=null)e=[{l:"Link\u2026",fn:()=>openLink(more)}];
    else if(c.dataset.color!=null)e=[{l:"Text color\u2026",fn:()=>openColor(more)}];
