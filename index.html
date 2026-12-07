@@ -2,6 +2,14 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>DockNotes 2.3</title>
+<meta name="theme-color" content="#ff375f">
+<meta name="application-name" content="DockNotes"><meta name="apple-mobile-web-app-title" content="DockNotes">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="icons/favicon-64.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <style>
 :root{--glass:rgba(246,246,248,.72);--glass2:rgba(255,255,255,.55);--text:#1d1d1f;--muted:#6e6e73;--win:#fff;--line:rgba(0,0,0,.1);--acc:#0a84ff;--hl:rgba(0,0,0,.06);
 --w1:#7fa8ff;--w2:#c9a0ff;--w3:#ffb3a7;--w4:#ffe2a8;--w5:#4a63d9;color-scheme:light}
@@ -17,7 +25,7 @@ html,body{height:100%;margin:0;overflow:hidden;font:13px/1.35 -apple-system,Blin
 #mb.onnote{color:var(--text);text-shadow:none}
 #mb:not(.onnote) .ibtn{color:#fff}
 #mb .l,#mb .r{display:flex;align-items:center;gap:2px}
-.logo{width:16px;height:16px;border-radius:4px;background:linear-gradient(135deg,#ffd60a,#ff9f0a);margin:0 8px 0 4px}
+.logo{width:16px;height:16px;border-radius:4px;background:url(icons/favicon-32.png) center/cover;margin:0 8px 0 4px}
 #mtitle{font-weight:700;margin-right:10px;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mbtn{padding:2px 9px;border-radius:5px;cursor:default}
 .mbtn.open,.mbtn:hover{background:var(--hl)}
@@ -48,42 +56,11 @@ html,body{height:100%;margin:0;overflow:hidden;font:13px/1.35 -apple-system,Blin
 .ghost{position:fixed;z-index:9000;pointer-events:none;opacity:.85;transform:scale(.9);width:70px}.ghost span{display:none}
 .ni{font-size:10px;width:4.4em;height:5.6em;border-radius:.55em;background:linear-gradient(#fff,#ececf0);box-shadow:0 .1em .1em rgba(0,0,0,.2),0 .5em 1em rgba(0,0,0,.25);position:relative;overflow:hidden;--nc:#8e8e93}
 .ni:before,.ni:after{content:"";position:absolute}.ni i{position:absolute;display:block}
-/* gray: plain notepad */
-.k-plain:before{left:0;right:0;top:0;height:1.2em;background:var(--nc)}
-.k-plain i{left:.7em;right:.7em;height:.22em;border-radius:1em;background:#c7c7cc}
-.k-plain i:nth-child(1){top:2.2em}.k-plain i:nth-child(2){top:3.1em;right:1.3em}.k-plain i:nth-child(3){top:4em;right:.9em}
-/* yellow: legal pad */
-.k-legal{background:linear-gradient(color-mix(in srgb,var(--nc) 28%,#fff),color-mix(in srgb,var(--nc) 52%,#fff))}
-.k-legal:before{left:0;right:0;top:0;height:.8em;background:color-mix(in srgb,var(--nc) 55%,#4a3800)}
-.k-legal:after{top:.8em;bottom:0;left:.95em;width:.1em;background:#ff453a;box-shadow:.18em 0 0 #ff453a}
-.k-legal i{left:0;right:0;height:.09em;background:rgba(40,90,200,.5)}
-.k-legal i:nth-child(1){top:2em}.k-legal i:nth-child(2){top:3em}.k-legal i:nth-child(3){top:4em}
-/* orange: spiral notebook */
-.k-spiral:before{left:0;right:0;top:0;height:1.15em;background:var(--nc)}
-.k-spiral:after{left:.5em;right:.5em;top:.3em;height:.75em;border-radius:.2em;background:repeating-linear-gradient(90deg,#3a3a3f 0 .2em,transparent .2em .62em)}
-.k-spiral i{left:.7em;right:.7em;height:.2em;border-radius:1em;background:#c7c7cc}
-.k-spiral i:nth-child(1){top:2.1em}.k-spiral i:nth-child(2){top:3em}.k-spiral i:nth-child(3){top:3.9em;right:1.4em}
 /* pink: sticky note with a curled corner */
 .k-sticky{background:linear-gradient(color-mix(in srgb,var(--nc) 26%,#fff),color-mix(in srgb,var(--nc) 44%,#fff));border-radius:.3em .3em .3em .3em}
 .k-sticky:after{right:0;bottom:0;width:1.3em;height:1.3em;background:linear-gradient(135deg,color-mix(in srgb,var(--nc) 22%,#fff) 0 50%,rgba(0,0,0,.16) 50%)}
 .k-sticky i{left:.7em;right:.7em;height:.24em;border-radius:1em;background:color-mix(in srgb,var(--nc) 70%,#000);opacity:.55}
 .k-sticky i:nth-child(1){top:1.2em;right:1.6em}.k-sticky i:nth-child(2){top:2.1em}.k-sticky i:nth-child(3){top:3em;right:1.1em}
-/* purple: journal with label and ribbon */
-.k-journal{background:linear-gradient(color-mix(in srgb,var(--nc) 80%,#fff),var(--nc))}
-.k-journal:before{left:0;top:0;bottom:0;width:.7em;background:color-mix(in srgb,var(--nc) 65%,#000);box-shadow:.12em 0 0 rgba(255,255,255,.25)}
-.k-journal i:nth-child(1){left:1.3em;right:.5em;top:1.2em;height:1.7em;border-radius:.2em;background:rgba(255,255,255,.9)}
-.k-journal i:nth-child(2){left:1.6em;right:.9em;top:1.65em;height:.18em;border-radius:1em;background:var(--nc)}
-.k-journal i:nth-child(3){left:1.6em;right:1.5em;top:2.15em;height:.18em;border-radius:1em;background:color-mix(in srgb,var(--nc) 40%,#fff)}
-.k-journal i:nth-child(4){right:.8em;bottom:-.1em;width:.5em;height:1.6em;background:#ff453a;clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%)}
-/* blue: checklist */
-.k-check:before{left:0;right:0;top:0;height:1.2em;background:var(--nc)}
-.k-check i{left:.6em;right:.6em;height:.5em;background:linear-gradient(var(--nc),var(--nc)) 0 0/.5em .5em no-repeat,linear-gradient(#c7c7cc,#c7c7cc) .8em 50%/calc(100% - .8em) .2em no-repeat;border-radius:.1em}
-.k-check i:nth-child(1){top:1.9em}.k-check i:nth-child(2){top:2.9em}.k-check i:nth-child(3){top:3.9em;background:linear-gradient(color-mix(in srgb,var(--nc) 30%,#fff),color-mix(in srgb,var(--nc) 30%,#fff)) 0 0/.5em .5em no-repeat,linear-gradient(#c7c7cc,#c7c7cc) .8em 50%/calc(100% - .8em) .2em no-repeat}
-/* green: graph paper with bars */
-.k-graph{background:linear-gradient(color-mix(in srgb,var(--nc) 38%,transparent) 1px,transparent 1px) 0 0/.8em .8em,linear-gradient(90deg,color-mix(in srgb,var(--nc) 38%,transparent) 1px,transparent 1px) 0 0/.8em .8em,#fff}
-.k-graph:before{left:0;right:0;top:0;height:1.2em;background:var(--nc)}
-.k-graph i{bottom:.5em;width:.75em;border-radius:.12em .12em 0 0;background:var(--nc)}
-.k-graph i:nth-child(1){left:.7em;height:1.4em;opacity:.55}.k-graph i:nth-child(2){left:1.8em;height:2.3em}.k-graph i:nth-child(3){left:2.9em;height:1.8em;opacity:.8}
 .fi{--fc:#1e8cf0;font-size:10px;width:6em;height:4.7em;border-radius:.7em;background:linear-gradient(color-mix(in srgb,var(--fc) 70%,#fff),var(--fc));position:relative;box-shadow:0 .5em 1em rgba(0,0,0,.25);margin-top:.5em}
 .fi:before{content:"";position:absolute;left:0;top:-.6em;width:2.6em;height:1em;border-radius:.5em .5em 0 0;background:color-mix(in srgb,var(--fc) 82%,#fff)}
 .fi:after{content:"";position:absolute;inset:.4em 0 0;border-radius:.6em;background:linear-gradient(rgba(255,255,255,.35),rgba(255,255,255,0))}
@@ -97,7 +74,6 @@ html,body{height:100%;margin:0;overflow:hidden;font:13px/1.35 -apple-system,Blin
 .di:after{content:attr(data-label);position:absolute;bottom:calc(100% + 18px);left:50%;transform:translateX(-50%);background:var(--glass);backdrop-filter:blur(20px);border:1px solid var(--line);padding:3px 10px;border-radius:7px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .12s;max-width:200px;overflow:hidden;text-overflow:ellipsis}
 .di:hover:after{opacity:1}
 .di .ni{font-size:9px;width:5.6em;height:5.6em;border-radius:.85em}.di .ni.k-sticky{border-radius:.45em}
-.di .k-graph i:nth-child(1){left:1.3em}.di .k-graph i:nth-child(2){left:2.4em}.di .k-graph i:nth-child(3){left:3.5em}
 .di .wi{width:50px;height:50px;filter:drop-shadow(0 3px 6px rgba(0,0,0,.3))}.di.run:before{content:"";position:absolute;bottom:-6px;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--text);opacity:.7}
 .di.pv{width:75px}.dp{width:75px;height:54px;border-radius:7px;overflow:hidden;position:relative;background:color-mix(in srgb,var(--nc,#8e8e93) 9%,var(--win));box-shadow:0 0 0 1px var(--line),0 3px 8px rgba(0,0,0,.3);pointer-events:none}
 .dp .pt{position:absolute;left:0;top:0;width:640px;height:460px;transform:scale(.1174);transform-origin:0 0;display:flex;flex-direction:column}
@@ -542,6 +518,7 @@ body.pd iframe,.win.mc iframe,.win.st iframe,.win.dragging iframe,.win.min ifram
 <div id="toast" class="glass"></div><div id="ring" class="glass"></div><div id="stk" class="glass"></div>
 <input type="file" id="imp" accept=".txt,.md,.html,.htm" hidden><input type="file" id="imgin" accept="image/*" hidden>
 <script>
+if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol))addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 const $=s=>document.querySelector(s),uid=()=>Math.random().toString(36).slice(2,9);
 const colorItem=n=>({l:"Change color",sub:COLORS.map(c=>({l:`<i class="dot" style="background:${c[1]}"></i>${c[0]}`,ck:n.color===c[1],fn:()=>{n.color=c[1];commit()}}))});
 const COLORS=[["Gray","#8e8e93"],["Yellow","#ffcc00"],["Orange","#ff9f0a"],["Pink","#ff375f"],["Purple","#bf5af2"],["Blue","#0a84ff"],["Green","#30d158"]];
@@ -580,7 +557,7 @@ function title(){const n=active&&wins[active]&&wins[active].kind==="note"?note(a
 
 /* icons */
 /* each note color has its own icon design: [design, number of <i> parts] */
-const KINDS={"#8e8e93":["plain",3],"#ffcc00":["legal",3],"#ff9f0a":["spiral",3],"#ff375f":["sticky",3],"#bf5af2":["journal",4],"#0a84ff":["check",3],"#30d158":["graph",3]};
+const KINDS={"#8e8e93":["sticky",3],"#ffcc00":["sticky",3],"#ff9f0a":["sticky",3],"#ff375f":["sticky",3],"#bf5af2":["sticky",3],"#0a84ff":["sticky",3],"#30d158":["sticky",3]};
 const noteIc=n=>{if(n.pdf)return pdfIc(n);const k=KINDS[n.color]||KINDS["#8e8e93"];return `<div class="ni k-${k[0]}" style="--nc:${n.color}">${"<i></i>".repeat(k[1])}</div>`};
 /* folder icons (glyphs drawn on the folder) */
 const FICONS={star:["Star","M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"],
