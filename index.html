@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>DockNotes 2.3</title>
+<title>DockNotes 2.5</title>
 <meta name="theme-color" content="#ff375f">
 <meta name="application-name" content="DockNotes"><meta name="apple-mobile-web-app-title" content="DockNotes">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
@@ -283,6 +283,10 @@ select.tm-txt{cursor:pointer;-webkit-appearance:none;appearance:none;text-align-
 .tb,.rz{touch-action:none}
 .win.dragging{transition:none!important;animation:none!important;will-change:transform;box-shadow:0 0 0 1px var(--line),0 30px 80px rgba(0,0,0,.42)}
 .rz{position:absolute;right:0;bottom:0;width:30px;height:30px;z-index:20;cursor:nwse-resize;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M11 2L2 11M11 6.5L6.5 11' stroke='%23888' stroke-opacity='.65' stroke-width='1.4' stroke-linecap='round' fill='none'/%3E%3C/svg%3E") no-repeat right 6px bottom 6px/12px 12px}
+.rh{background:none!important;width:auto;height:auto;border-radius:0}
+.rh-n,.rh-s{left:12px;right:12px;height:6px}.rh-n{top:0;bottom:auto;cursor:ns-resize}.rh-s{bottom:0;top:auto;cursor:ns-resize}
+.rh-e,.rh-w{top:12px;bottom:12px;width:6px}.rh-e{right:0;left:auto;cursor:ew-resize}.rh-w{left:0;right:auto;cursor:ew-resize}
+.rh-nw,.rh-ne,.rh-sw{width:14px;height:14px}.rh-nw{left:0;top:0;right:auto;bottom:auto;cursor:nwse-resize}.rh-ne{right:0;top:0;left:auto;bottom:auto;cursor:nesw-resize}.rh-sw{left:0;bottom:0;right:auto;top:auto;cursor:nesw-resize}
 .win.full .rz,.win.fh .rz,.win.mc .rz,.win.st .rz{display:none}
 .sb{padding-right:34px}
 #fin,#fin .it,#dock .di{touch-action:none}
@@ -543,6 +547,25 @@ const isDark=()=>S.dark===null?matchMedia("(prefers-color-scheme: dark)").matche
 /* notes */
 function newNote(o={}){const n={id:uid(),title:"Untitled Note",html:"",color:COLORS[0][1],docked:false,folder:null,desk:!(o.docked||o.folder),dk:S.curDesk,trashed:false,created:Date.now(),updated:Date.now(),...o};S.notes.push(n);commit();return n}
 function createAndOpen(){const n=newNote();openNote(n.id,true)}
+/* 2.5: animated delete. Notes lift off the Finder, arc into the Dock's Trash one after another, then the bin gulps */
+function deleteNotes(ns){ns=(ns||[]).filter(n=>n&&!n.trashed);if(!ns.length)return;
+ const fin=()=>{ns.forEach(n=>{n.trashed=true});commit();toast(ns.length>1?`Moved ${ns.length} notes to Trash`:"Moved \u201c"+label(ns[0])+"\u201d to Trash",()=>{ns.forEach(n=>n.trashed=false);commit()})};
+ ns.forEach(n=>closeWin(n.id));
+ const tr=$("#dtrash"),still=matchMedia("(prefers-reduced-motion:reduce)").matches,src=ns.map(n=>{const it=document.querySelector(`#fin .it[data-nid="${n.id}"]`)||document.querySelector(`.it[data-nid="${n.id}"]`);return it&&it.querySelector(".ic")?{n,it}:null}).filter(Boolean);
+ if(!tr||still||!src.length||!document.body.animate)return fin();
+ const T=tr.getBoundingClientRect(),tx=T.left+T.width/2,ty=T.top+T.height*.35,step=Math.min(60,420/Math.max(1,src.length-1)),DUR=680;let left=src.length,lastBump=0;
+ const bump=()=>{const now=performance.now();if(now-lastBump<140)return;lastBump=now;const b=$("#dtrash .dii");b&&b.animate([{transform:"scale(1)"},{transform:"scale(1.22) rotate(-7deg)",offset:.35},{transform:"scale(.96) rotate(4deg)",offset:.7},{transform:"scale(1)"}],{duration:300,easing:"ease-out"})};
+ src.forEach((o,i)=>{const r=o.it.querySelector(".ic").getBoundingClientRect(),c=o.it.querySelector(".ic").cloneNode(true),sg=i%2?1:-1;
+  Object.assign(c.style,{position:"fixed",left:r.left+"px",top:r.top+"px",width:r.width+"px",height:r.height+"px",margin:"0",padding:"0",zIndex:9500,pointerEvents:"none",background:"none",transformOrigin:"50% 50%",willChange:"transform,opacity"});
+  document.body.append(c);o.it.style.visibility="hidden";
+  const dx=tx-(r.left+r.width/2),dy=ty-(r.top+r.height/2),arc=-Math.min(120,60+Math.abs(dx)*.12);
+  const a=c.animate([
+   {transform:"translate3d(0,0,0) scale(1) rotate(0deg)",opacity:1,filter:"drop-shadow(0 0 0 rgba(0,0,0,0))",easing:"cubic-bezier(.2,.8,.3,1)"},
+   {offset:.2,transform:`translate3d(0,-14px,0) scale(1.14) rotate(${sg*-5}deg)`,opacity:1,filter:"drop-shadow(0 10px 10px rgba(0,0,0,.35))",easing:"cubic-bezier(.45,0,.75,.55)"},
+   {offset:.62,transform:`translate3d(${dx*.72}px,${dy*.5+arc}px,0) scale(.58) rotate(${sg*16}deg)`,opacity:1,filter:"drop-shadow(0 8px 8px rgba(0,0,0,.3))",easing:"cubic-bezier(.55,0,.9,.5)"},
+   {transform:`translate3d(${dx}px,${dy}px,0) scale(.08) rotate(${sg*34}deg)`,opacity:0,filter:"drop-shadow(0 0 0 rgba(0,0,0,0))"}
+  ],{duration:DUR,delay:i*step,fill:"both"});
+  a.onfinish=()=>{c.remove();bump();if(--left===0)fin()}})}
 function trash(n){n.trashed=true;closeWin(n.id);commit();toast("Moved “"+label(n)+"” to Trash",()=>{n.trashed=false;commit()})}
 function commit(){save();renderAll()}
 function renderAll(){renderFinder();renderDock();if($("#fan").classList.contains("show"))renderFan();for(const id in wins){const w=wins[id];w.refresh&&w.refresh()}title();ringSync();stkRender()}
@@ -727,7 +750,9 @@ document.addEventListener("pointerdown",e=>{if(!e.target.closest(".menu,.mbtn"))
 $("#desk").addEventListener("contextmenu",e=>{if(e.target.closest(".win")){e.preventDefault();const ed=e.target.closest(".ed");if(ed)edMenu(e,ed);else{const bw=e.target.closest(".fwin"),bk=bw&&Object.keys(wins).find(k=>wins[k].el===bw);bk&&wins[bk].ctx&&wins[bk].ctx(e)}return}e.preventDefault();
  const it=e.target.closest(".it");
  if(it&&it.dataset.tm)return showCtx(e.clientX,e.clientY,[{l:"Open",fn:()=>openTime()},{l:"Put in Dock",fn:()=>{S.timeDocked=true;commit()}}]);
- if(it&&it.dataset.nid){const n=note(it.dataset.nid);return showCtx(e.clientX,e.clientY,[{l:"Open",fn:()=>openNote(n.id)},{l:"Put in Dock",fn:()=>{putItem(n,0,"dock");commit()}},{l:"Remove from Desktop",fn:()=>{putItem(n,0,"root");commit()}},{l:"Show in Files",fn:()=>showInFiles(n,0)},colorItem(n),{sep:1},{l:"Move to Trash",fn:()=>trash(n)}])}
+ if(it&&it.dataset.nid&&it.classList.contains("sel")){const g=[...document.querySelectorAll("#fin .it.sel[data-nid]")].map(x=>note(x.dataset.nid)).filter(Boolean);
+  if(g.length>1)return showCtx(e.clientX,e.clientY,[{l:"Put in Dock",fn:()=>{g.forEach(n=>putItem(n,0,"dock"));commit()}},{l:"Remove from Desktop",fn:()=>{g.forEach(n=>putItem(n,0,"root"));commit()}},{l:"Change color",sub:COLORS.map(c=>({l:`<i class="dot" style="background:${c[1]}"></i>${c[0]}`,fn:()=>{g.forEach(n=>n.color=c[1]);commit()}}))},{sep:1},{l:"Delete",fn:()=>deleteNotes(g)}])}
+ if(it&&it.dataset.nid){const n=note(it.dataset.nid);return showCtx(e.clientX,e.clientY,[{l:"Open",fn:()=>openNote(n.id)},{l:"Put in Dock",fn:()=>{putItem(n,0,"dock");commit()}},{l:"Remove from Desktop",fn:()=>{putItem(n,0,"root");commit()}},{l:"Show in Files",fn:()=>showInFiles(n,0)},colorItem(n),{sep:1},{l:"Move to Trash",fn:()=>deleteNotes([n])}])}
  if(it&&it.dataset.fid){const f=folder(it.dataset.fid);return showCtx(e.clientX,e.clientY,[{l:"Open",fn:()=>openFolder(f.id)},{l:"Rename",fn:()=>renameEl(it,f)},...folderMenu(f),{l:"Show in Files",fn:()=>showInFiles(f,1)},{sep:1},{l:"Delete folder",fn:()=>trashItems([{f:1,o:f}])}])}
  const rec=sorted(S.notes.filter(n=>!n.trashed)).slice(0,6);
  showCtx(e.clientX,e.clientY,[{l:"Create note",fn:createAndOpen},{l:"Sort notes in the Finder",sub:[["name","By name"],["updated","By date modified"],["created","By date created"]].map(s=>({l:s[1],ck:S.sort===s[0],fn:()=>{S.sort=s[0];[...S.notes,...S.folders,S.tmPos,...Object.values(S.stackPos)].forEach(o=>{delete o.x;delete o.y});commit()}}))},{l:"Create new folder",fn:newFolder},{l:"Declutter",fn:declutter},{l:"Stack",ck:!!S.stacked,fn:toggleStack},{sep:1},{l:"Open recent note",dis:!rec.length,sub:rec.map(n=>({l:esc(label(n)),fn:()=>openNote(n.id)}))}])});
@@ -753,7 +778,7 @@ function mkWin(id,kind,html,cls){const el=document.createElement("div");el.class
   const mv=ev=>{if(ev.pointerId!==pid)return;
    if(!on){if(Math.hypot(ev.clientX-sx,ev.clientY-sy)<(touch?6:3))return;on=true;el._drag=true;if(wins[id]&&wins[id].grp){ungroup(id);ox=el.offsetLeft;oy=el.offsetTop}el.classList.add("dragging")}
    const c=clamp(ox+ev.clientX-sx,oy+ev.clientY-sy);dx=c[0]-ox;dy=c[1]-oy;tr.push([ev.timeStamp,ev.clientX,ev.clientY]);while(tr.length>2&&(tr.length>8||ev.timeStamp-tr[0][0]>110))tr.shift();if(!raf)raf=requestAnimationFrame(paint);
-   if(kind==="note"){const ddx=ev.clientX-lx;if(Math.abs(ddx)>16){const d=Math.sign(ddx),now=performance.now();if(ld&&d!==ld){sw=sw.filter(t=>t>now-900);sw.push(now);if(sw.length>=4){end(ev,true);Object.keys(wins).forEach(k=>k!==id&&wins[k].kind==="note"&&closeWin(k));return}}ld=d;lx=ev.clientX}}};
+   {const ddx=ev.clientX-lx;if(Math.abs(ddx)>16){const d=Math.sign(ddx),now=performance.now();if(ld&&d!==ld){sw=sw.filter(t=>t>now-900);sw.push(now);if(sw.length>=4){end(ev,true);Object.keys(wins).forEach(k=>k!==id&&closeWin(k));return}}ld=d;lx=ev.clientX}}};
   const end=(ev,stop)=>{tb.removeEventListener("pointermove",mv);tb.removeEventListener("pointerup",up);tb.removeEventListener("pointercancel",up);try{tb.releasePointerCapture(pid)}catch(_){}
    if(raf){cancelAnimationFrame(raf);raf=0}
    if(!on){if(touch&&!stop&&ev.type==="pointerup"){const n=Date.now();if(n-(el._tap||0)<330){el._tap=0;el._dt=n;toggleFull(el)}else el._tap=n}return}
@@ -768,14 +793,21 @@ function mkWin(id,kind,html,cls){const el=document.createElement("div");el.class
   tb.addEventListener("pointermove",mv);tb.addEventListener("pointerup",up);tb.addEventListener("pointercancel",up)});
  tb.addEventListener("dblclick",e=>{if(Date.now()-(el._dt||0)<700)return;if(!e.target.closest("input,b,button,.fs,.mbtn,.ibtn,#mtitle"))toggleFull(el)});
  /* custom resize grip: works with a finger as well as a mouse */
- const rz=el.querySelector(".rz");
+ /* 2.4: resize from every edge and corner (the bottom-right grip is the original .rz) */
+ ["n","s","e","w","nw","ne","sw"].forEach(d=>{const h=document.createElement("i");h.className="rz rh rh-"+d;h.dataset.d=d;el.append(h)});
+ el.querySelectorAll(".rz").forEach(rz=>{const dir=rz.dataset.d||"se";
  rz.addEventListener("pointerdown",e=>{if(e.button>0||isFS(el))return;e.preventDefault();e.stopPropagation();focusWin(id);if(wins[id]&&wins[id].grp)ungroup(id);
-  const pid=e.pointerId,sx=e.clientX,sy=e.clientY,w0=el.offsetWidth,h0=el.offsetHeight,L=el.offsetLeft,T=el.offsetTop,cs=getComputedStyle(el),mw=parseFloat(cs.minWidth)||340,mh=parseFloat(cs.minHeight)||240;let nw=w0,nh=h0,raf=0;
+  const pid=e.pointerId,sx=e.clientX,sy=e.clientY,w0=el.offsetWidth,h0=el.offsetHeight,L=el.offsetLeft,T=el.offsetTop,cs=getComputedStyle(el),mw=parseFloat(cs.minWidth)||340,mh=parseFloat(cs.minHeight)||240;let nw=w0,nh=h0,nl=L,nt=T,raf=0;
   try{rz.setPointerCapture(pid)}catch(_){}el.classList.add("dragging");
-  const paint=()=>{raf=0;el.style.width=nw+"px";el.style.height=nh+"px"};
-  const mv=ev=>{if(ev.pointerId!==pid)return;nw=Math.max(mw,Math.min(w0+ev.clientX-sx,Math.max(mw,innerWidth-L)));nh=Math.max(mh,Math.min(h0+ev.clientY-sy,Math.max(mh,innerHeight-T-8)));if(!raf)raf=requestAnimationFrame(paint)};
+  const paint=()=>{raf=0;el.style.width=nw+"px";el.style.height=nh+"px";el.style.left=nl+"px";el.style.top=nt+"px"};
+  const mv=ev=>{if(ev.pointerId!==pid)return;const dx=ev.clientX-sx,dy=ev.clientY-sy;
+   if(dir.includes("e"))nw=Math.max(mw,Math.min(w0+dx,Math.max(mw,innerWidth-L)));
+   if(dir.includes("s"))nh=Math.max(mh,Math.min(h0+dy,Math.max(mh,innerHeight-T-8)));
+   if(dir.includes("w")){nw=Math.max(mw,Math.min(w0-dx,Math.max(mw,L+w0)));nl=L+w0-nw}
+   if(dir.includes("n")){nh=Math.max(mh,Math.min(h0-dy,Math.max(mh,T+h0-28)));nt=T+h0-nh}
+   if(!raf)raf=requestAnimationFrame(paint)};
   const up=ev=>{if(ev.pointerId!==pid)return;rz.removeEventListener("pointermove",mv);rz.removeEventListener("pointerup",up);rz.removeEventListener("pointercancel",up);try{rz.releasePointerCapture(pid)}catch(_){}if(raf)cancelAnimationFrame(raf);paint();el.classList.remove("dragging");stage&&layoutStage()};
-  rz.addEventListener("pointermove",mv);rz.addEventListener("pointerup",up);rz.addEventListener("pointercancel",up)});
+  rz.addEventListener("pointermove",mv);rz.addEventListener("pointerup",up);rz.addEventListener("pointercancel",up)})});
  focusWin(id);renderDock();return w}
 function dockItem(id){return document.querySelector(`#dock [data-nid="${id}"],#dock [data-fid="${String(id).slice(1)}"],#dock [data-wall="${id}"],#dock [data-tm="${id}"],#dock [data-files="${id}"],#dock [data-mark="${id}"],#dock [data-web="${id}"],#dock [data-cal="${id}"]`)}
 function revive(w,id,rect){const was=w.min;w.min=false;w.el.style.display="";if(was)genie(w.el,rect||$("#dock").getBoundingClientRect(),false);focusWin(id);renderDock()}
@@ -1191,7 +1223,7 @@ const bin2=full=>`<svg class="bin" viewBox="0 0 44 52" fill="none"><defs><linear
 function syncBarOld(){const mb=$("#mb"),w=active&&wins[active],f=w&&!w.min&&w.el.classList.contains("full")?w.el:null;if(f){const tb=f.querySelector(".tb");if(mb.parentNode!==tb){tb.append(mb);mb.classList.add("inwin")}}else if(mb.classList.contains("inwin")){$("#desk").prepend(mb);mb.classList.remove("inwin")}}
 $("#fan").addEventListener("click",e=>{const c=e.target.closest("[data-t]");if(!c)return;const n=note(c.dataset.t);showCtx(e.clientX,e.clientY-90,[{l:"Put back",fn:()=>{n.trashed=false;commit()}},{l:"Delete permanently",fn:()=>{S.notes=S.notes.filter(x=>x!==n);commit()}}])});
 document.addEventListener("pointerdown",e=>{if(!e.target.closest("#fan,#dtrash,.menu"))$("#fan").classList.remove("show")});
-$("#mtitle").onclick=()=>{const r=$("#mtitle").getBoundingClientRect();showCtx(r.left,r.bottom+2,[{l:"About DockNotes<span style=\"margin-left:26px;opacity:.55\">Version 2.3</span>",dis:1},{sep:1},{l:"Hide all other notes",dis:!active,fn:()=>Object.keys(wins).forEach(k=>k!==active&&hideWin(k))},{l:"Go to the DockNotes finder",fn:()=>Object.keys(wins).forEach(hideWin)}])};
+$("#mtitle").onclick=()=>{const r=$("#mtitle").getBoundingClientRect();showCtx(r.left,r.bottom+2,[{l:"About DockNotes<span style=\"margin-left:26px;opacity:.55\">Version 2.5</span>",dis:1},{sep:1},{l:"Hide all other notes",dis:!active,fn:()=>Object.keys(wins).forEach(k=>k!==active&&hideWin(k))},{l:"Go to the DockNotes finder",fn:()=>Object.keys(wins).forEach(hideWin)}])};
 const wallIc='<svg class="wi" viewBox="0 0 54 54"><defs><linearGradient id="wig" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b6cff"/><stop offset=".6" stop-color="#ff7aa8"/><stop offset="1" stop-color="#ffc27a"/></linearGradient><clipPath id="wic"><rect width="54" height="54" rx="12"/></clipPath></defs><g clip-path="url(#wic)"><rect width="54" height="54" fill="url(#wig)"/><circle cx="38" cy="20" r="6" fill="#fff3c4"/><path d="M0 40L14 26 24 36 34 24 54 42V54H0Z" fill="#3c2a73"/><path d="M0 46L16 36 30 46 42 38 54 46V54H0Z" fill="#241647"/></g></svg>';
 const bin3=full=>`<svg class="bin sq" viewBox="0 0 54 54"><defs><linearGradient id="bsq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7f8897"/><stop offset="1" stop-color="#454b57"/></linearGradient></defs><rect width="54" height="54" rx="12" fill="url(#bsq)"/>${full?'<rect x="21" y="8.5" width="11" height="10" rx="1.6" fill="#ffd60a" transform="rotate(-9 27 14)"/><rect x="25" y="10" width="10" height="9" rx="1.6" fill="#fff" transform="rotate(8 30 15)"/>':""}<path d="M15.5 18.5h23" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/><path d="M22.5 18v-2a1.8 1.8 0 0 1 1.8-1.8h5.4a1.8 1.8 0 0 1 1.8 1.8v2" stroke="#fff" stroke-width="2" fill="none"/><path d="M18.5 21.5h17l-1.3 18.4a3.2 3.2 0 0 1-3.2 3h-8a3.2 3.2 0 0 1-3.2-3z" fill="#fff" fill-opacity=".93"/><path d="M24 25.5v13M30 25.5v13" stroke="#6c7482" stroke-width="1.8" stroke-linecap="round"/></svg>`;
 let multi=false;
