@@ -666,6 +666,30 @@ body.pd iframe,.win.mc iframe,.win.st iframe,.win.dragging iframe,.win.min ifram
 .menu,.mi .subm,.mi .menu{color:var(--text);text-shadow:none}
 .mi .menu,.lgr .mi .menu{background:linear-gradient(135deg,rgba(255,255,255,.14),rgba(255,255,255,0) 45%),color-mix(in srgb,var(--win) 94%,transparent)}
 .mi.dis{opacity:.5}
+/* ===== 4: images ===== */
+.ni.imgi{position:relative;overflow:hidden;background:#d9dce3!important;box-shadow:0 0 0 1px rgba(0,0,0,.14)}
+.ni.imgi:before,.ni.imgi:after{display:none!important}
+.ni.imgi img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.imb{flex:1;min-height:0;overflow:auto;display:flex;background:color-mix(in srgb,var(--text) 6%,var(--win));cursor:zoom-in}
+.imb img{margin:auto;max-width:100%;max-height:100%;object-fit:contain;display:block;user-select:none;-webkit-user-drag:none}
+.imb.act{cursor:zoom-out}.imb.act img{max-width:none;max-height:none}
+.imgsw .igtop{display:flex;align-items:center;gap:10px;padding:8px 14px 6px;flex:none}
+.imgsw .igq{flex:1;min-width:0;height:28px;border-radius:8px;border:1px solid var(--line);background:color-mix(in srgb,var(--text) 5%,transparent);color:var(--text);font:inherit;padding:0 10px;outline:0}
+.imgsw .igq:focus{border-color:var(--acc)}
+.imgsw .igcn{color:var(--muted);font-size:12px;white-space:nowrap}
+.imgsw .igr{flex:1;min-height:0;overflow:auto;padding:12px 14px 18px;display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:12px;align-content:start}
+.igc{display:flex;flex-direction:column;align-items:center;gap:6px;padding:6px;border-radius:10px;cursor:default;min-width:0}
+.igc .igt{width:100%;aspect-ratio:1;border-radius:8px;overflow:hidden;background:color-mix(in srgb,var(--text) 8%,transparent);box-shadow:0 0 0 1px var(--line),0 3px 10px rgba(0,0,0,.15)}
+.igc .igt img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.igc span{font-size:12px;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;padding:1px 7px;border-radius:5px}
+.igc.sel{background:color-mix(in srgb,var(--acc) 16%,transparent)}.igc.sel span{background:var(--acc);color:#fff}
+.igm{grid-column:1/-1;text-align:center;color:var(--muted);padding:60px 10px;display:flex;flex-direction:column;gap:6px}.igm b{color:var(--text);font-size:15px}
+#ql{position:fixed;inset:0;z-index:8000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:rgba(0,0,0,.5);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);opacity:0;pointer-events:none;transition:opacity .16s}
+#ql.show{opacity:1;pointer-events:auto}
+#ql img{max-width:86vw;max-height:76vh;border-radius:10px;box-shadow:0 24px 80px rgba(0,0,0,.55);transform:scale(.94);transition:transform .2s cubic-bezier(.2,.9,.3,1)}
+#ql.show img{transform:none}
+#ql b{color:#fff;font-weight:600;text-shadow:0 1px 4px rgba(0,0,0,.5)}#ql small{color:rgba(255,255,255,.7)}
+#mb.sp #date{display:none}
 </style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="lgf" color-interpolation-filters="sRGB"><feImage href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22100%22%20height%3D%22100%22%20viewBox%3D%220%200%20100%20100%22%20preserveAspectRatio%3D%22none%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22x%22%20x1%3D%220%22%20x2%3D%221%22%20y1%3D%220%22%20y2%3D%220%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23f00%22%2F%3E%3Cstop%20offset%3D%22.14%22%20stop-color%3D%22%23800000%22%2F%3E%3Cstop%20offset%3D%22.86%22%20stop-color%3D%22%23800000%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23000%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22y%22%20x1%3D%220%22%20x2%3D%220%22%20y1%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%230f0%22%2F%3E%3Cstop%20offset%3D%22.14%22%20stop-color%3D%22%23008000%22%2F%3E%3Cstop%20offset%3D%22.86%22%20stop-color%3D%22%23008000%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23000%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22url%28%23x%29%22%2F%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22url%28%23y%29%22%20style%3D%22mix-blend-mode%3Ascreen%22%2F%3E%3C%2Fsvg%3E" preserveAspectRatio="none" result="m"/><feDisplacementMap in="SourceGraphic" in2="m" scale="22" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
@@ -738,12 +762,12 @@ function tmBar(){const on=!!(active&&wins[active]&&wins[active].kind==="time");$
   else{b.dataset.m=k;b.classList.remove("hid");b.textContent=k==="file"?"File":k==="edit"?"Edit":k==="go"?"Go":b.textContent}});
  const bs=$("#bSearch"),ba=$("#bAdd");const brw=!on&&active&&wins[active]&&BR(wins[active].kind);if(bs)bs.title=on?"Search alarms and timers":brw?"Search in this location":"Search notes";if(ba)ba.title=on?"Create alarm or timer":brw?"Create here":"Create";
  if(on)$("#mtitle").textContent="Time"}
-function title(){const n=active&&wins[active]&&wins[active].kind==="note"?note(active):null;$("#mtitle").textContent=n?label(n):(active&&wins[active]&&BR(wins[active].kind)?"Files":active&&wins[active]&&wins[active].kind==="markhome"?"Mark":active&&wins[active]&&wins[active].kind==="web"?"Browser":active&&wins[active]&&wins[active].kind==="cal"?"Calendar":"Finder");$("#mb").classList.toggle("onnote",!!n);const vb=document.querySelector('.mbtn[data-om="view"]')||document.querySelector('.mbtn[data-m="view"]');if(!(active&&wins[active]&&wins[active].kind==="time"))vb.textContent=n?"View":"Windows";tmBar()}
+function title(){const n=active&&wins[active]&&wins[active].kind==="note"?note(active):null;$("#mtitle").textContent=n?label(n):(active&&wins[active]&&BR(wins[active].kind)?"Files":active&&wins[active]&&wins[active].kind==="markhome"?"Mark":active&&wins[active]&&wins[active].kind==="web"?"Browser":active&&wins[active]&&wins[active].kind==="cal"?"Calendar":active&&wins[active]&&wins[active].kind==="imgs"?"Images":"Finder");$("#mb").classList.toggle("onnote",!!n);const vb=document.querySelector('.mbtn[data-om="view"]')||document.querySelector('.mbtn[data-m="view"]');if(!(active&&wins[active]&&wins[active].kind==="time"))vb.textContent=n?"View":"Windows";tmBar()}
 
 /* icons */
 /* each note color has its own icon design: [design, number of <i> parts] */
 const KINDS={"#8e8e93":["sticky",3],"#ffcc00":["sticky",3],"#ff9f0a":["sticky",3],"#ff375f":["sticky",3],"#bf5af2":["sticky",3],"#0a84ff":["sticky",3],"#30d158":["sticky",3]};
-const noteIc=n=>{if(n.pdf)return pdfIc(n);const k=KINDS[n.color]||KINDS["#8e8e93"];return `<div class="ni k-${k[0]}" style="--nc:${n.color}">${"<i></i>".repeat(k[1])}</div>`};
+const noteIc=n=>{if(n.pdf)return pdfIc(n);if(n.img)return imgIc(n);const k=KINDS[n.color]||KINDS["#8e8e93"];return `<div class="ni k-${k[0]}" style="--nc:${n.color}">${"<i></i>".repeat(k[1])}</div>`};
 /* folder icons (glyphs drawn on the folder) */
 const FICONS={star:["Star","M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"],
 heart:["Heart","M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"],
@@ -845,9 +869,9 @@ $("#desk").addEventListener("pointerdown",e=>{if(e.button!==0||e.target.closest(
  const up=()=>{removeEventListener("pointermove",mv);removeEventListener("pointerup",up);if(on){b.remove();bandEnd=Date.now()}};addEventListener("pointermove",mv);addEventListener("pointerup",up)});
 
 /* dock */
-function pvHTML(n){if(n.pdf)return `<div class="dp mkp"><div class="pt"><div class="ptb"><u></u><u></u><u></u><b>${esc(label(n))}</b></div>${pdfIc(n)}</div></div>`;return `<div class="dp" style="--nc:${n.color}"><div class="pt"><div class="ptb"><u></u><u></u><u></u><b>${esc(label(n))}</b></div><div class="ed">${n.html}</div></div></div>`}
+function pvHTML(n){if(n.img)return `<div class="dp mkp"><div class="pt">${imgIc(n)}</div></div>`;if(n.pdf)return `<div class="dp mkp"><div class="pt"><div class="ptb"><u></u><u></u><u></u><b>${esc(label(n))}</b></div>${pdfIc(n)}</div></div>`;return `<div class="dp" style="--nc:${n.color}"><div class="pt"><div class="ptb"><u></u><u></u><u></u><b>${esc(label(n))}</b></div><div class="ed">${n.html}</div></div></div>`}
 function renderDock(){const d=$("#dock");const all=S.notes.filter(n=>!n.trashed&&(n.docked||wins[n.id])),dn=all.filter(n=>n.docked),pv=all.filter(n=>!n.docked&&wins[n.id].min),fd=S.folders.filter(f=>f.docked),ww=wins.wall,ti=S.timeDocked,fl=S.filesDocked||!!wins.files,wb=!!S.webDocked,wp=!!wins.web&&wins.web.min&&!wb;const t=S.notes.some(n=>n.trashed);const tp=timeActive();lastSig=tp?tp.sig:"";
- d.innerHTML=(S.markDocked!==false?`<div class="di ${wins.markhome?"run":""}" data-mark="markhome" data-label="Mark"><div class="dii">${markIcon(50)}</div></div>`:"")+(fl?`<div class="di ${wins.files?"run":""}" data-files="files" data-label="Files"><div class="dii">${filesIcon(50)}</div></div>`:"")+dn.map(n=>`<div class="di ${wins[n.id]?"run":""}" data-nid="${n.id}" data-label="${esc(label(n))}"><div class="dii">${noteIc(n)}</div></div>`).join("")+fd.map(f=>`<div class="di ${wins["f"+f.id]?"run":""}" data-fid="${f.id}" data-label="${esc(f.name)}"><div class="dii">${dockFolder(f)}</div></div>`).join("")
+ d.innerHTML=(S.markDocked!==false?`<div class="di ${wins.markhome?"run":""}" data-mark="markhome" data-label="Mark"><div class="dii">${markIcon(50)}</div></div>`:"")+(fl?`<div class="di ${wins.files?"run":""}" data-files="files" data-label="Files"><div class="dii">${filesIcon(50)}</div></div>`:"")+`<div class="di ${wins.imgs?"run":""}" data-imgs="imgs" data-label="Images"><div class="dii">${imagesIcon(50)}</div></div>`+dn.map(n=>`<div class="di ${wins[n.id]?"run":""}" data-nid="${n.id}" data-label="${esc(label(n))}"><div class="dii">${noteIc(n)}</div></div>`).join("")+fd.map(f=>`<div class="di ${wins["f"+f.id]?"run":""}" data-fid="${f.id}" data-label="${esc(f.name)}"><div class="dii">${dockFolder(f)}</div></div>`).join("")
  +((S.calDocked!==false||!!wins.cal)?`<div class="di ${wins.cal?"run":""}" data-cal="cal" data-label="Calendar"><div class="dii">${calIcon(50)}</div></div>`:"")
  +(ti?`<div class="di ${wins.time?"run":""}" data-tm="time" data-label="Time"><div class="dii">${timeIcon(50)}</div></div>`:"")
  +(wb?`<div class="di ${wins.web?"run":""}" data-web="web" data-label="Browser"><div class="dii">${webIcon(50)}</div></div>`:"")
@@ -858,7 +882,7 @@ function renderDock(){const d=$("#dock");const all=S.notes.filter(n=>!n.trashed&
  +(wp?webPv():"")
   +(tp?`<div class="di pv ${wins.time?"run":""}" data-tm="time" data-label="Time"><div class="dii"><div class="tp ${tp.ring?"ring":""}"><span class="tpa">${esc(tp.sub)}</span><b class="tpb" style="font-size:${tpFS(tp.big)}">${esc(tp.big)}</b>${tp.n>1?`<i>${tp.n}</i>`:""}</div></div></div>`:"")
  +'<div class="dsep"></div>'+`<div class="di ${wins.trash?"run":""}" id="dtrash" data-zone="trash" data-label="Trash"><div class="dii">${bin3(t)}</div></div>`;dpSync()}
-$("#dock").addEventListener("click",e=>{if(Date.now()-dragEnd<250)return;const di=e.target.closest(".di");if(!di)return;di.dataset.mark?openMarkHome(di.getBoundingClientRect()):di.dataset.files?openFiles(di.getBoundingClientRect()):di.dataset.cal?openCal(di.getBoundingClientRect()):di.dataset.nid?openNote(di.dataset.nid,false,di.getBoundingClientRect()):di.dataset.tm?openTime(di.getBoundingClientRect()):di.dataset.fid?dpToggle(di.dataset.fid):di.dataset.wall?openWallpapers(di.getBoundingClientRect()):di.dataset.web?openWeb(di.getBoundingClientRect()):di.dataset.desks?toggleMulti():(e.detail>1?(closeFan(),openTrash()):(fanShown()?closeFan():openFan(true)))});
+$("#dock").addEventListener("click",e=>{if(Date.now()-dragEnd<250)return;const di=e.target.closest(".di");if(!di)return;di.dataset.mark?openMarkHome(di.getBoundingClientRect()):di.dataset.files?openFiles(di.getBoundingClientRect()):di.dataset.imgs?openImages(di.getBoundingClientRect()):di.dataset.cal?openCal(di.getBoundingClientRect()):di.dataset.nid?openNote(di.dataset.nid,false,di.getBoundingClientRect()):di.dataset.tm?openTime(di.getBoundingClientRect()):di.dataset.fid?dpToggle(di.dataset.fid):di.dataset.wall?openWallpapers(di.getBoundingClientRect()):di.dataset.web?openWeb(di.getBoundingClientRect()):di.dataset.desks?toggleMulti():(e.detail>1?(closeFan(),openTrash()):(fanShown()?closeFan():openFan(true)))});
 $("#dock").addEventListener("mousemove",e=>document.querySelectorAll(".di .dii").forEach(i=>{const r=i.parentNode.getBoundingClientRect(),d=Math.abs(e.clientX-(r.left+r.width/2));i.style.transform=`scale(${1+.45*Math.max(0,1-d/110)})`}));
 $("#dock").addEventListener("mouseleave",()=>document.querySelectorAll(".di .dii").forEach(i=>i.style.transform=""));
 $("#dock").addEventListener("contextmenu",e=>{const di=e.target.closest(".di");e.preventDefault();e.stopPropagation();if(!di)return;
@@ -869,7 +893,8 @@ $("#dock").addEventListener("contextmenu",e=>{const di=e.target.closest(".di");e
  else if(di.dataset.files)showCtx(e.clientX,e.clientY,[{l:"Open",fn:()=>openFiles()},{l:S.filesDocked?"Remove from Dock":"Put in Dock",fn:()=>{S.filesDocked=!S.filesDocked;commit()}},...(wins.files?[{l:"Close",fn:()=>closeWin("files")}]:[])])
  else if(di.dataset.tm){const pvw=di.classList.contains("pv");showCtx(e.clientX,e.clientY,[{l:"Open",fn:()=>openTime()},...(pvw?(S.timeDocked?[]:[{l:"Put in Dock",fn:()=>{S.timeDocked=true;commit()}}]):[{l:"Remove from Dock",fn:()=>{S.timeDocked=false;commit()}}]),...(wins.time?[{l:"Close",fn:()=>closeWin("time")}]:[])])}
  else if(di.dataset.wall)showCtx(e.clientX,e.clientY,[{l:"Open",fn:()=>openWallpapers(di.getBoundingClientRect())},{l:"Close",fn:()=>closeWin("wall")}])
-  else if(di.dataset.desks)showCtx(e.clientX,e.clientY,[{l:"Open Notexposé",fn:toggleMulti},{l:"New Desk",dis:S.desks.length>=MAXD,fn:newDesk}])
+  else if(di.dataset.imgs)showCtx(e.clientX,e.clientY,[{l:"Open",fn:()=>openImages(di.getBoundingClientRect())},{l:"Add Images…",fn:()=>pickImgFiles(fs=>addImages(fs,null,false))},...(wins.imgs?[{sep:1},{l:"Close",fn:()=>closeWin("imgs")}]:[])])
+ else if(di.dataset.desks)showCtx(e.clientX,e.clientY,[{l:"Open Notexposé",fn:toggleMulti},{l:"New Desk",dis:S.desks.length>=MAXD,fn:newDesk}])
   else if(di.dataset.web)showCtx(e.clientX,e.clientY,[{l:"Open",fn:()=>openWeb(di.getBoundingClientRect())},{l:S.webDocked?"Remove from Dock":"Put in Dock",fn:()=>{S.webDocked=!S.webDocked;commit()}},...(wins.web?[{l:"Close",fn:()=>closeWin("web")}]:[])])
  else showCtx(e.clientX,e.clientY,[{l:"Open Trash",fn:openTrash},{l:"Empty Trash",dis:!S.notes.some(n=>n.trashed),fn:emptyTrash}])});
 /* Dock folder previews: contents on the icon, and a pop-up grid on click or tap */
@@ -924,8 +949,8 @@ function menuItems(k){const tw=wins.time;
  if(k==="tdate"){const d=new Date(),f=o=>d.toLocaleDateString("en-US",o);return[{l:f({weekday:"long",month:"long",day:"numeric",year:"numeric"}),dis:1},{l:"Week "+(()=>{const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())),n=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-n);return Math.ceil(((t-Date.UTC(t.getUTCFullYear(),0,1))/864e5+1)/7)})()+" of the year",dis:1},{sep:1},{l:"Copy date",fn:()=>copyTxt(f({weekday:"long",month:"long",day:"numeric",year:"numeric"}))},{l:"Copy date (ISO)",fn:()=>copyTxt(d.toISOString().slice(0,10))}]}
  if(k==="ttime"){const d=new Date(),ts=d.toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit",second:"2-digit",hour12:!S.h24});return[{l:ts,dis:1},{sep:1},{l:"24-hour clock",ck:!!S.h24,fn:()=>{S.h24=!S.h24;tick();commit()}},{l:"Copy time",fn:()=>copyTxt(ts)},{sep:1},{l:"New alarm…",fn:()=>tw&&tw.create("alarm")},{l:"New timer…",fn:()=>tw&&tw.create("timer")},{l:S.time.sw.start?"Stop stopwatch":"Start stopwatch",fn:()=>tw&&tw.create("sw")}]}
  const n=curNote(),w=n&&wins[n.id];
- if(k==="file")return[{l:"Create new note",k:"Alt+N",fn:newHere},{l:"Create new folder",fn:()=>inBr()?wins[active].newFolder():newFolder()},{l:"Delete note",dis:!n,fn:()=>trash(n)},{sep:1},{l:"Export note",dis:!n,sub:n&&n.pdf?[{l:"As marked-up PDF",fn:()=>exportNote(n)}]:[{l:"As text (.txt)",fn:()=>exportNote(n,"txt")},{l:"As HTML (.html)",fn:()=>exportNote(n,"html")}]},{l:"Import note…",fn:()=>$("#imp").click()},{sep:1},{l:"Exit",k:"Alt+W",dis:!active,fn:()=>closeWin(active)}];
- if(k==="edit")return[{l:"Change note color",dis:!n,sub:COLORS.map(c=>({l:`<i class="dot" style="background:${c[1]}"></i>${c[0]}`,ck:n&&n.color===c[1],fn:()=>{n.color=c[1];commit()}}))},{l:"Tags…",dis:!n,fn:()=>openTags(n)},{l:"Rename note",k:"F2",dis:!n,fn:()=>w.rename()},{l:"Search in note",k:"Ctrl+F",dis:!n,fn:()=>w.find()},{sep:1},{l:"Add Link…",k:"Ctrl+Shift+K",dis:!n||!!n.pdf||!(w&&w.link),fn:()=>w.link()},{l:"Checklist",dis:!n||!!n.pdf||!(w&&w.checklist),ck:!!(w&&w.isChecklist&&w.isChecklist()),fn:()=>w.checklist()},{l:"Text width",dis:!n||!!n.pdf,sub:[{l:"Full width",ck:!!n&&!n.narrow,fn:()=>{n.narrow=false;commit()}},{l:"Centered column",ck:!!n&&!!n.narrow,fn:()=>{n.narrow=true;commit()}},{sep:1},{l:"Column width",dis:1,hd:1},...[["Narrow",560],["Medium",720],["Wide",900],["Extra wide",1080]].map(x=>({l:x[0]+`<span style="margin-left:18px;opacity:.55">${x[1]} px</span>`,ck:!!n&&!!n.narrow&&(S.colW||720)===x[1],fn:()=>{S.colW=x[1];n.narrow=true;commit()}})),{sep:1},{l:"Narrower",dis:(S.colW||720)<=400,fn:()=>{S.colW=Math.max(400,(S.colW||720)-60);n.narrow=true;commit()}},{l:"Wider",dis:(S.colW||720)>=1400,fn:()=>{S.colW=Math.min(1400,(S.colW||720)+60);n.narrow=true;commit()}}]},{sep:1},{l:n&&n.docked?"Remove note from the Dock":"Put note in the Dock",dis:!n,fn:()=>{putItem(n,0,n.docked?"root":"dock");commit()}},{l:n&&n.desk?"Remove note from the Desktop":"Put note on the Desktop",dis:!n,fn:()=>{putItem(n,0,n.desk?"root":"desk");commit()}},{l:"Show in Files",dis:!n,fn:()=>showInFiles(n,0)}];
+ if(k==="file")return[{l:"Create new note",k:"Alt+N",fn:newHere},{l:"Create new folder",fn:()=>inBr()?wins[active].newFolder():newFolder()},{l:"Delete note",dis:!n,fn:()=>trash(n)},{sep:1},{l:"Export note",dis:!n,sub:n&&n.img?[{l:"Download image",fn:()=>exportNote(n)}]:n&&n.pdf?[{l:"As marked-up PDF",fn:()=>exportNote(n)}]:[{l:"As text (.txt)",fn:()=>exportNote(n,"txt")},{l:"As HTML (.html)",fn:()=>exportNote(n,"html")}]},{l:"Import note…",fn:()=>$("#imp").click()},{l:"Add images…",fn:()=>pickImgFiles(fs=>addImages(fs,null,false))},{sep:1},{l:"Exit",k:"Alt+W",dis:!active,fn:()=>closeWin(active)}];
+ if(k==="edit")return[{l:"Change note color",dis:!n,sub:COLORS.map(c=>({l:`<i class="dot" style="background:${c[1]}"></i>${c[0]}`,ck:n&&n.color===c[1],fn:()=>{n.color=c[1];commit()}}))},{l:"Tags…",dis:!n,fn:()=>openTags(n)},{l:"Rename note",k:"F2",dis:!n,fn:()=>w.rename()},{l:"Search in note",k:"Ctrl+F",dis:!n,fn:()=>w.find()},{sep:1},{l:"Add Link…",k:"Ctrl+Shift+K",dis:!n||!!(n.pdf||n.img)||!(w&&w.link),fn:()=>w.link()},{l:"Checklist",dis:!n||!!(n.pdf||n.img)||!(w&&w.checklist),ck:!!(w&&w.isChecklist&&w.isChecklist()),fn:()=>w.checklist()},{l:"Text width",dis:!n||!!(n.pdf||n.img),sub:[{l:"Full width",ck:!!n&&!n.narrow,fn:()=>{n.narrow=false;commit()}},{l:"Centered column",ck:!!n&&!!n.narrow,fn:()=>{n.narrow=true;commit()}},{sep:1},{l:"Column width",dis:1,hd:1},...[["Narrow",560],["Medium",720],["Wide",900],["Extra wide",1080]].map(x=>({l:x[0]+`<span style="margin-left:18px;opacity:.55">${x[1]} px</span>`,ck:!!n&&!!n.narrow&&(S.colW||720)===x[1],fn:()=>{S.colW=x[1];n.narrow=true;commit()}})),{sep:1},{l:"Narrower",dis:(S.colW||720)<=400,fn:()=>{S.colW=Math.max(400,(S.colW||720)-60);n.narrow=true;commit()}},{l:"Wider",dis:(S.colW||720)>=1400,fn:()=>{S.colW=Math.min(1400,(S.colW||720)+60);n.narrow=true;commit()}}]},{sep:1},{l:n&&n.docked?"Remove note from the Dock":"Put note in the Dock",dis:!n,fn:()=>{putItem(n,0,n.docked?"root":"dock");commit()}},{l:n&&n.desk?"Remove note from the Desktop":"Put note on the Desktop",dis:!n,fn:()=>{putItem(n,0,n.desk?"root":"desk");commit()}},{l:"Show in Files",dis:!n,fn:()=>showInFiles(n,0)}];
  if(k==="go"){const l=S.notes.filter(n=>!n.trashed).sort((a,b)=>label(a).localeCompare(label(b)));
   const bw=inBr()?wins[active]:null,apps=[...(bw?[{l:"Back",k:"Alt+\u2190",dis:!bw.canBack(),fn:()=>bw.back()},{l:"Forward",k:"Alt+\u2192",dis:!bw.canFwd(),fn:()=>bw.fwd()},{l:"Enclosing Folder",k:"Alt+\u2191",dis:!bw.canUp(),fn:()=>bw.up()},{sep:1}]:[]),{l:"Apps",dis:1,hd:1},{l:`<span class="ai">${filesIcon(18)}</span>Files`,k:"Alt+F",ck:!!wins.files,fn:()=>openFiles()},{l:`<span class="ai">${markIcon(18)}</span>Mark`,ck:!!wins.markhome,fn:()=>openMarkHome()},{l:`<span class="ai">${calIcon(18)}</span>Calendar`,ck:!!wins.cal,fn:()=>openCal()},{l:`<span class="ai">${timeIcon(18)}</span>Time`,k:"Alt+T",ck:!!wins.time,fn:()=>openTime()},{l:`<span class="ai">${WALLI}</span>Wallpapers`,ck:!!wins.wall,fn:()=>openWallpapers()},{l:`<span class="ai">${webIcon(18)}</span>Browser`,k:"Alt+L",ck:!!wins.web,fn:()=>openWeb()},{sep:1},{l:"Notes and PDFs",dis:1,hd:1}];
   return apps.concat(l.length?l.map(n=>{const fo=n.folder&&folder(n.folder);return{l:`<i class="dot" style="background:${n.color}"></i><span style="max-width:260px;overflow:hidden;text-overflow:ellipsis">${esc(label(n))}</span>${fo?`<span style="margin-left:auto;padding-left:22px;opacity:.5;font-size:11px">${esc(fo.name)}</span>`:""}`,ck:!!wins[n.id],fn:()=>openNote(n.id)}}):[{l:"No notes yet",dis:1}])}
@@ -943,7 +968,7 @@ const ed=e.target.closest(".ed");if(ed)edMenu(e,ed);else{const bw=e.target.close
  if(it&&it.dataset.nid){const n=note(it.dataset.nid);return showCtx(e.clientX,e.clientY,[{l:"Open",fn:()=>openNote(n.id)},{l:"Put in Dock",fn:()=>{putItem(n,0,"dock");commit()}},{l:"Remove from Desktop",fn:()=>{putItem(n,0,"root");commit()}},{l:"Show in Files",fn:()=>showInFiles(n,0)},colorItem(n),{l:"Tags…",fn:()=>openTags(n)},{sep:1},{l:"Move to Trash",fn:()=>deleteNotes([n])}])}
  if(it&&it.dataset.fid){const f=folder(it.dataset.fid);return showCtx(e.clientX,e.clientY,[{l:"Open",fn:()=>openFolder(f.id)},{l:"Rename",fn:()=>renameEl(it,f)},...folderMenu(f),{l:"Show in Files",fn:()=>showInFiles(f,1)},{sep:1},{l:"Delete folder",fn:()=>trashItems([{f:1,o:f}])}])}
  const rec=sorted(S.notes.filter(n=>!n.trashed)).slice(0,6);
- showCtx(e.clientX,e.clientY,[{l:"Create note",fn:createAndOpen},{l:"Sort notes in the Finder",sub:[["name","By name"],["updated","By date modified"],["created","By date created"]].map(s=>({l:s[1],ck:S.sort===s[0],fn:()=>{S.sort=s[0];[...S.notes,...S.folders,S.tmPos,...Object.values(S.stackPos)].forEach(o=>{delete o.x;delete o.y});commit()}}))},{l:"Create new folder",fn:newFolder},{l:"Add Widget",sub:WAPPS.map(a=>({l:a[1],sub:["S","M","L"].map(s=>({l:WSN[s],fn:()=>addWidget(a[0],s,e)}))}))},{l:"Declutter",fn:declutter},{l:"Stack",sub:[{l:"Off",ck:!S.stacked,fn:()=>toggleStack("off")},{l:"By Color",ck:!!S.stacked&&S.stackBy!=="tag",fn:()=>toggleStack("color")},{l:"By Text Tag",ck:!!S.stacked&&S.stackBy==="tag",fn:()=>toggleStack("tag")}]},{sep:1},{l:"Open recent note",dis:!rec.length,sub:rec.map(n=>({l:esc(label(n)),fn:()=>openNote(n.id)}))}])});
+ showCtx(e.clientX,e.clientY,[{l:"Create note",fn:createAndOpen},{l:"Add images…",fn:()=>pickImgFiles(fs=>addImages(fs,n=>putItem(n,0,"desk"),false))},{l:"Sort notes in the Finder",sub:[["name","By name"],["updated","By date modified"],["created","By date created"]].map(s=>({l:s[1],ck:S.sort===s[0],fn:()=>{S.sort=s[0];[...S.notes,...S.folders,S.tmPos,...Object.values(S.stackPos)].forEach(o=>{delete o.x;delete o.y});commit()}}))},{l:"Create new folder",fn:newFolder},{l:"Add Widget",sub:WAPPS.map(a=>({l:a[1],sub:["S","M","L"].map(s=>({l:WSN[s],fn:()=>addWidget(a[0],s,e)}))}))},{l:"Declutter",fn:declutter},{l:"Stack",sub:[{l:"Off",ck:!S.stacked,fn:()=>toggleStack("off")},{l:"By Color",ck:!!S.stacked&&S.stackBy!=="tag",fn:()=>toggleStack("color")},{l:"By Text Tag",ck:!!S.stacked&&S.stackBy==="tag",fn:()=>toggleStack("tag")}]},{sep:1},{l:"Open recent note",dis:!rec.length,sub:rec.map(n=>({l:esc(label(n)),fn:()=>openNote(n.id)}))}])});
 function newFolder(){const f={id:uid(),name:"New Folder",created:Date.now(),parent:null,desk:true,dk:S.curDesk};S.folders.push(f);commit();const el=document.querySelector(`#fin [data-fid="${f.id}"]`);if(el)renameEl(el,f)}
 function renameEl(el,f){renameIt(el,f,true)}
 
@@ -997,9 +1022,9 @@ function mkWin(id,kind,html,cls){const el=document.createElement("div");el.class
   const up=ev=>{if(ev.pointerId!==pid)return;rz.removeEventListener("pointermove",mv);rz.removeEventListener("pointerup",up);rz.removeEventListener("pointercancel",up);try{rz.releasePointerCapture(pid)}catch(_){}if(raf)cancelAnimationFrame(raf);paint();el.classList.remove("dragging");stage&&layoutStage()};
   rz.addEventListener("pointermove",mv);rz.addEventListener("pointerup",up);rz.addEventListener("pointercancel",up)})});
  focusWin(id);renderDock();return w}
-function dockItem(id){return document.querySelector(`#dock [data-nid="${id}"],#dock [data-fid="${String(id).slice(1)}"],#dock [data-wall="${id}"],#dock [data-tm="${id}"],#dock [data-files="${id}"],#dock [data-mark="${id}"],#dock [data-web="${id}"],#dock [data-cal="${id}"]`)}
+function dockItem(id){return document.querySelector(`#dock [data-nid="${id}"],#dock [data-fid="${String(id).slice(1)}"],#dock [data-wall="${id}"],#dock [data-tm="${id}"],#dock [data-files="${id}"],#dock [data-mark="${id}"],#dock [data-imgs="${id}"],#dock [data-web="${id}"],#dock [data-cal="${id}"]`)}
 function revive(w,id,rect){const was=w.min;w.min=false;w.el.style.display="";if(was)genie(w.el,rect||$("#dock").getBoundingClientRect(),false);focusWin(id);renderDock()}
-function openNote(id,fresh,rect){const n=note(id);if(!n)return;if(n.pdf)return openMark(id,rect);if(wins[id]){return revive(wins[id],id,rect)}
+function openNote(id,fresh,rect){const n=note(id);if(!n)return;if(n.pdf)return openMark(id,rect);if(n.img)return openImage(id,rect);if(wins[id]){return revive(wins[id],id,rect)}
  const w=mkWin(id,"note",`<div class="tb"><div class="tl"><b></b><b></b><b></b></div><input class="ttl" spellcheck="false" readonly></div>
  <div class="tool"><div class="pill">
  <button data-menu="style" title="Text style"><span class="tx">Aa</span><svg class="sm" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
@@ -1137,6 +1162,55 @@ async function addPdf(file,where){const buf=await file.arrayBuffer();if(!new Tex
  if(where)where(n);commit();return n}
 function pickPdf(done){const i=document.createElement("input");i.type="file";i.accept="application/pdf,.pdf";i.multiple=true;i.onchange=()=>done([...i.files]);i.click()}
 async function addPdfs(files,where,open){const out=[];for(const f of files){const n=await addPdf(f,where);if(n)out.push(n)}if(open)out.forEach(n=>openNote(n.id));else if(out.length)toast(out.length>1?out.length+" PDFs added":"PDF added");return out}
+/* ===== 4: Images (JPEG and PNG) ===== */
+const isImgFile=f=>!!f&&(f.type==="image/jpeg"||f.type==="image/png"||/\.(jpe?g|png)$/i.test(f.name));
+const imgIc=n=>`<div class="ni imgi">${n.thumb?`<img src="${n.thumb}" alt="" draggable="false">`:""}</div>`;
+const imagesIcon=sz=>`<svg viewBox="0 0 54 54" style="width:${sz}px;height:${sz}px;filter:drop-shadow(0 3px 6px rgba(0,0,0,.3))"><defs><linearGradient id="imgg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5ec8ff"/><stop offset="1" stop-color="#1f6fe5"/></linearGradient></defs><rect width="54" height="54" rx="12" fill="url(#imgg)"/><circle cx="38" cy="17" r="5" fill="#ffe27a"/><path d="M5 42l14-16 9 10 6-6 15 16v2a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4z" fill="#fff" opacity=".95"/><path d="M19 26l9 10-14 11H5v-5z" fill="#cfe6ff"/></svg>`;
+const IMGU=new Map();
+async function imgUrl(id){if(IMGU.has(id))return IMGU.get(id);const r=await PDFDB.get(id);if(!r||!r.buf)return null;const u=URL.createObjectURL(new Blob([r.buf],{type:r.type||"image/png"}));IMGU.set(id,u);return u}
+function imgThumb(blob){return new Promise(ok=>{const u=URL.createObjectURL(blob),im=new Image();im.onload=()=>{let o={w:im.naturalWidth,h:im.naturalHeight};try{const k=Math.min(1,256/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement("canvas");c.width=Math.max(1,Math.round(im.naturalWidth*k));c.height=Math.max(1,Math.round(im.naturalHeight*k));const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);o.thumb=c.toDataURL("image/jpeg",.82)}catch(e){}URL.revokeObjectURL(u);ok(o)};im.onerror=()=>{URL.revokeObjectURL(u);ok(null)};im.src=u})}
+async function addImage(file,where){const buf=await file.arrayBuffer(),b=new Uint8Array(buf.slice(0,4)),png=b[0]===0x89&&b[1]===0x50,jpg=b[0]===0xff&&b[1]===0xd8;
+ if(!png&&!jpg)return toast("\u201c"+file.name+"\u201d isn\u2019t a JPEG or PNG image"),null;
+ const type=png?"image/png":"image/jpeg",m=await imgThumb(new Blob([buf],{type}));if(!m)return toast("Couldn\u2019t read \u201c"+file.name+"\u201d"),null;
+ const n=newNote({title:file.name.replace(/\.(jpe?g|png)$/i,""),color:"#8e8e93",img:true,mime:type,desk:false,thumb:m.thumb,iw:m.w,ih:m.h});
+ if(!await PDFDB.set(n.id,{buf,type}))toast("This browser couldn\u2019t store the image. It will be lost when you close the page.");
+ if(where)where(n);commit();return n}
+async function addImages(files,where,open){const out=[];for(const f of files){const n=await addImage(f,where);if(n)out.push(n)}if(open)out.forEach(n=>openNote(n.id));else if(out.length)toast(out.length>1?out.length+" images added":"Image added");return out}
+function pickImgFiles(done){const i=document.createElement("input");i.type="file";i.accept="image/jpeg,image/png,.jpg,.jpeg,.png";i.multiple=true;i.onchange=()=>done([...i.files]);i.click()}
+function openImage(id,rect){const n=note(id);if(!n)return;if(wins[id])return revive(wins[id],id,rect);
+ const w=mkWin(id,"note",`<div class="tb"><div class="tl"><b></b><b></b><b></b></div><input class="ttl" spellcheck="false" readonly></div><div class="imb"><div style="margin:auto;opacity:.6">Opening\u2026</div></div>`,"imv"),el=w.el,ti=el.querySelector(".ttl"),box=el.querySelector(".imb");
+ const ar=n.iw&&n.ih?n.iw/n.ih:1.4,mw=Math.min(980,innerWidth-24),mh=Math.min(700,innerHeight-130);let W=Math.min(mw,Math.max(420,n.iw||800)),H=W/ar+42;if(H>mh){H=mh;W=Math.max(360,(H-42)*ar)}
+ el.style.width=Math.round(Math.min(W,mw))+"px";el.style.height=Math.round(Math.max(260,H))+"px";el.style.left=Math.max(8,Math.min(el.offsetLeft,innerWidth-el.offsetWidth-8))+"px";el.style.top=Math.max(32,Math.min(el.offsetTop,innerHeight-el.offsetHeight-96))+"px";
+ w.refresh=()=>{const m=note(id);if(!m)return;el.style.setProperty("--nc",m.color);if(document.activeElement!==ti)ti.value=m.title};
+ ti.oninput=()=>{n.title=ti.value;n.updated=Date.now();save();renderFinder();renderDock();title()};ti.onkeydown=e=>{if(e.key==="Enter"||e.key==="Escape"){e.preventDefault();ti.blur()}};ti.onblur=()=>{ti.readOnly=true;w.refresh()};
+ w.rename=()=>{ti.readOnly=false;ti.focus();ti.select()};w.find=()=>{};w.export=()=>exportNote(n);w.flush=()=>{};w.refresh();
+ imgUrl(id).then(u=>{if(wins[id]!==w)return;if(!u){box.textContent="This image\u2019s data is no longer stored in this browser.";return}const im=new Image();im.alt="";im.draggable=false;im.src=u;box.textContent="";box.append(im)});
+ box.onclick=()=>box.classList.toggle("act");
+ if(rect)genie(el,rect,false)}
+function openImages(rect){const id="imgs";if(wins[id])return revive(wins[id],id,rect);
+ const w=mkWin(id,"imgs",`<div class="tb"><div class="tl"><b></b><b></b><b></b></div><div class="ttl" style="padding:3px 0">Images</div></div><div class="igtop"><input class="igq" placeholder="Search images" spellcheck="false" autocomplete="off"><span class="igcn"></span><button class="btn igadd">Add Images\u2026</button></div><div class="igr"></div>`,"imgsw"),el=w.el;
+ el.style.width="760px";el.style.height="520px";el.style.setProperty("--nc","#8e8e93");
+ const grid=el.querySelector(".igr"),q=el.querySelector(".igq"),cnt=el.querySelector(".igcn");let sig="",selId=null;
+ const list=()=>{const s=q.value.trim().toLowerCase();return S.notes.filter(n=>n.img&&!n.trashed&&(!s||label(n).toLowerCase().includes(s))).sort((a,b)=>(b.created||0)-(a.created||0))};
+ const draw=()=>{const l=list(),k=JSON.stringify(l.map(n=>[n.id,n.title,(n.thumb||"").length]))+"|"+q.value+"|"+selId;if(k===sig)return;sig=k;if(selId&&!l.some(n=>n.id===selId))selId=null;cnt.textContent=l.length+(l.length===1?" image":" images");
+  grid.innerHTML=l.length?l.map(n=>`<div class="igc${n.id===selId?" sel":""}" data-iid="${n.id}"><div class="igt">${n.thumb?`<img src="${n.thumb}" alt="" draggable="false">`:""}</div><span>${esc(label(n))}</span></div>`).join(""):`<div class="igm"><b>${q.value.trim()?"No matches":"No images yet"}</b><small>${q.value.trim()?"Try a different search.":"Add JPEG or PNG files, or drop them here."}</small></div>`};
+ const pick=id=>{selId=id;grid.querySelectorAll(".igc").forEach(c=>c.classList.toggle("sel",c.dataset.iid===id));sig=sig.replace(/\|[^|]*$/,"|"+selId)};
+ w.refresh=draw;q.oninput=()=>{sig="";draw()};el.querySelector(".igadd").onclick=()=>pickImgFiles(fs=>addImages(fs,null,false));
+ grid.onclick=e=>{const c=e.target.closest(".igc");pick(c?c.dataset.iid:null)};
+ grid.ondblclick=e=>{const c=e.target.closest(".igc");if(c)openNote(c.dataset.iid)};
+ grid.oncontextmenu=e=>{const c=e.target.closest(".igc");if(!c)return;e.preventDefault();e.stopPropagation();const n=note(c.dataset.iid);if(!n)return;pick(n.id);
+  showCtx(e.clientX,e.clientY,[{l:"Open",fn:()=>openNote(n.id)},{l:"Quick Look",k:"Space",fn:()=>openQL(n.id)},{sep:1},{l:"Put on Desktop",fn:()=>{putItem(n,0,"desk");commit()}},{l:"Put in Dock",fn:()=>{putItem(n,0,"dock");commit()}},{l:"Show in Files",fn:()=>showInFiles(n,0)},{l:"Download image",fn:()=>exportNote(n)},{sep:1},{l:"Move to Trash",fn:()=>trash(n)}])};
+ draw();if(rect)genie(el,rect,false)}
+/* Quick Look: press Space on a selected image in Images, Files, a folder or the Desktop */
+function qlEl(){let q=$("#ql");if(!q){q=document.createElement("div");q.id="ql";q.onclick=closeQL;document.body.append(q)}return q}
+function closeQL(){const q=$("#ql");q&&q.classList.remove("show")}
+function openQL(id){const n=note(id);if(!n)return;imgUrl(id).then(u=>{if(!u)return toast("This image\u2019s data is no longer stored in this browser.");const q=qlEl();q.innerHTML=`<img src="${u}" alt=""><b>${esc(label(n))}</b><small>Press Space to close</small>`;q.offsetWidth;q.classList.add("show")})}
+document.addEventListener("keydown",e=>{const q=$("#ql"),open=!!(q&&q.classList.contains("show"));
+ if(e.key==="Escape"&&open){e.preventDefault();e.stopPropagation();closeQL();return}
+ if(e.key!==" "&&e.code!=="Space")return;if(e.target.closest&&e.target.closest("input,textarea,select,[contenteditable=true],.menu"))return;
+ if(open){e.preventDefault();e.stopPropagation();closeQL();return}if(e.repeat||e.ctrlKey||e.metaKey||e.altKey)return;
+ const aw=active&&wins[active]&&wins[active].el,sel=[...document.querySelectorAll(".igc.sel,.it.sel")].filter(x=>!x.classList.contains("igc")||(aw&&aw.contains(x))).map(x=>note(x.dataset.iid||x.dataset.nid)).find(n=>n&&n.img&&!n.trashed);
+ if(sel){e.preventDefault();e.stopPropagation();openQL(sel.id)}},true);
 /* Mark's home page is the one place to upload, search and open PDFs */
 const HOME_BRIDGE=`(()=>{const api=frameElement.__mark,$=i=>document.getElementById(i);
  window.loadGalleryList=()=>api.list();window.openFromGallery=id=>api.open(id);
@@ -1196,10 +1270,10 @@ function openMark(id,rect){const n=note(id);if(wins[id])return revive(wins[id],i
 /* drop PDF files from your computer onto Files, a folder, the Desktop or the Dock */
 const hasFiles=e=>e.dataTransfer&&[...e.dataTransfer.types].includes("Files");
 document.addEventListener("dragover",e=>{if(hasFiles(e))e.preventDefault()});
-document.addEventListener("drop",e=>{if(!hasFiles(e))return;const l=[...e.dataTransfer.files].filter(f=>f.type==="application/pdf"||/\.pdf$/i.test(f.name));if(!l.length){if(!e.defaultPrevented)e.preventDefault();return}e.preventDefault();e.stopPropagation();
+document.addEventListener("drop",e=>{if(!hasFiles(e))return;const l=[...e.dataTransfer.files].filter(f=>f.type==="application/pdf"||/\.pdf$/i.test(f.name)),li=e.target.closest&&e.target.closest(".ed,.wnb")?[]:[...e.dataTransfer.files].filter(isImgFile);if(!l.length&&!li.length){if(!e.defaultPrevented)e.preventDefault();return}e.preventDefault();e.stopPropagation();
  const t=e.target.closest?e.target:document.body,fo=t.closest("[data-fid]"),z=t.closest("[data-zone]"),fw=t.closest(".fwin"),zn=z&&z.dataset.zone;
- const where=fo?n=>putItem(n,0,"folder",fo.dataset.fid):zn==="dock"||t.closest("#dock")?n=>putItem(n,0,"dock"):zn==="desk"||!fw?n=>putItem(n,0,"desk"):null;
- addPdfs(l,where)},true);
+ const ig=t.closest(".imgsw"),where=ig?null:fo?n=>putItem(n,0,"folder",fo.dataset.fid):zn==="dock"||t.closest("#dock")?n=>putItem(n,0,"dock"):zn==="desk"||!fw?n=>putItem(n,0,"desk"):null;
+ if(l.length)addPdfs(l,where);if(li.length)addImages(li,where)},true);
 /* while a pointer is held outside Mark, frames must not swallow the drag */
 document.addEventListener("pointerdown",()=>document.body.classList.add("pd"),true);
 ["pointerup","pointercancel"].forEach(k=>addEventListener(k,()=>document.body.classList.remove("pd"),true));
@@ -1304,7 +1378,7 @@ function openBrowser(id,loc0,rect){
   if(!L.length)main.innerHTML=`<div class="empty">${emptyMsg()}</div>`;
   else if(s.view==="list"){const ar=k=>s.key===k?(s.asc?" \u25b2":" \u25bc"):"";
    main.innerHTML=`<div class="lh${wc?" wl":""}"><span data-sk="name">Name${ar("name")}</span><span class="c2" data-sk="updated">Date Modified${ar("updated")}</span><span class="c3" data-sk="kind">Kind${ar("kind")}</span>${wc?'<span class="c4">Location</span>':""}</div>`
-   +L.map(x=>`<div class="it lr${wc?" wl":""}" ${idA(x)}><div class="nm"><div class="li">${ico(x)}</div><span>${esc(nmOf(x))}</span></div><span class="c2">${fmtD(x.f?x.o.created:x.o.updated)}</span><span class="c3">${x.f?"Folder":x.o.pdf?"PDF":"Note"}</span>${wc?`<span class="c4">${esc(whereOf(x))}</span>`:""}</div>`).join("")}
+   +L.map(x=>`<div class="it lr${wc?" wl":""}" ${idA(x)}><div class="nm"><div class="li">${ico(x)}</div><span>${esc(nmOf(x))}</span></div><span class="c2">${fmtD(x.f?x.o.created:x.o.updated)}</span><span class="c3">${x.f?"Folder":x.o.pdf?"PDF":x.o.img?"Image":"Note"}</span>${wc?`<span class="c4">${esc(whereOf(x))}</span>`:""}</div>`).join("")}
   else main.innerHTML=L.map(x=>`<div class="it" ${idA(x)}><div class="ic">${ico(x)}</div><span>${esc(nmOf(x))}</span></div>`).join("");
   main.querySelectorAll(".it").forEach(it=>{if(keep.has(it.dataset.nid||it.dataset.fid))it.classList.add("sel")});
   const nf=L.filter(x=>x.f).length,nn=L.length-nf,cnt=[nf?nf+(nf>1?" folders":" folder"):"",nn?nn+(nn>1?" notes":" note"):""].filter(Boolean).join(", ")||"No items";
@@ -1387,7 +1461,7 @@ function splitView(){const open=Object.keys(wins).filter(k=>wins[k].el.style.dis
  if(open.length<2)toast("Open a second note to see it side by side")}
 
 /* reset to default size */
-const DEF={note:[640,460],folder:[720,440],files:[720,440],trash:[460,360],wall:[620,480],time:[480,640],web:[860,580]};
+const DEF={imgs:[760,520],note:[640,460],folder:[720,440],files:[720,440],trash:[460,360],wall:[620,480],time:[480,640],web:[860,580]};
 function resetSize(){const id=active,w=id&&wins[id];if(!w)return;const e=w.el,d=DEF[w.kind]||DEF.note;ungroup(id);e.classList.remove("full","fh");e._geo=null;e.classList.add("anim");
  e.style.width=d[0]+"px";e.style.height=d[1]+"px";e.style.left=Math.max(0,Math.min(e.offsetLeft,innerWidth-d[0]-8))+"px";e.style.top=Math.max(34,Math.min(e.offsetTop,innerHeight-d[1]-100))+"px";
  setTimeout(()=>e.classList.remove("anim"),350);syncBar();stage&&layoutStage();toast("Window reset to its default size")}
@@ -1407,7 +1481,7 @@ function readImg(file,max,q,jpeg){return new Promise((res,rej)=>{const u=URL.cre
 
 /* import / export */
 function dl(name,type,data){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
-function exportNote(n,k){if(n.pdf){openNote(n.id);wins[n.id].export();return}const nm=label(n).replace(/[\\/:*?"<>|]/g,"-");k==="txt"?dl(nm+".txt","text/plain",label(n)+"\n\n"+toText(n.html).trim()):dl(nm+".html","text/html",`<!DOCTYPE html><html><head><meta charset="utf-8"><title>${esc(label(n))}</title></head><body>${n.html}</body></html>`);toast("Exported “"+label(n)+"”")}
+function exportNote(n,k){if(n.img){imgUrl(n.id).then(u=>{if(!u)return;const a=document.createElement("a");a.href=u;a.download=label(n).replace(/[\\/:*?"<>|]/g,"-")+(n.mime==="image/png"?".png":".jpg");document.body.append(a);a.click();a.remove()});return}if(n.pdf){openNote(n.id);wins[n.id].export();return}const nm=label(n).replace(/[\\/:*?"<>|]/g,"-");k==="txt"?dl(nm+".txt","text/plain",label(n)+"\n\n"+toText(n.html).trim()):dl(nm+".html","text/html",`<!DOCTYPE html><html><head><meta charset="utf-8"><title>${esc(label(n))}</title></head><body>${n.html}</body></html>`);toast("Exported “"+label(n)+"”")}
 $("#imp").onchange=async e=>{const f=e.target.files[0];if(!f)return;const t=await f.text();let h;
  if(/\.html?$/i.test(f.name)){const d=new DOMParser().parseFromString(t,"text/html");d.querySelectorAll("script,style,iframe,object,embed,link").forEach(x=>x.remove());d.querySelectorAll("*").forEach(x=>[...x.attributes].forEach(a=>{if(/^on/i.test(a.name))x.removeAttribute(a.name)}));h=d.body.innerHTML}
  else h=t.split(/\n{2,}/).map(p=>"<p>"+esc(p).replace(/\n/g,"<br>")+"</p>").join("");
@@ -1489,7 +1563,7 @@ function genie(el,rect,out,cb){el.style.animation="none";const r=el.getBoundingC
  const fr=reduce?(out?[{opacity:1},{opacity:0}]:[{opacity:0},{opacity:1}]):(out?[F,M,S]:[S,{...M,offset:.55},F]);
  const a=el.animate(fr,{duration:reduce?140:out?340:420,easing:reduce?"ease":out?"cubic-bezier(.5,0,.75,.4)":"cubic-bezier(.16,.84,.3,1)",fill:"forwards"});
  const end=()=>{el.style.transformOrigin=prev};a.onfinish=()=>{cb&&cb();a.cancel();end()};a.oncancel=end}
-function hideWin(id){const w=wins[id];if(!w||w.min)return;w.min=true;renderDock();const di=document.querySelector(`#dock [data-nid="${id}"],#dock [data-fid="${id.slice(1)}"],#dock [data-wall="${id}"],#dock [data-tm="${id}"],#dock [data-files="${id}"],#dock [data-mark="${id}"],#dock [data-web="${id}"],#dock [data-cal="${id}"]`)||$("#dock");
+function hideWin(id){const w=wins[id];if(!w||w.min)return;w.min=true;renderDock();const di=document.querySelector(`#dock [data-nid="${id}"],#dock [data-fid="${id.slice(1)}"],#dock [data-wall="${id}"],#dock [data-tm="${id}"],#dock [data-files="${id}"],#dock [data-mark="${id}"],#dock [data-imgs="${id}"],#dock [data-web="${id}"],#dock [data-cal="${id}"]`)||$("#dock");
  const pvd=di.classList.contains("pv");if(pvd)di.classList.add("land");
  genie(w.el,di.getBoundingClientRect(),true,()=>{w.el.style.display="none";if(pvd&&di.isConnected){di.classList.remove("land");di.classList.add("pop")}});
  if(active===id){active=null;const rest=Object.keys(wins).filter(k=>!wins[k].min).sort((a,b)=>wins[b].el.style.zIndex-wins[a].el.style.zIndex)[0];rest?focusWin(rest):title();syncBar()}}
@@ -1595,12 +1669,12 @@ function syncBar(){const mb=$("#mb"),w=active&&wins[active],f=w&&!w.min&&isFS(w.
  /* Files and folder windows keep the menu bar on its own row, above their toolbar */
  const unit=f?Object.values(wins).filter(x=>x===w||(w.grp&&x.grp===w.grp&&!x.min&&isFS(x.el))):[],row=unit.some(x=>BR(x.kind)||x.kind==="markhome"||x.kind==="web");
  if(row)unit.forEach(x=>x.el.classList.add("mbrow"));mb.classList.toggle("row",row);
- if(solo){const tb=w.el.querySelector(".tb");if(mb.parentNode!==tb)tb.append(mb);mb.classList.add("inwin");w.el.classList.add("bi")}
+ const spl=!!(f&&w.grp&&fk&&!row&&w.el.classList.contains("fh"));mb.classList.toggle("sp",spl);if(solo||spl){const tb=w.el.querySelector(".tb");if(mb.parentNode!==tb)tb.append(mb);mb.classList.add("inwin");w.el.classList.add("bi")}
  else{if(mb.parentNode!==$("#desk"))$("#desk").prepend(mb);mb.classList.remove("inwin")}
  const want=!!(solo&&S.tbTop&&w.kind==="note"&&w.tool&&!isMob());
  mb.querySelectorAll(":scope>.tool").forEach(t=>{const o=t._w;if(want&&o===w)return;t.classList.remove("intb");if(o&&o.el&&o.el.isConnected)o.el.querySelector(".tb").after(t);else t.remove();o&&o.layoutTool&&o.layoutTool()});
  if(want&&w.tool.parentNode!==mb){mb.insertBefore(w.tool,mb.querySelector(".r"));w.tool.classList.add("intb");w.layoutTool&&w.layoutTool()}
- mb.classList.toggle("fs",!!f&&!solo&&!row);if(!f||solo||row)mb.classList.remove("show");
+ mb.classList.toggle("fs",!!f&&!solo&&!spl&&!row);if(!f||solo||spl||row)mb.classList.remove("show");
  const dk=$("#dock"),hide=!!(f&&(fk||row));dk.classList.toggle("autohide",hide);if(!hide)dk.classList.remove("show");tmBar()}
 function unFH(x){const e=x.el,g=e._geo;e.classList.remove("fh");if(g){Object.assign(e.style,{left:g.l,top:g.t,width:g.w,height:g.h});e._geo=null}e.classList.add("full")}
 function ungroup(id){const g=wins[id]&&wins[id].grp;if(g)Object.values(wins).forEach(x=>{if(x.grp===g){x.grp=null;if(x.el.classList.contains("fh"))unFH(x)}})}
@@ -2016,7 +2090,7 @@ const BK={ver:"4",
  async make(){syncDw();const state=JSON.parse(JSON.stringify(S)),pdfs={};
   /* wallpapers you added yourself that any Desk (or the current one) uses */
   const used=new Set([S.wall,...S.desks.map(d=>d.wall)].filter(Boolean)),walls=UW.filter(u=>used.has(u.id));
-  for(const n of S.notes){if(!n.pdf)continue;try{const r=await PDFDB.get(n.id);if(r)pdfs[n.id]=BK.enc(r)}catch(e){}}
+  for(const n of S.notes){if(!n.pdf&&!n.img)continue;try{const r=await PDFDB.get(n.id);if(r)pdfs[n.id]=BK.enc(r)}catch(e){}}
   return{app:"NoteOS",format:1,version:BK.ver,created:new Date().toISOString(),counts:{notes:S.notes.filter(n=>!n.trashed).length,trashed:S.notes.filter(n=>n.trashed).length,folders:S.folders.length,desks:S.desks.length},state,wallpapers:walls,pdfs}},
  async save(){toast("Preparing backup\u2026");try{const d=await BK.make(),blob=new Blob([JSON.stringify(d)],{type:"application/json"}),a=document.createElement("a"),t=new Date(),p2=x=>String(x).padStart(2,"0");
    a.href=URL.createObjectURL(blob);a.download=`NoteOS-Backup-${t.getFullYear()}-${p2(t.getMonth()+1)}-${p2(t.getDate())}.json`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
@@ -2057,7 +2131,7 @@ applyTheme();applyWall();renderAll();
 /* 2.6 Widgets: Notes, Mark, Time and Files can live in the Finder in three sizes */
 function addWidget(app,size,ev){const f=$("#fin"),r=f.getBoundingClientRect(),[w,h]=WSZ[size],o={id:uid(),app,size,dk:S.curDesk,ref:null};
  o.x=Math.max(0,Math.min(f.clientWidth-w,ev.clientX-r.left-w/2));o.y=Math.max(0,Math.min(f.clientHeight-h,ev.clientY-r.top-h/2));S.widgets.push(o);commit();toast(WAPPS.find(a=>a[0]===app)[1]+" widget added")}
-function wgNote(w){const ok=S.notes.filter(n=>!n.trashed&&!n.pdf);return ok.find(n=>n.id===w.ref)||sorted(ok)[0]}
+function wgNote(w){const ok=S.notes.filter(n=>!n.trashed&&!n.pdf&&!n.img);return ok.find(n=>n.id===w.ref)||sorted(ok)[0]}
 const wgText=h=>{const d=document.createElement("div");d.innerHTML=h.replace(/<br\s*\/?>/gi," ").replace(/<\/(p|div|h[1-6]|li)>/gi," ");return d.textContent.replace(/\s+/g," ").trim()};
 const wgHead=(ic,t)=>`<div class="wh">${ic}<span>${t}</span></div>`;
 const wgIco={notes:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2.5h4.6l3 3V12a1.5 1.5 0 0 1-1.500 1.500H5A1.5 1.5 0 0 1 3.500 12V4A1.5 1.5 0 0 1 5 2.500z"/><path d="M5.800 8h4.400M5.800 10.500h3"/></svg>',files:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4.500A1.500 1.500 0 0 1 3.500 3h2.800l1.400 1.600h4.800A1.500 1.500 0 0 1 14 6.100V11.500A1.500 1.500 0 0 1 12.500 13h-9A1.500 1.500 0 0 1 2 11.500z"/></svg>'};
@@ -2080,7 +2154,7 @@ function wgBody(w){const sz=w.size;
   return wgHead(`<span class="wi">${th}</span>`,"Time")+`<div class="wb"><div class="wcl"><svg viewBox="0 0 120 120" width="170" height="170"><circle cx="60" cy="60" r="56" fill="var(--win)" stroke="var(--line)" stroke-width="2"/>${[...Array(12)].map((_,i)=>`<line x1="60" y1="8" x2="60" y2="${i%3?12:15}" stroke="var(--text)" stroke-width="${i%3?1.5:2.5}" stroke-linecap="round" transform="rotate(${i*30} 60 60)"/>`).join("")}<line class="wth-h" x1="60" y1="60" x2="60" y2="32" stroke="var(--text)" stroke-width="4" stroke-linecap="round" transform="rotate(${a[0]} 60 60)"/><line class="wth-m" x1="60" y1="60" x2="60" y2="18" stroke="var(--text)" stroke-width="3" stroke-linecap="round" transform="rotate(${a[1]} 60 60)"/><line class="wth-s" x1="60" y1="66" x2="60" y2="14" stroke="#ff453a" stroke-width="1.5" stroke-linecap="round" transform="rotate(${sec} 60 60)"/><circle cx="60" cy="60" r="3" fill="#ff453a"/></svg></div><div class="wsub" style="text-align:center;margin-top:6px" data-wt="dt">${dt}</div><div class="wsub" style="text-align:center">${alt}${tm?" · "+tm+(tm>1?" timers":" timer"):""}</div></div>`}
  if(w.app==="files"){const fl=S.notes.filter(n=>!n.trashed),rec=sorted(fl),fo=S.folders.filter(f=>!f.trashed).length,hd=wgHead(wgIco.files,"Files");
   if(sz==="S")return hd+`<div class="wb"><div class="wbig">${fl.length}</div><div class="wsub">${fl.length===1?"file":"files"}${fo?" · "+fo+(fo===1?" folder":" folders"):""}</div></div>`;
-  const k=sz==="M"?3:8;return hd+`<div class="wb">${rec.length?rec.slice(0,k).map(n=>`<div class="wrow" data-open="${n.id}"><i style="background:${n.color}"></i><b>${esc(label(n))}</b><em>${n.pdf?"PDF":new Date(n.updated).toLocaleDateString("en-US",{month:"short",day:"numeric"})}</em></div>`).join(""):'<div class="wempty">Nothing here yet.</div>'}</div>`}
+  const k=sz==="M"?3:8;return hd+`<div class="wb">${rec.length?rec.slice(0,k).map(n=>`<div class="wrow" data-open="${n.id}"><i style="background:${n.color}"></i><b>${esc(label(n))}</b><em>${n.pdf?"PDF":n.img?"Image":new Date(n.updated).toLocaleDateString("en-US",{month:"short",day:"numeric"})}</em></div>`).join(""):'<div class="wempty">Nothing here yet.</div>'}</div>`}
  return ""}
 function renderWidgets(){const g=$("#wg");if(!g)return;const {W,H}=finDims();
  g.innerHTML=S.widgets.filter(inDk).map(w=>{const [pw,ph]=WSZ[w.size]||WSZ.S,x=Math.max(0,Math.min(w.x||0,W-pw)),y=Math.max(0,Math.min(w.y||0,H-ph));return `<div class="wgt s${w.size}" data-wid="${w.id}" style="left:${x}px;top:${y}px">${wgBody(w)}</div>`}).join("")}
@@ -2100,7 +2174,7 @@ $("#wg").addEventListener("pointerdown",e=>{const el=e.target.closest(".wgt");if
   if(moved){w.x=el.offsetLeft;w.y=el.offsetTop;commit()}else if(e.pointerType!=="touch"||true)wgOpen(w,el,tg)};
  addEventListener("pointermove",mv);addEventListener("pointerup",up);addEventListener("pointercancel",up)});
 $("#wg").addEventListener("contextmenu",e=>{const el=e.target.closest(".wgt");if(!el)return;const w=S.widgets.find(x=>x.id===el.dataset.wid);if(!w)return;e.preventDefault();e.stopPropagation();
- const n=w.app==="notes"?S.notes.filter(x=>!x.trashed&&!x.pdf):[],cur=wgNote(w);
+ const n=w.app==="notes"?S.notes.filter(x=>!x.trashed&&!x.pdf&&!x.img):[],cur=wgNote(w);
  showCtx(e.clientX,e.clientY,[{l:"Open",fn:()=>wgOpen(w,el,null)},{l:"Size",sub:["S","M","L"].map(s=>({l:WSN[s],ck:w.size===s,fn:()=>{w.size=s;commit()}}))},
   ...(w.app==="notes"?[{l:"Choose Note",sub:[{l:"Most Recent",ck:!w.ref,fn:()=>{w.ref=null;commit()}},{sep:1},...sorted(n).slice(0,12).map(x=>({l:esc(label(x)),ck:!!w.ref&&cur&&cur.id===x.id,fn:()=>{w.ref=x.id;commit()}}))]}]:[]),
   {sep:1},{l:"Remove Widget",fn:()=>{S.widgets=S.widgets.filter(x=>x!==w);commit()}}])});
