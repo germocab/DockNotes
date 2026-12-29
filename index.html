@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>NoteOS 5.7</title>
+<title>NoteOS 6</title>
 <meta name="theme-color" content="#ff375f">
 <meta name="application-name" content="NoteOS"><meta name="apple-mobile-web-app-title" content="NoteOS">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
@@ -655,7 +655,7 @@ body.pd iframe,.win.mc iframe,.win.st iframe,.win.dragging iframe,.win.min ifram
 *::-webkit-scrollbar{width:11px;height:11px}*::-webkit-scrollbar-track,*::-webkit-scrollbar-corner{background:transparent}*::-webkit-scrollbar-button{display:none}*::-webkit-scrollbar-thumb{border:3px solid transparent;background-clip:content-box;background-color:rgba(128,128,128,.45);border-radius:99px;min-height:36px;min-width:36px}*::-webkit-scrollbar-thumb:hover{border-width:2px;background-color:rgba(128,128,128,.7)}@supports not selector(::-webkit-scrollbar){*{scrollbar-width:thin;scrollbar-color:rgba(128,128,128,.5) transparent}}
 .fwin .sbi{border-radius:10px}
 .fwin .fsb::-webkit-scrollbar-track{margin:6px 0}
-/* 5.7: Time, with top navigation, a list sidebar and a large detail side */
+/* 6: Time, with top navigation, a list sidebar and a large detail side */
 .tn-tabs{margin:0 auto;flex:none}.tn-tabs button{padding:0 12px;white-space:nowrap}
 .tn-plus{width:30px;height:30px;flex:none;border:0;border-radius:50%;background:color-mix(in srgb,var(--text) 9%,transparent);color:var(--text);font-size:19px;line-height:1}
 .win .tn{flex:1;min-height:0;display:flex;container-type:inline-size}
@@ -681,7 +681,7 @@ body.pd iframe,.win.mc iframe,.win.st iframe,.win.dragging iframe,.win.min ifram
 .tn-laps{width:min(300px,100%)}
 @container (max-width:520px){.tn-side{width:150px}.tn-card b{font-size:20px}.tn-go,.tn-card .tgl{display:none}.tn-huge{font-size:40px}.tn-ring b{font-size:36px}.tn-view .tm-num{width:54px;font-size:32px}}
 @media (max-width:600px){.tn-tabs button{padding:0 6px;font-size:11px}}
-/* 5.7: Calendar */
+/* 6: Calendar */
 .cv-round{width:30px;height:30px;flex:none;border:0;border-radius:50%;background:var(--win);box-shadow:0 1px 6px rgba(0,0,0,.16);color:var(--text);font-size:19px;line-height:1}
 .cv-tabs{margin:0 auto}
 .cv-search{width:120px;min-width:0;height:30px;border:0;border-radius:99px;padding:0 12px;background:var(--win);box-shadow:0 1px 6px rgba(0,0,0,.16);color:var(--text);font:inherit;user-select:text}
@@ -715,7 +715,7 @@ body.pd iframe,.win.mc iframe,.win.st iframe,.win.dragging iframe,.win.min ifram
 .win .tb:has(.cv-tabs){padding-left:206px}.win .tb:has(.cv-tabs) .tl{position:absolute;left:22px;top:21px;z-index:6;margin:0}
 .cv-main{margin-left:198px}
 @container (max-width:680px){.cv-side,.cv-search{display:none}.cv-main{margin-left:0}.win .tb:has(.cv-tabs){padding-left:12px}.win .tb:has(.cv-tabs) .tl{position:static}}
-/* 5.7: rounder controls and motion in Time and Calendar */
+/* 6: rounder controls and motion in Time and Calendar */
 .tn-tabs,.cv-tabs{position:relative;border-radius:99px;padding:3px}
 .tn-tabs button,.cv-tabs button{position:relative;z-index:1;border-radius:99px;transition:color .2s}
 .tn-tabs button.on,.cv-tabs button.on{background:none;box-shadow:none}
@@ -882,7 +882,7 @@ const noteIc=n=>{if(n.pdf)return pdfIc(n);if(n.img)return imgIc(n);const k=KINDS
 const FICONS={star:["Star","M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"],
 heart:["Heart","M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"],
 diamond:["Diamond","M12 2.5l7 9.5-7 9.5-7-9.5z"],
-book:["Book","M2.5 5.2c3.2-.2 6.2.3 8.9 1.9v12.6c-2.7-1.6-5.7-2.1-8.9-1.9zM21.5 5.2c-3.2-.2-6.2.3-8.9 1.9v12.6c2.7-1.6 5.7-2.1 8.9-1.9z"],
+book:["Book","M2.5 5.2c3.2-.2 6.2.3 8.9 1.9v12.6c-2.7-1.6-6-2.1-8.9-1.9zM21.5 5.2c-3.2-.2-6.2.3-8.9 1.9v12.6c2.7-1.6 6-2.1 8.9-1.9z"],
 smile:["Happy face","M12 2a10 10 0 1 0 0 20 10 10 0 1 0 0-20zM8.6 8a1.5 1.5 0 1 0 0 3 1.5 1.5 0 1 0 0-3zM15.4 8a1.5 1.5 0 1 0 0 3 1.5 1.5 0 1 0 0-3zM6.8 14.2c1.2 2.6 3.2 3.4 5.2 3.4s4-.8 5.2-3.4c-1.7.9-3.4 1.3-5.2 1.3s-3.5-.4-5.2-1.3z"],
 bolt:["Bolt","M13.5 2L5 13.5h5.5L9.5 22 19 10h-5.5z"],
 moon:["Moon","M20.5 14.5A9 9 0 0 1 9.5 3.5 9 9 0 1 0 20.5 14.5z"],
@@ -1159,7 +1159,7 @@ function openNote(id,fresh,rect){const n=note(id);if(!n)return;if(n.pdf)return o
  <button data-c="justifyLeft" title="Align left"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 10h10M4 14h16M4 18h10"/></svg></button>
  <button data-c="justifyCenter" title="Center"><svg viewBox="0 0 24 24"><path d="M4 6h16M7 10h10M4 14h16M7 18h10"/></svg></button>
  <button data-c="justifyRight" title="Align right"><svg viewBox="0 0 24 24"><path d="M4 6h16M10 10h10M4 14h16M10 18h10"/></svg></button> <span class="sp"></span>
- <button data-link title="Link (Ctrl+Shift+K)"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.700 0l3-3a4 4 0 0 0-5.700-5.700l-1 1M14 10a4 4 0 0 0-5.700 0l-3 3a4 4 0 0 0 5.700 5.700l1-1"/></svg></button>
+ <button data-link title="Link (Ctrl+Shift+K)"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 600 0l3-3a4 4 0 0 0-600-600l-1 1M14 10a4 4 0 0 0-600 0l-3 3a4 4 0 0 0 600 600l1-1"/></svg></button>
  <button data-img title="Insert image"><svg viewBox="0 0 24 24"><path d=""/><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><circle class="f" cx="9" cy="10" r="1.6"/><path d="M4 17.5l5-4.5 4 3.5 3-2.5 4 3.5"/></svg></button> <span class="sp"></span>
  <button data-color class="cbtn" title="Text color"><b>A</b><i></i></button> <span class="sp"></span>
  <button data-c="undo" title="Undo"><svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5M4 9h10.500a5.500 5.500 0 0 1 0 11H11"/></svg></button>
@@ -1465,7 +1465,7 @@ function openBrowser(id,loc0,rect){
  <button class="fb2" data-a="sb" title="Show or hide the sidebar"><svg viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="10" rx="2.2"/><path d="M6 3v10"/></svg></button>
  <div class="fnav"><button class="fb2" data-a="back" title="Back"><svg viewBox="0 0 16 16"><path d="M10 3L5 8l5 5"/></svg></button><button class="fb2" data-a="fwd" title="Forward"><svg viewBox="0 0 16 16"><path d="M6 3l5 5-5 5"/></svg></button></div>
  <div class="ttl fti"></div>
- <div class="fctl"><div class="seg fpill"><button data-v="icons" title="Grid" aria-label="Grid"><svg viewBox="0 0 16 16"><rect x="2.5" y="2.5" width="4.5" height="4.5" rx="1.2"/><rect x="9" y="2.5" width="4.5" height="4.5" rx="1.2"/><rect x="2.5" y="9" width="4.5" height="4.5" rx="1.2"/><rect x="9" y="9" width="4.5" height="4.5" rx="1.2"/></svg></button><button data-v="list" title="List" aria-label="List"><svg viewBox="0 0 16 16"><path d="M6 4h7.5M6 8h7.5M6 12h7.5"/><circle class="f" cx="2.8" cy="4" r=".9"/><circle class="f" cx="2.8" cy="8" r=".9"/><circle class="f" cx="2.8" cy="12" r=".9"/></svg></button><button data-v="detail" title="Detailed List" aria-label="Detailed List"><svg viewBox="0 0 16 16"><rect x="1.5" y="2.5" width="4" height="4" rx="1"/><rect x="1.5" y="9.5" width="4" height="4" rx="1"/><path d="M8 3.5h6.5M8 6h4M8 10.5h6.5M8 13h4"/></svg></button><button data-v="previews" title="Previews" aria-label="Previews"><svg viewBox="0 0 16 16"><rect x="2" y="2.5" width="12" height="7.5" rx="1.5"/><path d="M3 13.5h1.5M7.2 13.5h1.6M11.5 13.5H13"/></svg></button><button data-v="big" title="Super Big Grid" aria-label="Super Big Grid"><svg viewBox="0 0 16 16"><rect x="1.5" y="1.5" width="13" height="13" rx="3"/></svg></button></div><div class="fpill vm"><button class="fb2" data-a="vmenu" title="View" aria-label="View"><svg viewBox="0 0 16 16"><rect x="2.5" y="2.5" width="4.5" height="4.5" rx="1.2"/><rect x="9" y="2.5" width="4.5" height="4.5" rx="1.2"/><rect x="2.5" y="9" width="4.5" height="4.5" rx="1.2"/><rect x="9" y="9" width="4.5" height="4.5" rx="1.2"/></svg></button></div><div class="fpill grp"><button class="fb2" data-a="filter" title="Group, sort and filter" aria-label="Group, sort and filter"><svg viewBox="0 0 16 16"><rect x="2" y="2" width="3" height="3" rx="0.8"/><rect x="6.5" y="2" width="3" height="3" rx="0.8"/><rect x="11" y="2" width="3" height="3" rx="0.8"/><rect x="2" y="7" width="3" height="3" rx="0.8"/><rect x="6.5" y="7" width="3" height="3" rx="0.8"/><rect x="11" y="7" width="3" height="3" rx="0.8"/><path d="M5.5 12.5L8 14.8l2.5-2.3"/></svg></button></div><div class="fpill acts"><button class="fb2 sh" data-a="share" title="Share" aria-label="Share"><svg viewBox="0 0 16 16"><path d="M8 10V1.8M5.3 4.2L8 1.6l2.7 2.6M5 6.5H4a1 1 0 0 0-1 1V13a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V7.5a1 1 0 0 0-1-1h-1"/></svg></button><button class="fb2 tg2" data-a="tag" title="Tags" aria-label="Tags"><svg viewBox="0 0 16 16"><path d="M2.5 8.2V3.5a1 1 0 0 1 1-1h4.7l5.6 5.6-5.7 5.7z"/><circle cx="5.4" cy="5.4" r=".6"/></svg></button><button class="fb2" data-a="more" title="More" aria-label="More"><svg viewBox="0 0 16 16"><path d="M3.5 8h.1M8 8h.1M12.5 8h.1" style="stroke-width:2.4"/></svg></button></div><div class="fs" title="Search"><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg><input data-q placeholder="Search" aria-label="Search" autocomplete="off" spellcheck="false"><button class="fx" data-a="clr" title="Clear">\u2715</button></div></div></div>
+ <div class="fctl"><div class="seg fpill"><button data-v="icons" title="Grid" aria-label="Grid"><svg viewBox="0 0 16 16"><rect x="2.5" y="2.5" width="4.5" height="4.5" rx="1.2"/><rect x="9" y="2.5" width="4.5" height="4.5" rx="1.2"/><rect x="2.5" y="9" width="4.5" height="4.5" rx="1.2"/><rect x="9" y="9" width="4.5" height="4.5" rx="1.2"/></svg></button><button data-v="list" title="List" aria-label="List"><svg viewBox="0 0 16 16"><path d="M6 4h7.5M6 8h7.5M6 12h7.5"/><circle class="f" cx="2.8" cy="4" r=".9"/><circle class="f" cx="2.8" cy="8" r=".9"/><circle class="f" cx="2.8" cy="12" r=".9"/></svg></button><button data-v="detail" title="Detailed List" aria-label="Detailed List"><svg viewBox="0 0 16 16"><rect x="1.5" y="2.5" width="4" height="4" rx="1"/><rect x="1.5" y="9.5" width="4" height="4" rx="1"/><path d="M8 3.5h6.5M8 6h4M8 10.5h6.5M8 13h4"/></svg></button><button data-v="previews" title="Previews" aria-label="Previews"><svg viewBox="0 0 16 16"><rect x="2" y="2.5" width="12" height="7.5" rx="1.5"/><path d="M3 13.5h1.5M7.2 13.5h1.6M11.5 13.5H13"/></svg></button><button data-v="big" title="Super Big Grid" aria-label="Super Big Grid"><svg viewBox="0 0 16 16"><rect x="1.5" y="1.5" width="13" height="13" rx="3"/></svg></button></div><div class="fpill vm"><button class="fb2" data-a="vmenu" title="View" aria-label="View"><svg viewBox="0 0 16 16"><rect x="2.5" y="2.5" width="4.5" height="4.5" rx="1.2"/><rect x="9" y="2.5" width="4.5" height="4.5" rx="1.2"/><rect x="2.5" y="9" width="4.5" height="4.5" rx="1.2"/><rect x="9" y="9" width="4.5" height="4.5" rx="1.2"/></svg></button></div><div class="fpill grp"><button class="fb2" data-a="filter" title="Group, sort and filter" aria-label="Group, sort and filter"><svg viewBox="0 0 16 16"><rect x="2" y="2" width="3" height="3" rx="0.8"/><rect x="6.5" y="2" width="3" height="3" rx="0.8"/><rect x="11" y="2" width="3" height="3" rx="0.8"/><rect x="2" y="7" width="3" height="3" rx="0.8"/><rect x="6.5" y="7" width="3" height="3" rx="0.8"/><rect x="11" y="7" width="3" height="3" rx="0.8"/><path d="M5.5 12.5L8 14.8l2.5-2.3"/></svg></button></div><div class="fpill acts"><button class="fb2 sh" data-a="share" title="Share" aria-label="Share"><svg viewBox="0 0 16 16"><path d="M8 10V1.8M5.3 4.2L8 1.6l2.7 2.6M5 6.5H4a1 1 0 0 0-1 1V13a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V7.5a1 1 0 0 0-1-1h-1"/></svg></button><button class="fb2 tg2" data-a="tag" title="Tags" aria-label="Tags"><svg viewBox="0 0 16 16"><path d="M2.5 8.2V3.5a1 1 0 0 1 1-1h4.7l5.6 5.6-6 6z"/><circle cx="5.4" cy="5.4" r=".6"/></svg></button><button class="fb2" data-a="more" title="More" aria-label="More"><svg viewBox="0 0 16 16"><path d="M3.5 8h.1M8 8h.1M12.5 8h.1" style="stroke-width:2.4"/></svg></button></div><div class="fs" title="Search"><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg><input data-q placeholder="Search" aria-label="Search" autocomplete="off" spellcheck="false"><button class="fx" data-a="clr" title="Clear">\u2715</button></div></div></div>
  <div class="fbody"><div class="fsb"></div><div class="fm"><div class="fsc"></div><div class="body"></div><div class="fpath"></div></div></div>`),el=w.el;
  const q=x=>el.querySelector(x),main=q(".body"),sb=q(".fsb"),inp=q("[data-q]"),fsEl=q(".fs"),scEl=q(".fsc"),pEl=q(".fpath"),fti=q(".fti"),bB=q('[data-a="back"]'),bF=q('[data-a="fwd"]'),bFl=q('[data-a="filter"]');
  el.classList.add("fwin");el.style.width=Math.min(880,innerWidth-24)+"px";el.style.height=Math.min(480,innerHeight-130)+"px";el.style.setProperty("--nc","#0a84ff");
@@ -1770,7 +1770,7 @@ const bin2=full=>`<svg class="bin" viewBox="0 0 44 52" fill="none"><defs><linear
 function syncBarOld(){const mb=$("#mb"),w=active&&wins[active],f=w&&!w.min&&w.el.classList.contains("full")?w.el:null;if(f){const tb=f.querySelector(".tb");if(mb.parentNode!==tb){tb.append(mb);mb.classList.add("inwin")}}else if(mb.classList.contains("inwin")){$("#desk").prepend(mb);mb.classList.remove("inwin")}}
 $("#fan").addEventListener("click",e=>{const c=e.target.closest("[data-t]");if(!c)return;const n=note(c.dataset.t);showCtx(e.clientX,e.clientY-90,[{l:"Put back",fn:()=>{n.trashed=false;commit()}},{l:"Delete permanently",fn:()=>{S.notes=S.notes.filter(x=>x!==n);commit()}}])});
 document.addEventListener("pointerdown",e=>{if(!e.target.closest("#fan,#dtrash,.menu"))$("#fan").classList.remove("show")});
-$("#mtitle").onclick=()=>{const r=$("#mtitle").getBoundingClientRect();showCtx(r.left,r.bottom+2,[{l:"About NoteOS<span style=\"margin-left:26px;opacity:.55\">Version 5.7</span>",dis:1},{sep:1},{l:"Hide all other notes",dis:!active,fn:()=>Object.keys(wins).forEach(k=>k!==active&&hideWin(k))},{l:"Go to the Finder",fn:()=>Object.keys(wins).forEach(hideWin)}])};
+$("#mtitle").onclick=()=>{const r=$("#mtitle").getBoundingClientRect();showCtx(r.left,r.bottom+2,[{l:"About NoteOS<span style=\"margin-left:26px;opacity:.55\">Version 6</span>",dis:1},{sep:1},{l:"Hide all other notes",dis:!active,fn:()=>Object.keys(wins).forEach(k=>k!==active&&hideWin(k))},{l:"Go to the Finder",fn:()=>Object.keys(wins).forEach(hideWin)}])};
 const wallIc=wallIcon(0);
 const bin3=full=>icSvg(0,"tr",`${full?'<rect x="21" y="8.5" width="11" height="10" rx="1.6" fill="#ffd60a" transform="rotate(-9 27 14)"/><rect x="25" y="10" width="10" height="9" rx="1.6" fill="#fff" transform="rotate(8 30 15)"/>':""}<g ${SH}><path d="M18 21.5h18l-1.4 18.6a3.4 3.4 0 0 1-3.4 3.1h-8.8a3.4 3.4 0 0 1-3.4-3.1z" ${IG}/><rect x="14.5" y="16.8" width="25" height="4" rx="2" ${IG}/></g><path d="M22.5 16.6v-1.7a1.9 1.9 0 0 1 1.9-1.9h5.2a1.9 1.9 0 0 1 1.9 1.9v1.7" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="2"/><path d="M24 26v12M30 26v12" ${ILN} stroke-width="1.8" stroke-linecap="round"/>`,"bin sq");
 let multi=false;
@@ -2009,7 +2009,7 @@ setInterval(tmTick,100);
 let tmTab="timer";
 const RC=2*Math.PI*46,tFrac=t=>t.total?Math.max(0,Math.min(1,tLeft(t)/t.total)):0;
 const clockParts=t=>{const x=fmtClock(t).replace(/\u202f/g," "),i=x.lastIndexOf(" ");return i<0?[x,""]:[x.slice(0,i),x.slice(i+1)]};
-/* 5.7: shared motion for Time and Calendar */
+/* 6: shared motion for Time and Calendar */
 const calm=()=>matchMedia("(prefers-reduced-motion:reduce)").matches;
 const glide=(n,dx=0,dy=8)=>{if(!calm()&&n.animate)n.animate([{opacity:0,transform:`translate(${dx}px,${dy}px) scale(.985)`},{opacity:1,transform:"none"}],{duration:340,easing:"cubic-bezier(.2,.9,.25,1)"})};
 /* the highlight of a segmented control slides to the selected button */
