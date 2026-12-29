@@ -246,7 +246,7 @@ body.mob .win.nw .ed{padding-left:18px;padding-right:18px}
 #desk.dw #mb.onnote:not(.fs){color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.4)}#desk.dw #mb.onnote:not(.fs) .ibtn{color:#fff}
 #desk.lw #fin .it{--lc:#1d1d1f}#desk.lw #fin .it span{text-shadow:none}
 #desk.lw #mb:not(.onnote){color:#1d1d1f;text-shadow:none}#desk.lw #mb:not(.onnote) .ibtn{color:#1d1d1f}
-.wp-top{display:flex;justify-content:center;padding:4px 12px 8px;flex:none}.wp-tabs button{padding:0 12px}
+.wp-top{display:flex;justify-content:safe center;overflow-x:auto;padding:4px 12px 8px;flex:none}.wp-tabs button{padding:0 12px}
 .wp-grid{flex:1;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px 14px;padding:6px 18px 20px;align-content:start}
 .wp-card{cursor:default}.wp-th{aspect-ratio:16/10;border-radius:10px;box-shadow:0 0 0 1px var(--line),0 4px 12px rgba(0,0,0,.18);position:relative;overflow:hidden;transition:transform .15s}
 .wp-card:hover .wp-th{transform:scale(1.03)}.wp-card.sel .wp-th{box-shadow:0 0 0 3px var(--acc),0 4px 12px rgba(0,0,0,.2)}
@@ -1724,7 +1724,7 @@ const G=(id,name,css,light)=>({id,name,cat:"Gradients",light,css:()=>css});
 const emo=(id,name,list,bg,light)=>({id,name,cat:"Emoji patterns",light,css:s=>{const T=160,P=[[38,50,-12],[118,40,10],[62,118,6],[138,128,-8]];
  const t=`<svg xmlns="http://www.w3.org/2000/svg" width="${T}" height="${T}">${P.map((p,i)=>`<text x="${p[0]}" y="${p[1]}" font-size="38" text-anchor="middle" dominant-baseline="central" transform="rotate(${p[2]} ${p[0]} ${p[1]})">${list[i%list.length]}</text>`).join("")}</svg>`;
  return `url("data:image/svg+xml,${encodeURIComponent(t)}") 0 0/${T*s}px ${T*s}px,${bg}`}});
-const WCATS=["Landscapes","Illustrations","Gradients","Live","Emoji patterns","My Images"];
+const WCATS=["NoteOS","Landscapes","Illustrations","Gradients","Live","Emoji patterns","My Images"];
 const WALLS=[
 L("l-sunset","Sunset Peaks",false,()=>`<defs>${lg("a",["#2a1b5e","#d4577a","#ffb870"])}</defs>${R("url(#a)")}<circle cx="1100" cy="560" r="130" fill="#ffe3a3" opacity=".9"/><path d="M0 640L220 420 380 560 560 360 780 600 960 480 1200 650 1400 470 1600 600V900H0Z" fill="#6a3a7a" opacity=".75"/><path d="M0 720L200 560 420 700 640 540 900 720 1180 580 1420 720 1600 650V900H0Z" fill="#3d2260"/><path d="M0 820L300 700 560 800 860 690 1200 810 1600 730V900H0Z" fill="#1c1238"/>`),
 L("l-alpine","Alpine Lake",true,()=>`<defs>${lg("a",["#6fb6ee","#dff3ff"])}${lg("w",["#5fb4d6","#2b6f94"])}</defs>${R("url(#a)")}<path d="M0 600L260 300 420 430 700 180 1000 480 1250 280 1600 520V900H0Z" fill="#6283ab"/><path d="M700 180L640 245 672 238 700 268 728 238 760 250ZM260 300L215 345 245 340 260 365 280 338 305 348ZM1250 280L1195 335 1225 330 1250 360 1275 328 1310 340Z" fill="#fff"/>${R("url(#w)",600,300)}<path d="M0 700Q400 650 800 690T1600 680V900H0Z" fill="#2c5f47"/>${treeRow(700,150,"#1b4332",64,1)}`),
@@ -1772,12 +1772,15 @@ WALLS.push(
  LV("v-fluid","Fluid","fl","radial-gradient(60% 60% at 25% 30%,rgba(10,132,255,.7),transparent 65%),radial-gradient(50% 55% at 78% 72%,rgba(86,69,220,.6),transparent 65%),linear-gradient(160deg,#020b17,#08294a)","radial-gradient(60% 60% at 25% 30%,#7fc8ff,transparent 65%),radial-gradient(50% 55% at 78% 72%,#9aa8ff,transparent 65%),linear-gradient(160deg,#eaf6ff,#cbe3fa)"),
  LV("v-colors","Colors","cl","radial-gradient(circle at 20% 30%,#d9446a 0 9%,transparent 9.5%),radial-gradient(circle at 72% 24%,#d98a2b 0 7%,transparent 7.5%),radial-gradient(circle at 55% 70%,#2f82d6 0 11%,transparent 11.5%),radial-gradient(circle at 86% 80%,#27ad79 0 6%,transparent 6.5%),linear-gradient(150deg,#0c0d1b,#1b1236)","radial-gradient(circle at 20% 30%,#ff6b8b 0 9%,transparent 9.5%),radial-gradient(circle at 72% 24%,#ffae42 0 7%,transparent 7.5%),radial-gradient(circle at 55% 70%,#4aa8ff 0 11%,transparent 11.5%),radial-gradient(circle at 86% 80%,#3ed598 0 6%,transparent 6.5%),linear-gradient(150deg,#fbf8ff,#e9f0ff)"),
  LV("v-folklore","Folklore","fk","radial-gradient(circle at 25% 40%,rgba(185,132,88,.6) 0 8%,transparent 8.6%),radial-gradient(circle at 70% 60%,rgba(61,117,86,.6) 0 12%,transparent 12.6%),radial-gradient(circle at 45% 80%,rgba(162,166,171,.6) 0 6%,transparent 6.6%),linear-gradient(170deg,#43474c,#101113)","radial-gradient(circle at 25% 40%,rgba(139,94,60,.55) 0 8%,transparent 8.6%),radial-gradient(circle at 70% 60%,rgba(38,74,53,.55) 0 12%,transparent 12.6%),radial-gradient(circle at 45% 80%,rgba(125,129,134,.55) 0 6%,transparent 6.6%),linear-gradient(170deg,#fff,#b4b9be)"));
+/* NoteOS wallpapers: image files in "NoteOS wallpapers/" (or next to index.html). Layers that don't exist stay transparent */
+const nosCss=n=>["NoteOS wallpapers/",""].flatMap(d=>["jpg","jpeg","png","webp","heic"].map(x=>`url("${encodeURI(d+n+"."+x)}") center/cover no-repeat`)).join(",")+",#1c1c1e";
+WALLS.push(...["Anima 1","Anima 2","Bronze Beach","Canary Birds","Hills","NYC","Superhero Shoot"].map(n=>({id:"n-"+n.toLowerCase().replace(/ /g,"-"),name:n,cat:"NoteOS",light:false,css:()=>nosCss(n)})));
 const uwWall=u=>({id:u.id,name:u.name,cat:"My Images",light:!!u.light,css:()=>`url("${u.data}") center/cover no-repeat`});
 const allWalls=()=>WALLS.concat(UW.map(uwWall));
 function applyWall(){const d=$("#desk"),w=allWalls().find(x=>x.id===S.wall);d.style.background=w&&w.id!=="default"?w.css(1):"";d.classList.toggle("lw",!!(w&&w.id!=="default"&&w.light));d.classList.toggle("dw",!!(w&&w.id!=="default"&&!w.light));liveSet(w&&w.live)}
 function openWallpapers(rect){const id="wall";if(wins[id])return revive(wins[id],id,rect);
  const w=mkWin(id,"wall",`<div class="tb"><div class="tl"><b></b><b></b><b></b></div><div class="ttl" style="padding:3px 0">Wallpapers</div></div><div class="wp-top"><div class="pill wp-tabs"></div></div><div class="wp-grid"></div>`),el=w.el;
- el.style.width="620px";el.style.height="480px";el.style.setProperty("--nc","#8e8e93");
+ el.style.width="720px";el.style.height="480px";el.style.setProperty("--nc","#8e8e93");
  const tabs=el.querySelector(".wp-tabs"),grid=el.querySelector(".wp-grid");let cat=(allWalls().find(x=>x.id===S.wall)||{cat:WCATS[0]}).cat;
  tabs.innerHTML=WCATS.map(c=>`<button data-t="${c}">${c}</button>`).join("");
  w.refresh=()=>{const cur=S.wall||"default";grid.querySelectorAll(".wp-card").forEach(c=>c.classList.toggle("sel",c.dataset.w===cur))};
